@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://life-economy-hub.pages.dev/sitemap-index.xml

@@ -1,0 +1,33 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+<Layout title="월 고정비 계산기" description="통신비·구독료·보험료를 입력하면 월 고정비 합계와 절감 시 연간 효과를 계산합니다." category="생활·세금 툴" date="2026-12-18">
+
+<p class="lead">고정비는 한 번 줄이면 매달 반복해서 아껴집니다. 현재 금액을 넣고, 줄일 수 있는 금액을 넣어보세요.</p>
+<h2>계산기</h2>
+<label>통신비 (월, 원)<input id="telecom" type="number" inputmode="numeric" placeholder="예: 55000"></label>
+<label>구독료 합계 (월, 원)<input id="subs" type="number" inputmode="numeric" placeholder="예: 30000"></label>
+<label>보험료 (월, 원)<input id="insurance" type="number" inputmode="numeric" placeholder="예: 120000"></label>
+<label>기타 고정비 (월, 원)<input id="etc" type="number" inputmode="numeric" placeholder="예: 50000"></label>
+<label>줄일 수 있는 금액 (월, 원)<input id="cut" type="number" inputmode="numeric" placeholder="예: 20000"></label>
+<button id="calc" type="button">계산하기</button>
+<p id="result" class="note" aria-live="polite">금액을 입력하고 계산하기를 누르세요.</p>
+<script>
+document.getElementById('calc').addEventListener('click', () => {
+  const v = id => Number(document.getElementById(id).value) || 0;
+  const total = v('telecom') + v('subs') + v('insurance') + v('etc');
+  const cut = v('cut');
+  const fmt = n => n.toLocaleString('ko-KR') + '원';
+  document.getElementById('result').textContent =
+    '월 고정비 합계 ' + fmt(total) + ' · 연 환산 ' + fmt(total*12) +
+    (cut > 0 ? ' · 월 ' + fmt(cut) + ' 줄이면 연 ' + fmt(cut*12) + ' 절감' : '');
+});
+</script>
+<h2>줄이는 순서</h2>
+<ol><li>안 쓰는 구독부터 해지 — 사용 기록이 없으면 후보 1순위</li>
+<li>통신 요금제 사용량 대비 과한지 확인</li>
+<li>보험은 해지보다 보장 중복 점검부터</li>
+<li>연 1회 자동결제 목록 전체 점검</li></ol>
+<p>입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
+
+</Layout>
