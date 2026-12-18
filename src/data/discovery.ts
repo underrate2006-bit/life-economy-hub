@@ -1,3 +1,5 @@
+import humidifier from './discover/humidifier.json';
+import selfGift from './discover/self-gift.json';
 import campus from './discover/campus.json';
 import toast from './discover/toast.json';
 import vacuum from './discover/vacuum.json';
@@ -29,7 +31,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [toast,campus,kancho,cake,extra,lantern,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [toast,campus,kancho,cake,extra,lantern,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
@@ -72,3 +74,4 @@ export const topics = [
 // Only articles with specific, documented short/video references occupy the primary discovery feed.
 export const videoDiscoveries:Story[] = [toast,campus,kancho,cake,extra,lantern];
 export const searchDiscoveries:Story[] = stories.filter(s=>!videoDiscoveries.includes(s));
+
