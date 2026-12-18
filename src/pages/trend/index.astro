@@ -1,29 +1,21 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { categories, categoryTops, rankChange, categoryImage, trendImage, EXAMPLE_NOTICE } from "../../data/trends";
+import { ubeStory as story } from "../../data/editorial";
 ---
-<Layout title="카테고리별 트렌드 TOP" description="picklog 카테고리별 소비 트렌드 랭킹 — Beauty, Fashion, Living, Food, Tech, Experience." category="Trend">
-<p class="lead">분야별로 지금 뜨는 것을 골랐습니다. 구매 의도가 있는 트렌드 중심으로 봅니다.</p>
-<p class="example-note">※ {EXAMPLE_NOTICE}</p>
-{categories.map((c) => (
-<section>
-<h2><span class="en">{c.en}</span>{c.ko} TOP 5 <a href={`/trend/${c.slug}/`} style="font-size:16px">전체 보기 →</a></h2>
-<div class="rank-grid">
-{categoryTops[c.slug].map((t, i) => {
-  const rank = i + 1;
-  const chg = rankChange(t, rank);
-  return (<article class="rank-card">
-    <div class="rank-art"><img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><span class="rnum">{String(rank).padStart(2,"0")}</span></div>
-    <div class="rank-body">
-      <div><span class="cat-chip">{t.cat}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
-      <div class="rank-name">{t.name}</div>
-      <p class="rank-note">{t.note}</p>
-      <div class="rank-meta"><span class="score">{t.score}<small> 트렌드 지수</small></span><span class="meta">지난주 {t.prev===null?"—":t.prev+"위"}</span></div>
-      <div class="bar"><i style={`width:${t.score}%`}></i></div>
-    </div>
-  </article>);
-})}
-</div>
-</section>
-))}
+<Layout story title="트렌드 읽기" description="음식·문화·스타일·공간에서 보이는 트렌드를 원본과 함께 읽습니다. 확인된 기사와 특집을 모아봅니다.">
+  <p class="lead">처음 보는 이름이 궁금할 때, 피드에서 본 장면의 앞뒤가 알고 싶을 때.</p>
+  <div class="story-list">
+    <article>
+      <a class="thumb" href={story.href} aria-label={story.title}><img src={story.small} width="540" height="405" alt={story.alt}/></a>
+      <div><p>음식 · <time datetime={story.date}>{story.date}</time></p><h2><a href={story.href}>{story.title}</a></h2><p>{story.summary}</p></div>
+    </article>
+    <article>
+      <a class="thumb" href="/#discover" aria-label="연말 서울의 세 장면"><img src="/images/editorial/lantern.webp" width="1100" height="734" loading="lazy" alt="청계천에서 촬영한 2012년 서울빛초롱축제 자료 사진"/></a>
+      <div><p>공간 · 연말 특집</p><h2><a href="/#discover">연말 서울의 세 장면</a></h2><p>한강, 동대문, 청계천에서 만나는 서로 다른 밤. 주최 측 원문에서 확인할 수 있습니다.</p></div>
+    </article>
+  </div>
 </Layout>
+<style>
+.story-list{max-width:850px}.story-list article{display:grid;grid-template-columns:minmax(95px,32%) minmax(0,1fr);align-items:center;gap:clamp(12px,3vw,30px);border-bottom:1px solid #e5e7e9;padding:18px 0}
+.thumb{display:block}.thumb img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}.story-list h2{font-size:clamp(21px,4.5vw,32px);margin:3px 0 7px;line-height:1.16;word-break:keep-all}.story-list h2 a{text-decoration:none}.story-list h2 a:hover{text-decoration:underline}.story-list p{margin:0;font-size:14px;color:#4b5159}.story-list p:first-child{font-size:12px;font-weight:720}
+</style>

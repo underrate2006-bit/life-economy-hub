@@ -1,4 +1,5 @@
 import { posts } from "../data/posts";
+import { ubeStory } from "../data/editorial";
 
 // 네이버 서치어드바이저 RSS 제출용. 글 날짜는 각 글 페이지의 date와 동일하게 유지한다.
 const PUB_DATE = "Fri, 18 Dec 2026 00:00:00 +0900";
@@ -7,7 +8,7 @@ const esc = (s: string) =>
 
 export function GET({ site }: { site?: URL }) {
   const origin = site ? site.origin : "https://life-economy-hub.underrate.workers.dev";
-  const items = posts
+  const items = [{href:ubeStory.href,cat:"트렌드 · 음식",title:ubeStory.title,desc:ubeStory.summary},...posts]
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
@@ -24,7 +25,7 @@ export function GET({ site }: { site?: URL }) {
   <channel>
     <title>picklog</title>
     <link>${origin}/</link>
-    <description>지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 고르는 트렌드 큐레이션</description>
+    <description>음식·문화·공간·스타일을 원본과 함께 읽는 트렌드 큐레이션</description>
     <language>ko-KR</language>
 ${items}
   </channel>
