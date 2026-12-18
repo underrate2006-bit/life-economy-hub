@@ -1,3 +1,5 @@
+import tiramisu from './discover/tiramisu.json';
+import legwarmer from './discover/legwarmer.json';
 import daiso from './discover/daiso.json';
 import modu from './discover/modu.json';
 import gwamegi from './discover/gwamegi.json';
@@ -23,7 +25,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [kancho,cake,extra,lantern,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [kancho,cake,extra,lantern,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));

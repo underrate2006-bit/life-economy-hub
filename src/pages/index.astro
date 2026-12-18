@@ -20,7 +20,7 @@ const [lead,...rest]=videoDiscoveries;
   <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">또 발견한 이야기</h2><a href="/trend/">더 보기 ↗</a></div>
    <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
-  <section class="mag-feed search-feed" aria-labelledby="search-feed"><div class="section-title"><h2 id="search-feed">요즘 많이 찾는 것들</h2><a href="/trend/">더 보기 ↗</a></div><div class="mag-grid">{searchDiscoveries.map(s=><DiscoveryCard story={s}/>)}</div></section>
+  <section class="mag-feed search-feed" aria-labelledby="search-feed"><div class="section-title"><h2 id="search-feed">더 알아볼 이야기</h2><a href="/trend/">더 보기 ↗</a></div><div class="mag-grid">{searchDiscoveries.map(s=><DiscoveryCard story={s}/>)}</div></section>
   <nav aria-label="분야별 기사" class="browse-fields"><h2>관심 있는 분야를 둘러보세요</h2><div>{fields.map(f=><a href={`/trend/#${f.id}`}>{f.label} <span>↗</span></a>)}</div></nav>
  </main>
 </DiscoverLayout>
