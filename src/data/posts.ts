@@ -1,4 +1,5 @@
 export const posts = [
+ {href:"/posts/appliance-electricity-calculator/",cat:"생활·세금 툴",title:"가전 전력 사용량 계산기: 한 달에 몇 kWh 쓸까?",desc:"제품의 소비전력과 사용 시간을 입력하면 한 달 전력 사용량과 가정한 단가 기준 예상 비용을 계산합니다."},
  {href:"/posts/year-end-tax-checklist/",cat:"생활·세금 툴",title:"연말정산 준비: 홈택스 자료와 따로 챙길 영수증",desc:"홈택스에서 연말정산 간소화 자료를 받은 뒤 빠진 항목이 없는지 보세요. 간소화에서 확인할 수 없는 증빙은 따로 준비해 회사 제출 기한을 맞추면 됩니다."},
  {href:"/posts/fixed-cost-calculator/",cat:"생활·세금 툴",title:"월 고정비 계산기: 매달 얼마가 나갈까?",desc:"통신비, 구독료, 보험료처럼 달마다 나가는 돈을 더해 보세요. 매달 줄일 금액을 입력하면 1년에 얼마를 아끼는지도 계산할 수 있습니다."},
  {href:"/posts/emergency-fund-calculator/",cat:"생활·세금 툴",title:"비상금 계산기: 생활비 몇 달 치를 모아야 할까?",desc:"한 달에 꼭 쓰는 돈부터 적어 보세요. 그 금액을 기준으로 목표 비상금과 매달 더 모을 금액을 계산할 수 있습니다."},

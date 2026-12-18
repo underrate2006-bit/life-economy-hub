@@ -1,11 +1,17 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import DiscoverLayout from "../layouts/DiscoverLayout.astro";
+import DiscoveryCard from "../components/DiscoveryCard.astro";
 import { posts } from "../data/posts";
-const list = posts.filter(p => p.cat === "생활·세금 툴");
+import { stories } from "../data/discovery";
+const tools=posts.filter(p=>p.cat==="생활·세금 툴" && p.href.includes("calculator"));
+const guides=posts.filter(p=>p.cat==="생활·세금 툴" && !p.href.includes("calculator"));
+const living=stories.filter(s=>s.field==="living");
 ---
-<Layout title="생활비와 세금" description="고정비를 계산하고 연말정산이나 지원금 신청 전에 챙길 일을 확인하세요." category="생활·세금 툴">
-<p class="lead">고정비를 계산하고 연말정산이나 지원금 신청 전에 챙길 일을 확인하세요.</p>
-<div class="grid">
-{list.map(p=>(<div class="card"><span class="badge">생활·세금</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
-</div>
-</Layout>
+<DiscoverLayout title="생활 정보와 계산기" description="생활비, 전기 사용량, 고정비를 직접 계산하고 구매하기 전 생활 정보를 확인하세요." active="life" section="collection">
+<main id="main" class="wrap archive life-hub">
+ <h1>생활 정보와 계산기</h1><p class="intro-deck">매일 쓰는 물건과 매달 나가는 돈. 필요한 정보를 찾아 확인해 보세요.</p>
+ <section><div class="section-title"><h2>계산기</h2></div><div class="utility-grid">{tools.map(p=><a class="utility-link" href={p.href}><span>직접 계산하기</span><strong>{p.title}</strong><small>{p.desc}</small><span class="utility-arrow" aria-hidden="true">↗</span></a>)}</div></section>
+ {living.length>0 && <section class="mag-feed"><div class="section-title"><h2>구매 전 확인할 것</h2></div><div class="mag-grid">{living.map(s=><DiscoveryCard story={s}/>)}</div></section>}
+ <section class="mag-feed"><div class="section-title"><h2>생활비와 제도</h2></div><div class="guide-list">{guides.map(p=><a href={p.href}><strong>{p.title}</strong><p>{p.desc}</p><span aria-hidden="true">↗</span></a>)}</div></section>
+</main>
+</DiscoverLayout>
