@@ -4,9 +4,15 @@ const city = [
   {name:"한강에서 잠깐 쉬기", region:"뚝섬", note:"따뜻해지는 시간을 중심으로 기획한 한강 나이트 사우나.", img:"/images/editorial/han.webp", alt:"어둠이 내려앉은 뚝섬 한강과 건너편의 불빛", credit:"뚝섬 야경 자료 사진 · Liziyuan0216, CC BY-SA 4.0", photo:"https://commons.wikimedia.org/wiki/File:Han_river_park_night_view.jpg", source:"https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list"},
   {name:"건물이 화면이 되는 밤", region:"동대문", note:"건물 전체가 움직이는 화면처럼 바뀌는 서울라이트 DDP.", img:"/images/editorial/street.webp", alt:"불빛이 이어지는 서울의 야간 거리", credit:"서울 거리 자료 사진 · Vincent Yap, Unsplash", photo:"https://unsplash.com/photos/person-walking-past-shop-in-seoul-r9xMKtz1Ha0", source:"https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452"},
 ];
+const daylight = [
+  {name:"비 오는 날에도 색이 먼저 보이는 골목", region:"색", note:"회색 보도 옆에 놓인 밝은 가게와 우산. 한 장면 안에서 배경과 포인트 색이 어떻게 다른지 봅니다.", img:"/images/editorial/pop-umbrellas.webp", alt:"서울에서 우산 든 보행자들이 채도 높은 상점 앞을 지나는 낮 풍경", credit:"Sergiy Galyonkin · CC BY-SA 4.0", photo:"https://commons.wikimedia.org/wiki/File:Umbrellas_outside_a_colorful_shop_in_Seoul_(55621713301).jpg"},
+  {name:"서울숲의 여백 읽기", region:"공간", note:"색을 덜어낸 크고 하얀 글자와 숲의 초록이 나란히 놓인 장면.", img:"/images/editorial/pop-forest.webp", alt:"초록 숲을 배경으로 세워진 흰 서울숲 글자", credit:"Christian Bolz · CC BY-SA 4.0", photo:"https://commons.wikimedia.org/wiki/File:Seoul_Forest_%EC%84%9C%EC%9A%B8%EC%88%B2.jpg"},
+  {name:"파란 하늘 아래, 경복궁의 초록", region:"도시", note:"멀리서 보면 기와 지붕, 한 발 가까이 가면 처마 아래 초록빛 무늬. 거리마다 보이는 색이 달라져요.", img:"/images/editorial/pop-palace.webp", alt:"파란 하늘에 선 경복궁 집옥재의 기와지붕과 채색된 처마", credit:"Basile Morin · CC BY-SA 4.0", photo:"https://commons.wikimedia.org/wiki/File:Front_view_of_Jibokjae_Hall_under_blue_sky_at_Gyeongbokgung_Palace_in_Seoul.jpg"},
+];
+
 const cover=city[1];
 const official="https://news.seoul.go.kr/culture/archives/535603";
-const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{id:"b",name:"나이트 스크린",desc:"몰입형 풀커버"},{id:"c",name:"인덱스",desc:"빠르게 훑는 정보형"},{id:"d",name:"인덱스 나이트",desc:"인덱스 팔레트와 나이트 배열"}];
+const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{id:"b",name:"나이트 스크린",desc:"몰입형 풀커버"},{id:"c",name:"인덱스",desc:"빠르게 훑는 정보형"},{id:"d",name:"인덱스 나이트",desc:"인덱스 팔레트와 나이트 배열"},{id:"e",name:"팝 에디션",desc:"낮 사진과 또렷한 색"}];
 ---
 <!doctype html>
 <html lang="ko">
@@ -18,14 +24,14 @@ const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{
 </head>
 <body>
   <header class="switch">
-    <div class="switch-inner"><div class="switch-title"><strong>디자인 비교</strong><small>샘플 콘텐츠 동일 · 운영 홈 미반영</small></div>
+    <div class="switch-inner"><div class="switch-title"><strong>디자인 비교</strong><small>E는 새 사진 샘플 · 운영 홈 미반영</small></div>
       <div class="tabs" aria-label="레이아웃 고르기" role="tablist">
         {dirs.map((x,i)=><button id={`tab-${x.id}`} data-view={x.id} role="tab" aria-selected={i===0?"true":"false"} aria-controls={`panel-${x.id}`} tabindex={i===0?0:-1}><span aria-hidden="true">{x.id.toUpperCase()}</span>{x.name}</button>)}
       </div>
     </div>
   </header>
   <main>
-    {dirs.map((dir,i)=><section class={`panel theme-${dir.id}${dir.id==="d"?" theme-b":""}`} role="tabpanel" id={`panel-${dir.id}`} aria-labelledby={`tab-${dir.id}`} tabindex="0" hidden={i!==0}>
+    {dirs.filter(dir=>dir.id!=="e").map((dir,i)=><section class={`panel theme-${dir.id}${dir.id==="d"?" theme-b":""}`} role="tabpanel" id={`panel-${dir.id}`} aria-labelledby={`tab-${dir.id}`} tabindex="0" hidden={i!==0}>
       <div class="site-nav"><span class="logo">PICKLOG<span>.</span></span><div><a href={`#feature-${dir.id}`}>이번 호</a><a href={`#list-${dir.id}`}>세 장소</a><a class="nav-source" href={official}>공식 일정</a></div></div>
       <div class="feature" id={`feature-${dir.id}`}>
         <div class="feature-copy">
@@ -48,6 +54,33 @@ const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{
       </section>
       <footer><b>PICKLOG.</b><span>디자인 미리보기 · 기사 발행과 무관</span></footer>
     </section>)}
+
+    <section class="panel theme-e" id="panel-e" role="tabpanel" aria-labelledby="tab-e" tabindex="0" hidden>
+      <div class="site-nav"><span class="logo">PICKLOG<span>.</span></span><div><a href="#e-feature">첫 장면</a><a href="#e-notes">에디터 노트</a></div></div>
+      <div class="pop-wrap">
+        <div class="pop-kicker"><span>트렌드 큐레이션</span><span>디자인 샘플 · 서울</span></div>
+        <section class="pop-hero" id="e-feature" aria-labelledby="e-title">
+          <div class="pop-intro">
+            <p class="pop-tag">컬러로 읽는 도시</p>
+            <h1 id="e-title">서울의 색은<br/>한 가지가<br class="pop-break"/> 아니야.</h1>
+            <p>간판 하나, 우산 하나, 건물 사이의 여백. 사진 세 장으로 낮의 서울을 다르게 봤어요.</p>
+            <a href="#e-notes" class="pop-button">세 장면 보기</a>
+          </div>
+          <figure class="pop-cover"><img src={daylight[0].img} alt={daylight[0].alt} width="1050" height="724" loading="lazy"><figcaption><a href={daylight[0].photo}>{daylight[0].credit}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">라이선스</a> · 크기 및 표시 영역 조정</figcaption></figure>
+        </section>
+        <section class="pop-notes" id="e-notes">
+          <div class="pop-section-head"><h2>에디터 노트</h2><span>사진이 보여주는 세 장면</span></div>
+          <div class="pop-grid">
+            {daylight.map((item,j)=><article class={`pop-note pop-tone-${j}`}>
+              <figure><img src={item.img} alt={item.alt} loading="lazy"><figcaption><a href={item.photo}>{item.credit}</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">라이선스</a></figcaption></figure>
+              <div><p class="pop-label">{item.region}</p><h3>{item.name}</h3><p>{item.note}</p></div>
+            </article>)}
+          </div>
+        </section>
+      </div>
+      <footer><b>PICKLOG.</b><span>밝은 방향을 비교하는 디자인 샘플 · 발행 글 아님</span></footer>
+    </section>
+
   </main>
   <script>
     const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-view]"));
@@ -88,6 +121,40 @@ const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{
     .theme-d .entries article img{aspect-ratio:16/9}
     @media(max-width:690px){.theme-d .feature:after{background:linear-gradient(0deg,#f4f6ff 0%,#f4f6ff 15%,#f4f6fff2 40%,#f4f6ff88 59%,#f4f6ff00 84%)}.theme-d .feature-photo img{object-position:50% 37%}}
     @media(max-width:620px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;white-space:normal;word-break:keep-all;line-height:1.12}.tabs button span{margin-right:3px}}
+
+
+    .theme-e{--base:#fff;--ink:#171a39;--soft:#42465c;--line:#e4e5ef;--mark:#2737d7}
+    .theme-e .site-nav{border-bottom:1px solid #e0e3f0;min-height:61px}
+    .theme-e .logo{color:#2232c7}
+    .theme-e .logo span{color:#e5543f}
+    .pop-wrap{max-width:1260px;margin:auto;padding-inline:clamp(14px,4vw,51px)}
+    .pop-kicker{display:flex;justify-content:space-between;gap:10px;margin:13px 0 9px;color:#2737c7;font-size:13px;font-weight:800}
+    .pop-kicker span+span{color:#53566b;font-weight:650}
+    .pop-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding-bottom:29px}
+    .pop-intro{position:relative;overflow:hidden;background:#ecfa70;border:1px solid #e1ee69;border-radius:19px;padding:clamp(19px,3.5vw,40px);color:#171a39}
+    .pop-tag{display:inline-block;background:#2434d1;color:white;border-radius:20px;padding:5px 11px;font-size:13px;font-weight:800;line-height:1.25;margin-bottom:12px}
+    .pop-intro h1{font-size:clamp(38px,8.9vw,93px);line-height:.99;letter-spacing:-.077em;font-weight:950}
+    .pop-break{display:none}
+    .pop-intro>p:not(.pop-tag){margin:13px 0 16px;font-size:clamp(15px,1.5vw,18px);line-height:1.58;max-width:33ch}
+    .pop-button{display:inline-flex;align-items:center;min-height:42px;padding:7px 13px;background:#2535d4;color:white;text-decoration:none;font-weight:820;font-size:14px;border-radius:9px}
+    .pop-cover{display:flex;flex-direction:column;min-height:0}
+    .pop-cover img{aspect-ratio:1.57;min-height:205px;border-radius:19px;object-position:52% center}
+    .pop-cover figcaption,.pop-note figcaption{font-size:11px;color:#53566b;padding:5px 4px 0;line-height:1.45}
+    .pop-section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px;padding:13px 0 12px;border-top:1px solid #e0e3f0}
+    .pop-section-head h2{font-size:clamp(27px,5vw,48px);line-height:1.05;letter-spacing:-.065em}
+    .pop-section-head>span{font-size:13px;color:#53566b}
+    .pop-grid{display:grid;gap:12px;padding-bottom:30px}
+    .pop-note{background:#ffe3dc;border-radius:17px;overflow:hidden;min-width:0}
+    .pop-tone-1{background:#e2eeff}.pop-tone-2{background:#f0e8ff}
+    .pop-note figure{margin:0;padding:9px 9px 0}
+    .pop-note img{aspect-ratio:1.75;border-radius:11px}
+    .pop-note>div{padding:11px 14px 16px}
+    .pop-note h3{font-weight:880;margin:3px 0 7px;line-height:1.12;letter-spacing:-.05em;font-size:clamp(22px,3.6vw,31px)}
+    .pop-note p{font-size:15px;line-height:1.55}
+    .pop-note .pop-label{font-size:12px;font-weight:820;color:#2936bb}
+    @media(min-width:735px){.pop-hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:15px;align-items:stretch}.pop-break{display:block}.pop-cover{position:relative;padding-bottom:22px}.pop-cover img{flex:1;min-height:340px;height:100%;max-height:590px;aspect-ratio:auto}.pop-cover figcaption{position:absolute;bottom:0;left:0}.pop-intro{min-height:390px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.pop-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}}
+    @media(max-width:620px){.tabs{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}.tabs button{padding-inline:2px;font-size:12px}.tabs button span{margin-right:2px}}
+    @media(max-width:365px){.tabs button{font-size:11px}.pop-intro{border-radius:16px}.pop-cover img{border-radius:16px}}
 
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
