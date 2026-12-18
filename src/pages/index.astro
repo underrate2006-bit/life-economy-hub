@@ -1,6 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { ubeStory } from "../data/editorial";
+import { ubeStory, meringueStory } from "../data/editorial";
 const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
 const saunaReel = "https://www.instagram.com/reel/Df3oopphW-w/";
 const season = "https://news.seoul.go.kr/culture/archives/535603";
@@ -37,6 +37,13 @@ const scenes = [
       </div>
     </section>
 
+    <section class="latest-story" aria-label="새 기사">
+      <a href={meringueStory.href}>
+        <img src={meringueStory.image} width="1160" height="760" loading="lazy" alt={meringueStory.alt} />
+        <div><p class="eyebrow">새 글 · 음식</p><h2>{meringueStory.title}</h2><p>{meringueStory.summary}</p></div>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </section>
     <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
       <div class="section-head">
         <div><p class="eyebrow">연말 특집 · 서울</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
@@ -91,6 +98,12 @@ const scenes = [
     .cover .cover-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;color:var(--c-accent);padding:4px 0;font-weight:800;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
     .cover-cta span{font-size:16px}
     .curator a:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px}
+    .latest-story{margin:0 0 28px;border-block:1px solid var(--c-line);padding:15px 0}
+    .latest-story>a{display:grid;grid-template-columns:clamp(84px,19vw,165px) minmax(0,1fr) auto;gap:clamp(9px,2.7vw,25px);align-items:center;text-decoration:none}
+    .latest-story img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
+    .curator .latest-story h2{font-size:clamp(18px,3.5vw,28px);line-height:1.2}
+    .latest-story p{margin:4px 0;color:var(--c-muted);font-size:12px}
+    .latest-story span{font-size:18px;color:var(--c-accent);padding:0 4px}
     .editorial-spread{scroll-margin-top:60px;border-top:1px solid var(--c-line);padding:23px 0 24px}
     .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}
     .curator h2{font-size:clamp(28px,5vw,46px);font-weight:830;letter-spacing:-.06em;line-height:1.08;margin:0;word-break:keep-all}
