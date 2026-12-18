@@ -1,46 +1,16 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { categories, categoryTops, rankChange, categoryImage, trendImage, EXAMPLE_NOTICE } from "../../data/trends";
+import { ubeStory as story } from "../../data/editorial";
 export function getStaticPaths() {
-  return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
+  const cats={beauty:"뷰티",fashion:"패션",living:"생활",food:"음식",tech:"테크",experience:"공간·체험"} as const;
+  return Object.entries(cats).map(([slug,name]) => ({params:{category:slug},props:{slug,name}}));
 }
-const { cat } = Astro.props;
-const list = categoryTops[cat.slug];
-const others = categories.filter((c) => c.slug !== cat.slug);
+const { slug, name } = Astro.props;
+const hasStory = slug === "food" || slug === "experience";
 ---
-<Layout title={`${cat.en} 트렌드 TOP 5`} description={`picklog ${cat.ko} 카테고리 — ${cat.desc}. 지금 뜨는 것과 순위 변동을 정리합니다.`} category={`Trend · ${cat.en}`}>
-<p class="lead">{cat.desc} — 이번 주 {cat.ko}에서 주목할 것들입니다.</p>
-<p class="example-note">※ {EXAMPLE_NOTICE}</p>
-<div class="rank-grid">
-{list.map((t, i) => {
-  const rank = i + 1;
-  const chg = rankChange(t, rank);
-  return (<article class="rank-card">
-    <div class="rank-art"><img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><span class="rnum">{String(rank).padStart(2,"0")}</span></div>
-    <div class="rank-body">
-      <div><span class="cat-chip">{t.cat}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
-      <div class="rank-name">{t.name}</div>
-      <p class="rank-note">{t.note}</p>
-      <div class="rank-meta"><span class="score">{t.score}<small> 트렌드 지수</small></span><span class="meta">지난주 {t.prev===null?"—":t.prev+"위"}</span></div>
-      <div class="bar"><i style={`width:${t.score}%`}></i></div>
-    </div>
-  </article>);
-})}
-</div>
-<p class="meta">순위 변동은 지난주 카테고리 순위 대비입니다. ▲ 상승 · ▼ 하락 · NEW 신규 진입. (예시 데이터)</p>
-<h2><span class="en">How We Judge</span>이렇게 판단합니다</h2>
-<div class="note"><ul>
-<li>왜 뜨는지 — 유행의 이유가 분명한가</li>
-<li>실제로 소비되고 있는지 — 화제성과 구매가 같이 가는가</li>
-<li>유행이 지나도 가치가 있는지 — 일회성인지 루틴이 되는지</li>
-<li>지금 돈을 써도 괜찮은지 — 가격 대비 활용도가 충분한가</li>
-</ul></div>
-<h2><span class="en">Worth It?</span>살 가치가 있는지 비교하기</h2>
-<p>순위에서 발견한 후보는 <a href="/compare/">소비 비교 허브</a>에서 총비용과 사용 목적 기준으로 판단합니다. 비교 기준은 <a href="/posts/value-comparison-guide/">가성비 비교 기준</a>을 참고하세요.</p>
-<h2><span class="en">More Discovery</span>다른 카테고리</h2>
-<div class="cat-grid">
-{others.map((c) => (
-  <a class="cat-card" href={`/trend/${c.slug}/`}><img src={categoryImage[c.slug]} alt={`${c.en} 카테고리 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><div class="body"><div class="en">{c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div></a>
-))}
-</div>
+<Layout story title={`${name} 트렌드 읽기`} description={`PICKLOG의 ${name} 트렌드 기사와 특집을 모았습니다.`} noindex={!hasStory}>
+  {slug === "food" && <section><h2><a href={story.href}>{story.title}</a></h2><p>{story.summary}</p></section>}
+  {slug === "experience" && <section><h2><a href="/#discover">연말 서울의 세 장면</a></h2><p>한강과 동대문, 청계천에서 만나는 서로 다른 밤.</p></section>}
+  {!hasStory && <p>아직 이 분야에서 검증을 마친 글은 없습니다.</p>}
+  <p><a href="/trend/">트렌드 기사 전체 보기</a></p>
 </Layout>

@@ -1,171 +1,115 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { posts } from "../data/posts";
-import { categories, categoryTops, weeklyTop, risingTop, rankChange, catName, categoryImage, trendImage, EXAMPLE_NOTICE } from "../data/trends";
-const lifePosts = posts.filter((p) => p.cat === "생활·세금 툴");
-const top1 = weeklyTop[0]; const top1Chg = rankChange(top1,1);
-const heat = categories.map(c=>{
-  const list = categoryTops[c.slug];
-  const avg = Math.round(list.reduce((s,t)=>s+t.score,0)/list.length);
-  return {...c, avg, lead:list[0].name};
-}).sort((a,b)=>b.avg-a.avg);
-const picks = [
-  {name:"홈케어 디바이스", img:"/images/beauty-device.svg", verdict:"Wait · 가격 검증 후", cat:"beauty", price:"가격대 10만~50만 원대", worth:78, note:"시술 대체재로 뜨는 중. 비싼 모델부터 사기보다 사용 빈도부터 따져야 합니다."},
-  {name:"저당 간식", img:"/images/snack.svg", verdict:"Worth It? · 맛 검증", cat:"food", price:"가격대 1만 원 안팎", worth:71, note:"신규 진입 트렌드. 맛 검증이 안 되면 재구매가 끊기는 구간입니다."},
-  {name:"미니 빔프로젝터", img:"/images/projector.svg", verdict:"Skip · 스펙 과장 주의", cat:"tech", price:"가격대 10만~30만 원대", worth:64, note:"자취·캠핑 수요는 꾸준하지만 밝기 스펙 과장을 먼저 걸러야 합니다."},
-  {name:"홈카페 소품", img:"/images/homecafe.svg", verdict:"Worth It · 작게 시작", cat:"living", price:"가격대 1만~5만 원대", worth:83, note:"머신보다 소품·원두에서 전환이 빠릅니다. 작게 시작하기 좋은 축입니다."},
-];
-const timeline = [
-  {when:"New Discovery", title:"저당 간식, TOP 10 신규 진입", note:"다이어트 시즌과 맞물려 처음 순위에 들어왔습니다. 다음 주 유지 여부가 관건입니다."},
-  {when:"Rising Now", title:"홈케어 디바이스 9위 → 2위", note:"이번 주 가장 큰 상승. 가격대별 성능 차이 검증 콘텐츠가 필요한 시점입니다."},
-  {when:"Cooling Down", title:"미니멀 인테리어 2위 → 8위", note:"한때 상위권이었지만 피로감으로 하락 중입니다. 수납 아이템만 선별할 가치가 있습니다."},
-  {when:"Next Watch", title:"러닝 크루 룩 신규 진입", note:"러닝 인구 증가와 함께 의류·신발이 동시에 움직이는지 지켜봅니다."},
-];
+import { ubeStory } from "../data/editorial";
+const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
+const saunaReel = "https://www.instagram.com/reel/Df3oopphW-w/";
+const season = "https://news.seoul.go.kr/culture/archives/535603";
+const officialInstagram = "https://www.instagram.com/seoulwinterfestival/";
+const photos = {
+  village: { image: "/images/editorial/han.webp", alt: "뚝섬 한강공원의 밤과 강 건너 불빛", label: "뚝섬 야경 자료 사진 · 사우나 현장 아님", source: "https://commons.wikimedia.org/wiki/File:Han_river_park_night_view.jpg", credit: "Liziyuan0216", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
+  facade: { image: "/images/editorial/street.webp", alt: "불이 켜진 서울 야간 거리를 지나는 사람", label: "서울 거리 자료 사진 · DDP 공연 아님", source: "https://unsplash.com/photos/person-walking-past-shop-in-seoul-r9xMKtz1Ha0", credit: "Vincent Yap / Unsplash", license: "https://unsplash.com/license" },
+  river: { image: "/images/editorial/lantern.webp", alt: "청계천을 밝힌 서울빛초롱축제의 등불", label: "2012년 서울빛초롱축제 자료 사진", source: "https://commons.wikimedia.org/wiki/File:Seoul_Lantern_Festival_2012.jpg", credit: "Bohyunlee", license: "https://creativecommons.org/licenses/by-sa/3.0/" },
+};
+const scenes = [
+  { num: "01", style: "village", area: "뚝섬", tag: "쉼", title: "한강에서 사우나를 하는 밤", event: "한강 나이트 사우나", lens: "한강에서 더 많이 구경하는 대신 잠깐 멈춰 쉬는 프로그램입니다. 운영사무국은 이 행사 사전 예약이 10여 분 만에 마감됐다고 밝혔어요. 이 행사의 예약 결과이지 인스타그램 전체의 인기 지표는 아닙니다.", source: winterSauna, social: saunaReel },
+  { num: "02", style: "facade", area: "동대문", tag: "움직이는 빛", title: "건물이 스크린이 되는 순간", event: "서울라이트 DDP 겨울", lens: "건물 전체를 한 컷에 담는 대신 한 지점에 멈춰 보세요. 같은 표면이 몇 초 사이 전혀 다른 풍경이 되는 게 포인트입니다.", source: "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452", social: "https://www.instagram.com/seoullight_ddp/" },
+  { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "빛 조형물만 가까이 찍으면 비슷해져요. 물 위 반사와 지나가는 사람을 함께 보면, 조형물 전시가 아니라 한 장면의 이야기로 보입니다.", source: "https://sto.or.kr/press/16891_/16891", social: officialInstagram },
+] as const;
 ---
-<Layout bare title="PICKLOG — 지금 뜨는 소비 트렌드 TOP 큐레이션" description="PICKLOG. What's Trending. What's Worth It. 지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 자체 기준으로 골라 순위로 보여줍니다.">
-
-<section class="masthead">
-  <p class="kicker">Trend Curator · What's Trending. What's Worth It.</p>
-  <p class="brand">PICK<span>LOG</span>.</p>
-  <h1 class="home-headline">WHAT'S HOT<br>RIGHT NOW?</h1>
-  <p class="home-lead">이번 주 사람들이 주목하는 소비 트렌드를 발견하고, 순위로 기록합니다.</p>
-  <div class="tag"><span>Trend / Culture / Picks</span><span>이번 주 발견 기록</span></div>
-</section>
-
-<section class="hero-grid">
-  <a class="discovery" href="#weekly-top">
-    <div class="art"><img src={trendImage(top1)} alt={`${top1.name} 에디토리얼 일러스트`} width="800" height="600" fetchpriority="high"></div>
-    <div class="shade"></div>
-    <div class="body">
-      <span class="badge">This Week's Discovery</span>
-      <div class="rank-big">01</div>
-      <h2>{top1.name}</h2>
-      <p>{top1.note} · 트렌드 지수 {top1.score} · 지난주 대비 {top1Chg.label} (예시)</p>
+<Layout bare ogImagePath={ubeStory.image} title="트렌드 큐레이션" description="문화, 공간, 음식, 스타일과 인터넷에서 사람들이 따라 하고 찾아가는 흐름을 살핍니다. PICKLOG의 트렌드 큐레이션.">
+  <div class="curator">
+    <div class="edition">
+      <span>트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time>
     </div>
-  </a>
-  <div class="hero-list">
-    <a href="#weekly-top"><span><span class="kicker">Weekly Ranking</span><p>이번 주 소비 트렌드와 순위 변동을 한 화면에</p></span><span class="num">TOP 10 →</span></a>
-    <a href="#heatmap"><span><span class="kicker">Trend Heatmap</span><p>분야별 관심도 1위 {heat[0].lead} (예시)</p></span><span class="num">{heat[0].en} {heat[0].avg}</span></a>
-    <a href="#hot-picks"><span><span class="kicker">Hot Picks</span><p>뜨는 것 중 실제로 돈을 써도 괜찮은 것만</p></span><span class="num">Worth It?</span></a>
-    <a href="#new-discovery"><span><span class="kicker">New Discovery</span><p>아직 대중화 전, 먼저 발견한 신호</p></span><span class="num">NEW 3</span></a>
+    <section class="cover" aria-labelledby="cover-title">
+      <figure class="cover-art">
+        <div class="cover-photo"><img src={ubeStory.image}
+          srcset={`${ubeStory.small} 540w, ${ubeStory.image} 1180w`}
+          sizes="(min-width: 1160px) 630px, (min-width: 900px) 55vw, calc(100vw - 40px)"
+          width="1180" height="885" alt={ubeStory.alt} fetchpriority="high" /></div>
+        <figcaption>우베 아이스크림 · <a href={ubeStory.photo}>Obsidian Soul / Wikimedia Commons</a> · <a href={ubeStory.license}>CC0</a></figcaption>
+      </figure>
+      <div class="cover-copy">
+        <p class="eyebrow">2026 트렌드 · 음식</p>
+        <h1 id="cover-title">우베는 뭘까?<br />그 보라색의 정체</h1>
+        <p>올해 검색이 늘어난 필리핀의 자색 얌. 타로와 무엇이 다르고, 현지에선 어떻게 먹을까?</p>
+        <a class="cover-cta" href={ubeStory.href}>우베 이야기 읽기 <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
+      <div class="section-head">
+        <div><p class="eyebrow">연말 특집 · 서울</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
+        <p>세 곳은 인기 순위가 아니라, 한 주제를 서로 다른 방식으로 보여주는 편집 선택입니다.</p>
+      </div>
+      <div class="scenes">
+        {scenes.map(scene => (
+          <article class="scene">
+            <figure class:list={["scene-visual", scene.style]}>
+              <img src={photos[scene.style].image} alt={photos[scene.style].alt} loading="lazy" decoding="async" />
+              <figcaption>{photos[scene.style].label} · <a href={photos[scene.style].source}>{photos[scene.style].credit}</a> · <a href={photos[scene.style].license}>라이선스</a> · 크기 및 표시 영역 조정</figcaption>
+            </figure>
+            <div class="scene-copy">
+              <p class="eyebrow">{scene.area} · {scene.tag}</p>
+              <h3>{scene.title}</h3>
+              <p class="event-name">{scene.event}</p>
+              <p>{scene.lens}</p>
+              <div class="source-links"><a href={scene.source}>주최 측 안내 ↗</a><a href={scene.social}>{scene.social === saunaReel ? "공식 릴스 ↗" : "공식 소셜 ↗"}</a>{scene.social === saunaReel && <a href="https://www.winterfestival.co.kr/event-news-view?idx=21">예약 결과 근거 ↗</a>}</div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <p class="evidence">확인: <a href={season}>서울시 공식 행사 안내</a>와 각 주최 측 공개 정보. 서울시가 연결한 사우나 릴스와 공식 계정을 연결했습니다. 개별 게시물 반응·조회수·인기 순위는 집계하지 않았습니다.</p>
+    </section>
+
+    <aside class="desk" aria-label="PICKLOG의 취재 기준">
+      <p class="eyebrow">편집 기준</p>
+      <div><h2>플랫폼 말고, 흐름을 봅니다.</h2><p>소셜 영상에서 처음 봤든, 뉴스에서 읽었든, 동네에서 마주쳤든 출발점은 달라도 됩니다. 한 곳의 사례만 있으면 ‘발견’으로, 여러 곳에서 반복된 근거가 보일 때는 ‘흐름’으로 구분합니다.</p></div>
+    </aside>
+    <p class="utility"><a href="/trend/">트렌드 기사 모아보기 ↗</a><a href="/life/">생활·세금 도구 ↗</a><a href="/compare/">소비 비교 ↗</a></p>
   </div>
-</section>
 
-<p class="example-note">※ {EXAMPLE_NOTICE}</p>
-
-<h2 id="weekly-top"><span class="en">Trend Ranking TOP 10 · Week 01</span>이번 주 소비 트렌드 TOP 10</h2>
-<div class="rank-grid">
-{weeklyTop.map((t,i)=>{
-  const rank=i+1; const chg=rankChange(t,rank);
-  return (
-  <article class="rank-card">
-    <div class="rank-art">
-      <img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading={rank===1?"eager":"lazy"}>
-      <span class="rnum">{String(rank).padStart(2,"0")}</span>
-    </div>
-    <div class="rank-body">
-      <div><span class="cat-chip">{catName(t.cat)}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
-      <div class="rank-name">{t.name}</div>
-      <p class="rank-note">{t.note}</p>
-      <div class="rank-meta"><span class="score">{t.score}<small> 트렌드 지수</small></span><span class="meta">지난주 {t.prev===null?"—":t.prev+"위"}</span></div>
-      <div class="bar"><i style={`width:${t.score}%`}></i></div>
-    </div>
-  </article>);
-})}
-</div>
-<p class="meta">순위 변동은 지난주 순위 대비입니다. ▲ 상승 · ▼ 하락 · NEW 신규 진입. (예시 데이터)</p>
-
-<h2 id="heatmap"><span class="en">Trend Heatmap</span>분야별 관심도 히트맵</h2>
-<div class="heat">
-{heat.map(c=>(
-  <a class="heat-cell" href={`/trend/${c.slug}/`}>
-    <span class="h-name">{c.en}</span>
-    <span><span class="h-score">{c.avg}</span><span class="heat-bar"><i style={`width:${c.avg}%`}></i></span><small>대표 · {c.lead} (예시)</small></span>
-  </a>
-))}
-</div>
-
-<h2><span class="en">Rising Now TOP 5</span>급상승 TOP 5</h2>
-<div class="grid">
-{risingTop.map(t=>{
-  const rank=weeklyTop.indexOf(t)+1; const chg=rankChange(t,rank);
-  return (
-  <div class="card"><span class="badge">{catName(t.cat)}</span>
-    <p><a href={`/trend/${t.cat}/`}>{t.name}</a></p>
-    <p>이번 주 {rank}위 · <span class={`chg ${chg.cls}`}>{chg.label}</span> · 지수 {t.score}</p>
-    <p>{t.note}</p>
-  </div>);
-})}
-</div>
-
-<h2 id="hot-picks"><span class="en">Hot Picks</span>지금 주목할 상품 카드</h2>
-<div class="pick-grid">
-{picks.map(p=>(
-  <article class="pick-card">
-    <div class="pick-art"><img src={p.img} alt={`${p.name} 상품 일러스트`} width="800" height="600" loading="lazy"></div>
-    <div class="pick-body">
-      <span class="cat-chip">{catName(p.cat)}</span> <span class="verdict">{p.verdict}</span>
-      <h3>{p.name}</h3>
-      <p>{p.note}</p>
-      <div class="price">{p.price}</div>
-      <div class="worth"><span>살 가치 지수 (예시)</span><span>{p.worth}</span></div>
-      <div class="bar"><i style={`width:${p.worth}%`}></i></div>
-    </div>
-  </article>
-))}
-</div>
-<p class="meta">가격대와 지수는 구조 확인용 예시입니다. 실제 구매 전에는 판매처 가격과 스펙을 다시 확인하세요. 제휴 링크는 아직 없습니다.</p>
-
-<h2 id="worth-it"><span class="en">Worth It?</span>살 가치가 있는가, 큐레이터 평가</h2>
-<div class="grid">
-<div class="card"><span class="badge">Worth It</span><p><a href="/trend/living/">홈카페 소품 — 작게 시작하면 가치 있음</a></p><p>머신보다 소품·원두부터. 사용 빈도가 확인된 뒤에 확장하는 순서가 안전합니다. (예시 평가)</p></div>
-<div class="card"><span class="badge">Wait</span><p><a href="/trend/beauty/">홈케어 디바이스 — 가격 검증 후</a></p><p>화제성은 높지만 가격대별 성능 차이가 큽니다. 비싼 모델부터 사는 건 보류입니다. (예시 평가)</p></div>
-<div class="card"><span class="badge">Skip</span><p><a href="/trend/tech/">미니 빔프로젝터 — 스펙 과장 주의</a></p><p>밝기 수치가 과장된 제품이 많습니다. 실제 사용 환경 기준으로 다시 봐야 합니다. (예시 평가)</p></div>
-</div>
-<p class="meta">구매 링크 자리는 애드센스 승인 전까지 비워둡니다. 실제 제휴 링크는 없습니다.</p>
-
-<h2 id="new-discovery"><span class="en">New Discovery</span>새로 발견한 트렌드</h2>
-<div class="grid">
-<div class="card"><span class="badge">NEW · Food</span><p><a href="/trend/food/">저당 간식</a></p><p>TOP 10 신규 진입. 맛 검증과 재구매 신호를 다음 주까지 지켜봅니다. (예시)</p></div>
-<div class="card"><span class="badge">NEW · Fashion</span><p><a href="/trend/fashion/">러닝 크루 룩</a></p><p>러닝 인구 증가와 함께 의류·신발이 동시에 움직이는지 확인 중입니다. (예시)</p></div>
-<div class="card"><span class="badge">NEW · Beauty</span><p><a href="/trend/beauty/">두피 케어</a></p><p>고민 연령대가 넓어지며 카테고리 순위에 새로 들어왔습니다. (예시)</p></div>
-</div>
-<p class="meta">picklog 자체 선정 기준에 따른 큐레이션입니다. 인스타그램 전체 순위나 공식 집계가 아닙니다.</p>
-
-<h2><span class="en">Discovery Timeline</span>발견 타임라인</h2>
-<div class="timeline">
-{timeline.map(x=>(
-  <div class="tl-item"><div class="when">{x.when}</div><h3>{x.title}</h3><p>{x.note}</p></div>
-))}
-</div>
-
-<h2><span class="en">Category Discovery</span>카테고리별 발견</h2>
-<div class="cat-grid">
-{categories.map(c=>(
-  <a class="cat-card" href={`/trend/${c.slug}/`}>
-    <img src={categoryImage[c.slug]} alt={`${c.en} 카테고리 에디토리얼 일러스트`} width="800" height="600" loading="lazy">
-    <div class="body"><div class="en">{c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div>
-  </a>
-))}
-</div>
-
-<p class="big-quote">TREND IS MOVING.<br>유행의 흐름을 발견하고,<br>소비의 기준을 만들다.</p>
-
-<h2><span class="en">How We Pick</span>선정 기준</h2>
-<div class="note">
-<p>순위는 임의로 정하지 않습니다. 실데이터 연동 시 아래 신호를 종합해 자체 기준으로 산출합니다.</p>
-<ul>
-<li>검색 관심도 변화</li>
-<li>공개 SNS 반응·확산 신호</li>
-<li>쇼핑몰 인기 등 공개 지표</li>
-<li>가격 대비 활용도, 구매 접근성</li>
-</ul>
-<p>확보할 수 없는 판매량이나 특정 플랫폼 전체 데이터를 확보한 것처럼 표기하지 않습니다. 현재 화면의 수치는 모두 예시입니다.</p>
-</div>
-
-<h2><span class="en">Life &amp; Tax</span>생활·세금 툴</h2>
-<p class="lead">트렌드와 별도로, 검색으로 바로 해결하는 생활 문제도 정리합니다.</p>
-<div class="grid">
-{lifePosts.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
-</div>
+  <style>
+    :global(body:has(.curator)),:global(html:has(.curator)){background:#fff!important}
+    :global(body:has(.curator) header){background:#fff;border-bottom:1px solid #ececec}
+    :global(body:has(.curator) .logo span){color:#17191c}
+    :global(body:has(.curator) header nav a){font-weight:650;font-size:12px;color:#404349}
+    .curator{--c-ink:#151719;--c-muted:#53585f;--c-line:#e5e7e9;--c-accent:#204bbe;color:var(--c-ink);padding:0 0 66px}
+    .edition{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;font-size:12px;font-weight:700;color:var(--c-muted)}
+    .edition time{font-variant-numeric:tabular-nums;font-weight:550}
+    .cover{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 46px}
+    .cover-art{margin:0;min-width:0}
+    .cover-photo{position:relative;background:#202630;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden}
+    .cover-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 57%}
+    .cover-art figcaption,.scene-visual figcaption{font-size:11px;line-height:1.5;margin-top:6px;color:var(--c-muted);overflow-wrap:anywhere}
+    .cover-copy{display:flex;flex-direction:column;justify-content:center;padding:9px 0 0;min-width:0}
+    .eyebrow{font-size:12px;font-weight:760;letter-spacing:.01em;margin:0 0 10px;color:var(--c-muted)}
+    .cover-copy .eyebrow{color:var(--c-accent)}
+    .cover h1{margin:0;font-size:clamp(34px,8.7vw,57px);font-weight:820;line-height:1.09;letter-spacing:-.063em;word-break:keep-all}
+    .cover-copy>p:not(.eyebrow){max-width:335px;color:var(--c-muted);font-size:15px;line-height:1.65;margin:13px 0 16px;word-break:keep-all}
+    .curator a{color:inherit;text-underline-offset:3px}
+    .cover .cover-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;color:var(--c-accent);padding:4px 0;font-weight:800;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
+    .cover-cta span{font-size:16px}
+    .curator a:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px}
+    .editorial-spread{scroll-margin-top:60px;border-top:1px solid var(--c-line);padding:23px 0 24px}
+    .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}
+    .curator h2{font-size:clamp(28px,5vw,46px);font-weight:830;letter-spacing:-.06em;line-height:1.08;margin:0;word-break:keep-all}
+    .section-head>p{font-size:14px;color:var(--c-muted);max-width:295px;margin:0}
+    .scenes{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+    .scene{min-width:0;border-bottom:1px solid var(--c-line);display:flex;flex-direction:column}
+    .scene-visual{margin:0;display:flex;min-width:0;flex-direction:column}
+    .scene-visual img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;aspect-ratio:5/3;border-radius:10px;background:#23262a}
+    .scene-visual.facade img{aspect-ratio:2.05}
+    .scene-visual.river img{aspect-ratio:1.65}
+    .scene-copy{padding:13px 0 15px;flex:1;display:flex;flex-direction:column}
+    .scene-copy h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:820;line-height:1.16;letter-spacing:-.06em;word-break:keep-all}
+    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:var(--c-muted);margin:5px 0 0;font-weight:700}
+    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;font-weight:700}
+    .evidence,.utility{font-size:13px;color:var(--c-muted);line-height:1.55;margin:18px 0 0}
+    .desk{background:#f6f7f8;padding:clamp(17px,4vw,33px);margin:16px 0;display:grid;gap:6px;border-radius:12px}
+    .desk .eyebrow,.desk p{margin:0}.curator .desk h2{font-size:clamp(22px,3.5vw,34px);margin-bottom:9px}.desk p{font-size:14px;max-width:60ch}
+    .utility{display:flex;gap:15px;flex-wrap:wrap}
+    @media(min-width:740px){.scenes{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px 32px;align-items:start}.scene:first-child{grid-row:span 2}.scene:first-child .scene-visual img{aspect-ratio:1.02}.scene:nth-child(2){margin-top:22px}.desk{grid-template-columns:135px 1fr}}
+    @media(min-width:900px){.cover{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(25px,3.7vw,57px);margin-bottom:57px}.cover-photo{aspect-ratio:1.22}.cover-copy{padding:0 0 20px}.cover h1{font-size:clamp(42px,4.4vw,62px)}}
+  </style>
 </Layout>
