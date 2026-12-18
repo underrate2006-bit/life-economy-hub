@@ -8,7 +8,7 @@ const { story:s } = Astro.props;
 const partnerLinks = (affiliateLinks[s.slug] ?? []).filter(x => x.status === "active");
 const partnerPlatforms = [...new Set(partnerLinks.map(x => x.platform))];
 const sources = [...new Map([...(s.videoUrl?[{label:s.videoLabel??"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
-const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr","www.armstextile.com","www.kca.go.kr"]);
+const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr","www.armstextile.com","www.kca.go.kr","towelmuseum.co.kr","m.towelmuseum.co.kr"]);
 const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
 const editorialReferenceHosts:Record<string,string[]> = {"korea-university-campus-dating-show-anam":["www.youtube.com","www.careet.net","kurve.gg"],"isaac-toast-lee-soon-chae-game":["isaac-toast.co.kr","game.donga.com","www.chosun.com","www.youtube.com"],"seven-eleven-hello-kitty-tiramisu":["www.instagram.com","www.yna.co.kr"],"winter-leg-warmer-styling":["www.cosmopolitan.co.kr"]};
 const officialSources=sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||editorialReferenceHosts[s.slug]?.includes(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,s.videoFeature?5:3);
@@ -51,7 +51,7 @@ const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.n
 
 
 <style>
-.affiliate-disclosure{margin:0 0 14px;color:#5935a0;font-size:15px;font-weight:600;line-height:1.55}
+.affiliate-disclosure{margin:0 0 14px;color:#5935a0;font-size:14px;font-weight:600;line-height:1.4}
 .affiliate-disclosure p{margin:0}
 .affiliate-comparison{margin:26px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
 .article-copy .affiliate-comparison h2{margin:0 0 8px;font-size:21px;line-height:1.35}
@@ -63,5 +63,6 @@ const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.n
 .affiliate-name{font-size:16px;font-weight:800;line-height:1.45}
 .affiliate-note{font-size:12px;color:var(--muted);margin:6px 0}
 .affiliate-cta{font-size:13px;font-weight:750;color:#5330b1}
-@media(max-width:540px){.affiliate-grid{grid-template-columns:1fr}.affiliate-comparison{padding:14px}.affiliate-item{padding:12px}.affiliate-disclosure{font-size:15px}}
+@media(max-width:540px){.affiliate-grid{grid-template-columns:1fr}.affiliate-comparison{padding:14px}.affiliate-item{padding:12px}.affiliate-disclosure{font-size:14px}}
 </style>
+
