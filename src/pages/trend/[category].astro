@@ -1,0 +1,52 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { categories, categoryTops, rankChange, EXAMPLE_NOTICE } from "../../data/trends";
+
+export function getStaticPaths() {
+  return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
+}
+const { cat } = Astro.props;
+const list = categoryTops[cat.slug];
+const others = categories.filter((c) => c.slug !== cat.slug);
+---
+<Layout title={`${cat.en} 트렌드 TOP 5`} description={`picklog ${cat.ko} 카테고리 — ${cat.desc}. 지금 뜨는 것과 순위 변동을 정리합니다.`} category={`Trend · ${cat.en}`}>
+<p class="lead">{cat.emoji} {cat.desc} — 이번 주 {cat.ko}에서 주목할 것들입니다.</p>
+<p class="example-note">※ {EXAMPLE_NOTICE}</p>
+<div class="rank-list">
+{list.map((t, i) => {
+  const rank = i + 1;
+  const chg = rankChange(t, rank);
+  return (
+  <div class={`rank-row ${rank <= 3 ? "top3" : ""}`}>
+    <div class="rank-num">{String(rank).padStart(2, "0")}</div>
+    <div><span class="rank-name">{t.name}</span><p class="rank-note">{t.note}</p></div>
+    <div class="rank-side">
+      <div class="score">{t.score}<small> 지수</small></div>
+      <div class={`chg ${chg.cls}`}>{chg.label}</div>
+      <div class="bar"><i style={`width:${t.score}%`}></i></div>
+    </div>
+  </div>);
+})}
+</div>
+<p class="meta">순위 변동은 지난주 카테고리 순위 대비입니다. ▲ 상승 · ▼ 하락 · NEW 신규 진입. (예시 데이터)</p>
+
+<h2>이렇게 판단합니다</h2>
+<div class="note">
+<ul>
+<li>왜 뜨는지 — 유행의 이유가 분명한가</li>
+<li>실제로 소비되고 있는지 — 화제성과 구매가 같이 가는가</li>
+<li>유행이 지나도 가치가 있는지 — 일회성인지 루틴이 되는지</li>
+<li>지금 돈을 써도 괜찮은지 — 가격 대비 활용도가 충분한가</li>
+</ul>
+</div>
+
+<h2>다른 카테고리</h2>
+<div class="grid">
+{others.map((c) => (
+  <div class="card"><span class="badge">{c.en}</span>
+    <p><a href={`/trend/${c.slug}/`}>{c.emoji} {c.ko} TOP 5</a></p>
+    <p>{c.desc}</p>
+  </div>
+))}
+</div>
+</Layout>
