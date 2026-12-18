@@ -18,15 +18,15 @@
 - 모든 수치에 "실제 시세가 아닌 디자인 예시" 명시, 실시간 시세 재배포 없음
 
 ### PICKLOG 리브랜딩
-- 브랜드를 생활경제 허브에서 **PICKLOG**로 전환
+- 브랜드를 **PICKLOG**로 전환
 - 홈(`/`)을 소비 트렌드 큐레이션 랜딩으로 재구성: 마스트헤드, WHAT'S HOT RIGHT NOW 히어로, 주간 TOP 10 랭킹(순위 변동 ▲▼NEW), 분야별 히트맵, 급상승 TOP 5, Hot Picks, Worth It?, New Discovery, 발견 타임라인, 카테고리 6종(Beauty/Fashion/Living/Food/Tech/Experience), 선정 기준, 생활·세금 툴 섹션
 - 랭킹 데이터는 `src/data/trends.ts`로 분리, 화면마다 예시 데이터 고지
 - 기존 URL 전부 유지: `/life/`, `/market/`, `/compare/`, `/posts/*`, `/about/`, `/contact/`, `/privacy/`, `/disclaimer/`, `/trend/`+카테고리 6종
 
 ### 첫 화면 명확화
-- 문제: `/market/` 화면을 첫 페이지로 오인, "돈과 관련된" 문구에 대한 지적
+- 문제: `/market/` 화면을 첫 페이지로 오인, 옛 브랜드 문구에 대한 지적
 - 조치: 홈 마스트헤드에 `WHAT'S HOT RIGHT NOW?` 헤드라인과 리드 문구 추가, 예시 데이터 고지를 랭킹 섹션 위로 이동, `color-scheme: light` 지정으로 다크 강제 변환 방지
-- 홈 소스에서 "돈과 관련"·`/market`·"마켓 펄스"·"MARKET PULSE"·"공시·지표" 노출 없음 확인. `/market/` 자체는 유지
+- 홈 소스에서 옛 브랜드 문구·`/market`·"마켓 펄스"·"MARKET PULSE"·"공시·지표" 노출 없음 확인. `/market/` 자체는 유지
 
 ### 협업 문서 추가
 - `PROJECT_BRIEF.md`: 브랜드 방향, 핵심 기능, 디자인 원칙, 수익화, 기존 사이트 보존
@@ -37,3 +37,7 @@
 - `npm run build` 성공, 32페이지 생성, sitemap 생성 확인
 - 빌드 산출물 `dist/index.html`에서 홈 헤드라인 존재, 금지 문구 0건, `dist/market/index.html` 존재 확인
 - 라이브 홈 fetch로 PICKLOG 랜딩 문구 확인
+
+### 옛 브랜드 문구 전수 제거
+- 전체 소스 grep으로 옛 브랜드 문구 잔여 0건 확인
+- 홈 title·meta description·OG·twitter 문구를 PICKLOG 문구로 통일
