@@ -19,11 +19,11 @@ type Section = { image?:{src:string;alt:string;caption:string;credits?:Link[]}; 
 export type Story = {
  slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; date:string; read:string; image:string; alt:string;
- caption:string; keywords?:string[]; topics?:string[]; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string;
+ caption:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [gwamegi,daiso,modu,cake,kancho,lantern,extra,fashion,city,skirt];
+export const stories:Story[] = [kancho,cake,extra,lantern,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
@@ -60,3 +60,7 @@ export const topics = [
  {id:'daily-ai',label:'AI 일상 활용'},
  {id:'winter-style',label:'겨울 패션'},
 ];
+
+// Only articles with specific, documented short/video references occupy the primary discovery feed.
+export const videoDiscoveries:Story[] = [kancho,cake,extra,lantern];
+export const searchDiscoveries:Story[] = stories.filter(s=>!videoDiscoveries.includes(s));

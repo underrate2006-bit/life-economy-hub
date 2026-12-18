@@ -8,24 +8,32 @@ const sources = [...new Map([...(s.videoUrl?[{label:"원본 영상",href:s.video
 const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr"]);
 const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
 const officialSources=sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,2);
+const nextPick=stories.find(x=>x.slug===s.nextPick?.slug);
+const highlight=(paragraph:string)=>{
+ const words=(s.highlights??[]).filter(Boolean);const parts:{text:string;strong:boolean}[]=[];let rest=paragraph;
+ while(rest.length){const matches=words.map(word=>({word,pos:rest.indexOf(word)})).filter(x=>x.pos>=0).sort((a,b)=>a.pos-b.pos||b.word.length-a.word.length);const m=matches[0];if(!m){parts.push({text:rest,strong:false});break;}if(m.pos>0)parts.push({text:rest.slice(0,m.pos),strong:false});parts.push({text:m.word,strong:true});rest=rest.slice(m.pos+m.word.length);}
+ return parts;
+};
 const currentTopics=topics.filter(t=>s.topics?.includes(t.id));
 const relevance=(x:Story)=>Number(x.field===s.field)*2+(x.topics??[]).filter(t=>s.topics?.includes(t)).length*3;
-const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>relevance(b)-relevance(a)).slice(0,3);
+const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug).sort((a,b)=>relevance(b)-relevance(a)).slice(0,3);
 ---
 <DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex} keywords={s.keywords} category={s.category} field={s.field}>
  <main id="main" class="article">
   <p class="bread"><a href="/trend/">기사 전체</a><span aria-hidden="true"> / </span><a href={`/trend/#${s.field}`}>{s.category}</a></p>
   <h1>{s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
-  <p class="lede">{s.summary}</p>
+  <p class="lede">{highlight(s.summary).map(t=>t.strong?<strong>{t.text}</strong>:t.text)}</p>
   <dl class="facts">{s.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
   <figure class="article-art"><img src={s.image} alt={s.alt} width="1000" height="670" fetchpriority="high" /><figcaption>{s.caption}{s.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>
   {s.noindex && <p class="review-status">편집 검토 중인 글입니다.</p>}
   <div class="article-copy">
+   <details class="article-toc"><summary>궁금한 내용 바로 보기</summary><ol>{s.sections.map((p,i)=><li><a href={`#part-${i+1}`}>{p.heading}</a></li>)}</ol></details>
 
-   {s.sections.map((part,i)=><section id={`part-${i+1}`}><h2>{part.heading}</h2>{part.paragraphs.map(p=><p>{p}</p>)}{part.image && <figure class="article-art section-art"><img src={part.image.src} alt={part.image.alt} width="1000" height="670" loading="lazy" decoding="async" /><figcaption>{part.image.caption}{part.image.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>}{part.table && <div class="info-table-wrap" tabindex="0" aria-label={part.heading}><table class="info-table"><thead><tr>{part.table.headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{part.table.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
+   {s.sections.map((part,i)=><section id={`part-${i+1}`}><h2>{part.heading}</h2>{part.paragraphs.map(p=><p>{highlight(p).map(t=>t.strong?<strong>{t.text}</strong>:t.text)}</p>)}{part.image && <figure class="article-art section-art"><img src={part.image.src} alt={part.image.alt} width="1000" height="670" loading="lazy" decoding="async" /><figcaption>{part.image.caption}{part.image.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>}{part.table && <div class="info-table-wrap" tabindex="0" aria-label={part.heading}><table class="info-table"><thead><tr>{part.table.headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{part.table.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
    {s.prices && <section id="where"><h2>가격과 판매처</h2><div class="price-grid">{s.prices.map(p=><div class="price-card"><span class="seller-label">{p.seller}</span><b>{p.price}</b><p>{p.product}<br/>{p.unit}<br/>{p.status}</p></div>)}</div><p class="fine">가격과 재고는 기사 작성일 기준입니다.</p></section>}
    {directAction && <p class="official-action"><a href={directAction.href}>{directAction.label} ↗</a></p>}
-   <aside class="close">{s.close}</aside>
+   {s.close && <p class="editorial-close">{s.close}</p>}
+   {nextPick && <aside class="next-discovery"><p class="next-discovery-label">이어서 발견하기</p><a href={nextPick.href} class="next-discovery-link"><img src={nextPick.image} alt={nextPick.alt} width="200" height="134" loading="lazy" decoding="async"/><div><strong>{nextPick.short}</strong><p>{s.nextPick?.reason}</p></div><span aria-hidden="true">↗</span></a></aside>}
    {currentTopics.length>0 && <nav class="article-tags" aria-label="관련 주제">{currentTopics.map(t=><a href={`/trend/#topic-${t.id}`}>#{t.label.replaceAll(' ','')}</a>)}</nav>}
 
    <details class="sources"><summary>{["year-end-velvet-skirt","sungsimdang-siru-december","kancho-hopang","gentle-monster-ai-glasses-demo"].includes(s.slug)?"출처 및 구매처":s.field==="experience"||s.slug==="sansa-inpeace"?"출처 및 이용 안내":"출처 및 참고 자료"}</summary><p>{s.evidence}</p>{officialSources.length>0 && <ul>{officialSources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul>}</details>
