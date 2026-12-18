@@ -56,8 +56,8 @@ a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 header{position:sticky;top:0;z-index:20;background:#faf7f0;border-bottom:2px solid var(--ink)}
 header .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:nowrap}
-.logo{font-weight:950;font-size:30px;letter-spacing:-.04em;color:var(--ink);text-decoration:none;line-height:1}
-.logo span{color:var(--lime-d)}
+.logo{font-weight:950;font-size:30px;letter-spacing:-.04em;color:#2737c7;text-decoration:none;line-height:1}
+.logo span{color:inherit}
 nav{display:flex;gap:13px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;white-space:nowrap;-webkit-overflow-scrolling:touch}nav::-webkit-scrollbar{display:none}nav a{color:#3d382f;text-decoration:none;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}nav a:hover{background:var(--lime);padding:0 4px}
 main{padding:28px 0 72px}
 h1{font-size:clamp(30px,6vw,52px);line-height:1.08;letter-spacing:-.03em;margin:8px 0 14px;font-weight:950}
@@ -211,7 +211,7 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 </head>
 <body class:list={[{ editorial: story || bare }]}>
 <header><div class="wrap"><a class="logo" href="/">pick<span>log</span>.</a>
-<nav aria-label="주 메뉴"><a href="/trend/">트렌드</a><a href="/life/">생활·세금</a><a href="/compare/">소비 비교</a><a href="/about/">소개</a></nav></div></header>
+<nav aria-label="주 메뉴"><a href="/trend/" aria-current={Astro.url.pathname.startsWith("/trend/") ? "page" : undefined}>트렌드</a><a href="/life/" aria-current={Astro.url.pathname === "/life/" ? "page" : undefined}>생활·세금</a><a href="/compare/" aria-current={Astro.url.pathname === "/compare/" ? "page" : undefined}>소비 비교</a><a href="/about/" aria-current={Astro.url.pathname === "/about/" ? "page" : undefined}>소개</a></nav></div></header>
 <main class="wrap">
 {!bare && category && <nav aria-label="breadcrumb"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{category}</a> : category}</p></nav>}
 {!bare && category && <span class="badge">{category}</span>}
