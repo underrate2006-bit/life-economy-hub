@@ -8,7 +8,7 @@ const esc = (s: string) =>
 
 export function GET({ site }: { site?: URL }) {
   const origin = site ? site.origin : "https://life-economy-hub.underrate.workers.dev";
-  const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.summary,cat:s.category})), ...posts]
+  const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.summary,cat:s.category,date:s.date})), ...posts]
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
@@ -16,7 +16,7 @@ export function GET({ site }: { site?: URL }) {
       <guid isPermaLink="true">${origin}${p.href}</guid>
       <description>${esc(p.desc)}</description>
       <category>${esc(p.cat)}</category>
-      <pubDate>${PUB_DATE}</pubDate>
+      <pubDate>${'date' in p && typeof p.date === 'string' ? new Date(`${p.date}T00:00:00+09:00`).toUTCString() : PUB_DATE}</pubDate>
     </item>`
     )
     .join("\n");
