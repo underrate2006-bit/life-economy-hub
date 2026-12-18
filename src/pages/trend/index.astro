@@ -1,9 +1,15 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import { quietFeature as f } from "../../data/quiet-feature";
+import "../../styles/pop-edition.css";
 ---
 <Layout story title="트렌드 읽기" description="검증을 마친 PICKLOG 기사와 공식 출처가 있는 가이드를 모았습니다.">
   <p class="lead">최신 트렌드는 검색 변화와 별도의 원본 사례를 확인한 뒤 올립니다. 아래 연말 특집은 주최 측 안내에 근거한 행사 가이드입니다.</p>
-  <div class="story-list">
+  <div class="story-list pop-story-list">
+    <article>
+      <a class="thumb" href={f.href} aria-label={f.title}><img src={f.image} width="1060" height="596" alt={f.imageAlt}/></a>
+      <div><p>인터넷 문화 · <time datetime={f.date}>{f.date}</time></p><h2><a href={f.href}>{f.title}</a></h2><p>{f.description}</p></div>
+    </article>
     <article>
       <a class="thumb" href="/#discover" aria-label="연말 서울의 세 장면"><img src="/images/editorial/lantern.webp" width="1100" height="734" loading="lazy" alt="청계천에서 촬영한 2012년 서울빛초롱축제 자료 사진"/></a>
       <div><p>공간 · 연말 특집</p><h2><a href="/#discover">연말 서울의 세 장면</a></h2><p>한강, 동대문, 청계천에서 만나는 서로 다른 밤. 주최 측 원문에서 확인할 수 있습니다.</p></div>
