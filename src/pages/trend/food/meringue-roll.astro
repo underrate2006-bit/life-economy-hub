@@ -5,8 +5,9 @@ const mary = "https://maryberry.co.uk/recipes/recipe/strawberry-meringue-roulade
 const sally = "https://sallysbakingaddiction.com/meringue-roulade/";
 const ottolenghi = "https://ottolenghi.co.uk/pages/recipes/brown-sugar-meringue-roulade-burnt-honey-apples";
 ---
-<Layout story title={story.title} description={story.summary} category="Trend · Food" date={story.date} ogImagePath={story.image}>
+<Layout story noindex title={story.title} description={story.summary} category="Trend · Food" date={story.date} ogImagePath={story.image}>
 <article class="roll">
+  <p class="meta">편집 검토 중인 글입니다. 현재 검색 추세를 검증하기 전에는 최신 트렌드로 분류하지 않습니다.</p>
 <p class="lead"><strong>속이 폭신한 건 실패가 아니에요.</strong> 머랭롤은 겉의 얇은 머랭과 안쪽의 부드러운 식감을 함께 즐기는 디저트예요. 겉까지 젖듯이 눅눅하다면 굽기, 식히기, 크림을 넣은 시점을 순서대로 보세요. <a href={mary}>메리 베리의 원본 레시피</a></p>
 <figure><img src={story.image} alt={story.alt} width="1160" height="760"/><figcaption>머랭롤의 구조를 설명하기 위한 PICKLOG 일러스트. 실제 조리 비교 사진은 아닙니다.</figcaption></figure>
 <h2>1. 크림 넣기 전부터 겉이 끈적했다면</h2>
@@ -17,7 +18,7 @@ const ottolenghi = "https://ottolenghi.co.uk/pages/recipes/brown-sugar-meringue-
 <p>겉의 바삭함이 가장 중요하면 가능한 한 먹기 가까운 때 조립하는 쪽을 고르세요. 미리 만들어야 한다면 사용하는 레시피의 냉장·준비 안내를 따르고, 냉장해 둔 뒤에도 바삭함이 그대로일 것으로 기대하진 않는 게 좋아요. 과일 종류·크림·습도에 따라 달라져서 ‘무조건 몇 시간’이라는 기준은 확인하지 못했습니다. <a href={sally}>Sally의 미리 준비하는 방법</a></p>
 <h2>왜 다시 검색창에 등장했을까</h2>
 <p>국내에선 11월 하순부터 머랭롤 검색 관심도가 높아졌다고 두 매체가 보도했습니다. 둘 다 구글 트렌드라는 같은 출처를 인용하므로 검색량을 두 번 확인한 것은 아니에요. 시식 후기나 판매 장소보다, 직접 만들 때 겉과 속의 질감을 어떻게 살리는지에 초점을 맞췄습니다. <a href="https://www.yna.co.kr/view/AKR20261205031800030">연합뉴스 12월 6일</a> · <a href="https://mobile.newsis.com/view_amp.html?ar_id=NISX20261207_0003898912">뉴시스 12월 7일</a></p>
-<p class="more"><a href="/trend/">트렌드 기사 전체</a> · <a href="/trend/food/ube-taro/">함께 읽기: 우베와 타로의 차이</a></p>
+<p class="more"><a href="/trend/">트렌드 기사 전체</a></p>
 </article>
 </Layout>
 <style>
