@@ -2,20 +2,20 @@
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../components/DiscoveryCard.astro";
 import { stories, trendReport as t } from "../data/discovery";
-const [lead,...others]=stories;
+const [lead]=stories;
 ---
 <DiscoverLayout title="트렌드 큐레이션" description="릴스와 쇼츠에서 본 음식, 물건, 가볼 만한 곳. 이름부터 가격, 판매처, 운영 시간까지 확인합니다." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home">
   <section class="home-intro" aria-label="픽로그 소개">
-   <div><p class="eyebrow edition">픽로그 <span>01</span></p><h1>트렌드 큐레이션</h1><p class="intro-deck">릴스에서 본 그곳, 쇼츠에 나온 그 물건. 이름부터 찾아보세요.</p></div>
+   <div><h1>요즘 SNS에서 뜨는 것들</h1><p class="intro-deck">궁금했던 제품, 먹거리, 가볼 만한 곳을 찾아보세요.</p></div>
    <a href="/trend/" class="all-pill"><span>기사 전체 보기</span><b aria-hidden="true">↗</b></a>
   </section>
   <section class="signal" aria-labelledby="signal-title">
-   <div class="signal-top"><div><h2 id="signal-title">지그재그 검색어 살펴보기</h2><p>12월 셋째 주 검색량 상승률 · 공개된 예시 4개</p></div><a href={t.source}><time datetime={t.date}>12월 15일</time> 발표 원문 ↗</a></div>
+   <div class="signal-top"><div><h2 id="signal-title">지그재그 급상승 검색어</h2><p>12월 셋째 주 패션 검색량 상승률 · 공개 사례 4개</p></div><a href={t.source}><time datetime={t.date}>12월 15일</time> 발표 원문 ↗</a></div>
    <ol>{t.rows.map(row=><li><b>{row.label}</b><span>+{row.value}%</span></li>)}</ol>
   </section>
-  <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">새로 올라온 글</h2><a href="/trend/">분야별 기사 보기 ↗</a></div>
-   <div class="home-grid"><DiscoveryCard story={lead} lead /><div class="home-side">{others.map(s=><DiscoveryCard story={s} small />)}</div></div>
+  <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">지금 읽어볼 만한 글</h2><a href="/trend/">분야별 기사 보기 ↗</a></div>
+   <div class="editorial-grid">{stories.map(s=><DiscoveryCard story={s} />)}</div>
   </section>
  </main>
 </DiscoverLayout>
