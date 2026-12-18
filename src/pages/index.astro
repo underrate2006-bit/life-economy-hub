@@ -12,7 +12,7 @@ const [lead]=stories;
   </section>
   <section class="signal" aria-labelledby="signal-title">
    <div class="signal-top"><div><h2 id="signal-title">지그재그 급상승 검색어</h2><p>12월 셋째 주 패션 검색량 상승률 · 공개 사례 4개</p></div><a href={t.source}><time datetime={t.date}>12월 15일</time> 발표 원문 ↗</a></div>
-   <ol>{t.rows.map(row=><li><b>{row.label}</b><span>+{row.value}%</span></li>)}</ol>
+   <ol>{t.rows.map(row=><li>{row.label === '연말룩' ? <a href="/trend/read/year-end-velvet-skirt/">{row.label} ↗</a> : <b>{row.label}</b>}<span>+{row.value}%</span></li>)}</ol>
   </section>
   <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">지금 읽어볼 만한 글</h2><a href="/trend/">분야별 기사 보기 ↗</a></div>
    <div class="editorial-grid">{stories.map(s=><DiscoveryCard story={s} />)}</div>

@@ -12,7 +12,7 @@ const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===
   <h1>{s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
   <p class="lede">{s.summary}</p>
   <dl class="facts">{s.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
-  {!s.video && <figure class="article-art"><img src={s.image} alt={s.alt} width="1000" height="670" fetchpriority="high" /><figcaption>{s.caption}{s.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>}
+  {(!s.video || s.field==="fashion") && <figure class="article-art"><img src={s.image} alt={s.alt} width="1000" height="670" fetchpriority="high" /><figcaption>{s.caption}{s.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>}
   {s.video && <details class="embed original-video"><summary>실제 모습은 원본 영상에서 확인하기</summary><iframe title="유튜브 원본 영상" src={`https://www.youtube-nocookie.com/embed/${s.video}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><a href={s.videoUrl}>유튜브에서 보기 ↗</a></details>}
   <div class="article-copy">
    {s.videoUrl && <p class="source-lead"><a class="pill" href={s.videoUrl}>원본 영상 보기 ↗</a></p>}
