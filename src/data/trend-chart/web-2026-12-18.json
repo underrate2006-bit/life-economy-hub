@@ -1,0 +1,89 @@
+{
+  "source": "https://trends.google.com/trending?geo=KR&hl=ko",
+  "collectedAt": "2026-12-18T04:17:17.303Z",
+  "periodLabel": "화면 조회 기준 지난 24시간",
+  "orderLabel": "Google 관련성 순",
+  "region": "대한민국",
+  "entries": [
+    {
+      "term": "전 청조",
+      "volume": "2만+"
+    },
+    {
+      "term": "비서",
+      "volume": "1만+"
+    },
+    {
+      "term": "분리 수거",
+      "volume": "5천+"
+    },
+    {
+      "term": "이준영",
+      "volume": "1만+"
+    },
+    {
+      "term": "가정폭력",
+      "volume": "5천+"
+    },
+    {
+      "term": "장윤정",
+      "volume": "2만+"
+    },
+    {
+      "term": "보령시",
+      "volume": "5천+"
+    },
+    {
+      "term": "학교",
+      "volume": "5천+"
+    },
+    {
+      "term": "조혜련",
+      "volume": "5천+"
+    },
+    {
+      "term": "재난지원금",
+      "volume": "2천+"
+    },
+    {
+      "term": "현대 싼타페",
+      "volume": "5천+"
+    },
+    {
+      "term": "빅테크",
+      "volume": "2천+"
+    },
+    {
+      "term": "박근형",
+      "volume": "5천+"
+    },
+    {
+      "term": "대한민국의 합동참모의장",
+      "volume": "2천+"
+    },
+    {
+      "term": "임금",
+      "volume": "1만+"
+    },
+    {
+      "term": "이준호",
+      "volume": "2천+"
+    },
+    {
+      "term": "축구",
+      "volume": "5천+"
+    },
+    {
+      "term": "정수빈",
+      "volume": "2천+"
+    },
+    {
+      "term": "노소영",
+      "volume": "2천+"
+    },
+    {
+      "term": "손 새은",
+      "volume": "2천+"
+    }
+  ]
+}

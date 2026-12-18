@@ -1,0 +1,26 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { live, webArchive, collectorStatus, stale, when, volumeLabel, searchDetail, sourceHelp } from "../../data/trend-chart";
+---
+<Layout story title="대한민국 급상승 검색어 차트" description="Google Trends 대한민국 급상승 검색어의 수집 시각, 제공 순서와 검색량 구간을 확인하세요.">
+  <p class="intro"><a href="/">홈으로</a> · <a href={live.webSource}>자료: Google Trends</a> · <a href={sourceHelp}>Google 지표 설명</a></p>
+  <section aria-labelledby="latest">
+    <h2 id="latest">최근 RSS {live.entries.length}개</h2>
+    <p>{live.region} · {live.orderLabel} · {live.periodLabel} · <time datetime={live.collectedAt}>{when(live.collectedAt)} KST 수집</time>.</p>
+    {stale && <p role="status">갱신 지연. 마지막 정상 수집 항목을 표시합니다. 최근 확인: {when(collectorStatus.checkedAt)} KST.</p>}
+    <p>검색량은 Google이 제공한 구간이며, 대한민국 전체 검색어 순위나 달력상 전일 집계가 아닙니다. 순위 변동은 비교 기준을 검증하기 전까지 표시하지 않습니다.</p>
+    <ol>{live.entries.map(row=><li><a href={searchDetail(row.term)}>{row.term}</a><span>{volumeLabel(row.volume)}</span></li>)}</ol>
+  </section>
+  <section id="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title">TOP {webArchive.entries.length} 기록</h2>
+    <p><a href={webArchive.source}>Google Trends 공개 화면</a> · 대한민국 · {webArchive.periodLabel} · {webArchive.orderLabel} · <time datetime={webArchive.collectedAt}>{when(webArchive.collectedAt)} KST 조회</time>.</p>
+    <p>이 목록은 RSS와 기간·정렬 기준이 다릅니다. 두 목록을 섞어 순위나 변동을 계산하지 않습니다.</p>
+    <ol>{webArchive.entries.map(row=><li><a href={searchDetail(row.term)}>{row.term}</a><span>{volumeLabel(row.volume)}</span></li>)}</ol>
+  </section>
+</Layout>
+<style>
+ol{max-width:700px;padding-left:24px;margin:12px 0 24px}
+li{padding:8px 0;border-bottom:1px solid #ddd7d0}
+li span{float:right;margin-left:12px;color:#45423d;font-variant-numeric:tabular-nums}
+li a{overflow-wrap:anywhere}
+</style>
