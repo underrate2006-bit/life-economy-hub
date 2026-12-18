@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="760" viewBox="0 0 1160 760" role="img" aria-label="머랭롤 단면 설명 그림">
+<rect width="1160" height="760" rx="35" fill="#f6e3e9"/>
+<ellipse cx="580" cy="385" rx="370" ry="285" fill="#faeff0" stroke="#813e53" stroke-width="3"/>
+<path d="M343 470c-61-82-43-213 48-286 106-84 290-53 386 34 85 77 92 206 25 304-66 98-227 126-347 86-47-16-85-38-112-72" fill="#fcf2df" stroke="#ad725d" stroke-width="9" stroke-linecap="round"/>
+<path d="M411 458c-34-63-7-137 46-172 79-51 194-30 251 26 44 43 44 114 3 163-42 50-117 67-190 39-35-13-57-40-62-70-7-37 17-70 49-81 33-11 77 2 94 28" fill="none" stroke="#e3a9b7" stroke-width="53" stroke-linecap="round"/>
+<path d="M426 365q18-16 37 4t-1 35q-24 18-41-8t5-31M676 323q19-14 36 7t-5 33q-24 14-36-6t5-34M591 488q21-17 36 4t-3 36q-26 7-42-10t9-30" fill="#993b63"/>
+<path d="M393 235h-85l-115-70M691 452h94l122 72" stroke="#813e53" stroke-width="4" fill="none" stroke-linecap="round"/>
+<text x="70" y="144" fill="#5e293c" font-family="sans-serif" font-size="32" font-weight="700">겉: 얇은 머랭</text><text x="858" y="575" fill="#5e293c" font-family="sans-serif" font-size="32" font-weight="700">속: 크림·과일</text>
+</svg>

@@ -15,3 +15,12 @@ export const ubeStory = {
   phil: "https://cpbrd.congress.gov.ph/wp-content/uploads/2026/11/PB2026-10-UBE-QUITOUS-POTENTIAL-PERSISTENT-CHALLENGES-AN-ASSESSMENT-OF-THE-PHILIPPINE-UBE-INDUSTRY-2.pdf",
   kotra: "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?CONTENTS_NO=1&MENU_ID=180&SITE_NO=3&bbsGbn=243&bbsSn=243&pNttSn=241542",
 } as const;
+
+export const meringueStory = {
+  href: "/trend/food/meringue-roll/",
+  title: "머랭롤은 왜 눅눅해질까? 굽기·크림·보관에서 확인할 3가지",
+  summary: "머랭롤이 눅눅해졌다면 굽기, 식히기, 크림을 올린 시점을 나눠 보세요. 레시피마다 다른 준비·보관법을 비교했습니다.",
+  date: "2026-12-18",
+  image: "/images/editorial/meringue-roll.svg",
+  alt: "머랭롤 단면에서 바깥 머랭과 안쪽 크림을 구분한 일러스트",
+} as const;
