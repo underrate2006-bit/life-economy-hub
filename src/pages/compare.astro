@@ -34,7 +34,7 @@ const intents = [
 <h2><span class="en">By Category</span>카테고리에서 발견하기</h2>
 <p>비교할 후보는 트렌드 랭킹에서 먼저 발견합니다. 카테고리별 TOP 5와 순위 변동을 확인하세요.</p>
 <div class="grid">
-{categories.map((c) => (<div class="card"><span class="badge">{c.en}</span><p><a href={`/trend/${c.slug}/`}>{c.emoji} {c.ko} 트렌드 TOP 5</a></p><p>{c.desc}</p></div>))}
+{categories.map((c) => (<div class="card"><span class="badge">{c.en}</span><p><a href={`/trend/${c.slug}/`}>{c.ko} 트렌드 TOP 5</a></p><p>{c.desc}</p></div>))}
 </div>
 
 <h2><span class="en">How We Compare</span>비교 원칙</h2>

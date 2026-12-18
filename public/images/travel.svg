@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="국내 소도시 여행 일러스트">
+<rect width="800" height="600" fill="#a8c3c7"/>
+<circle cx="660" cy="110" r="150" fill="#b8e62e" opacity=".85"/>
+<path d="M90 600 V300 a170 170 0 0 1 340 0 V600 Z" fill="#fff" opacity=".45"/>
+<g stroke="#141310" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 500 L280 260 l130 150 110-190 200 280Z" fill="#7d9b76"/>
+<circle cx="620" cy="150" r="58" fill="#fff"/><path d="M620 105 a45 45 0 1 1-32 77 L620 245 l32-63 a45 45 0 0 0-32-77Z" fill="#c96f4a"/>
+<circle cx="620" cy="150" r="17" fill="#fff"/>
+<rect x="250" y="390" width="230" height="130" rx="24" fill="#c96f4a"/>
+<path d="M320 390 v-45 a45 45 0 0 1 90 0 v45 M250 450 h230" fill="none"/>
+<circle cx="305" cy="535" r="18" fill="#141310"/><circle cx="430" cy="535" r="18" fill="#141310"/></g>
+<g fill="#141310"><circle cx="90" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
+<text x="48" y="556" font-family="Arial,sans-serif" font-size="26" font-weight="900" letter-spacing="6" fill="#141310">PICKLOG</text>
+</svg>

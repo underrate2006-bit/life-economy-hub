@@ -1,29 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import { posts } from "../data/posts";
-import { categories, categoryTops, weeklyTop, risingTop, rankChange, catName, EXAMPLE_NOTICE } from "../data/trends";
+import { categories, categoryTops, weeklyTop, risingTop, rankChange, catName, categoryImage, trendImage, EXAMPLE_NOTICE } from "../data/trends";
 const lifePosts = posts.filter((p) => p.cat === "생활·세금 툴");
-const grad: Record<string,string> = {
-  beauty:"linear-gradient(135deg,#ff8fb2,#c2185b 60%,#6a0dad)",
-  fashion:"linear-gradient(135deg,#ffd166,#ef476f 60%,#7b2cbf)",
-  living:"linear-gradient(135deg,#f4a261,#bc6c25 60%,#606c38)",
-  food:"linear-gradient(135deg,#95d5b2,#2d6a4f 60%,#081c15)",
-  tech:"linear-gradient(135deg,#4cc9f0,#4361ee 60%,#10002b)",
-  experience:"linear-gradient(135deg,#ffb703,#fb8500 55%,#023047)",
-};
-const emoji: Record<string,string> = Object.fromEntries(categories.map(c=>[c.slug,c.emoji]));
 const top1 = weeklyTop[0]; const top1Chg = rankChange(top1,1);
 const heat = categories.map(c=>{
   const list = categoryTops[c.slug];
   const avg = Math.round(list.reduce((s,t)=>s+t.score,0)/list.length);
   return {...c, avg, lead:list[0].name};
 }).sort((a,b)=>b.avg-a.avg);
-const heatBg = (v:number)=> v>=80 ? "#b8e62e" : v>=74 ? "#dff2a0" : v>=68 ? "#f6e7b8" : "#f3d9c8";
 const picks = [
-  {name:"홈케어 디바이스", cat:"beauty", price:"가격대 10만~50만 원대", worth:78, note:"시술 대체재로 뜨는 중. 비싼 모델부터 사기보다 사용 빈도부터 따져야 합니다."},
-  {name:"저당 간식", cat:"food", price:"가격대 1만 원 안팎", worth:71, note:"신규 진입 트렌드. 맛 검증이 안 되면 재구매가 끊기는 구간입니다."},
-  {name:"미니 빔프로젝터", cat:"tech", price:"가격대 10만~30만 원대", worth:64, note:"자취·캠핑 수요는 꾸준하지만 밝기 스펙 과장을 먼저 걸러야 합니다."},
-  {name:"홈카페 소품", cat:"living", price:"가격대 1만~5만 원대", worth:83, note:"머신보다 소품·원두에서 전환이 빠릅니다. 작게 시작하기 좋은 축입니다."},
+  {name:"홈케어 디바이스", img:"/images/beauty-device.svg", verdict:"Wait · 가격 검증 후", cat:"beauty", price:"가격대 10만~50만 원대", worth:78, note:"시술 대체재로 뜨는 중. 비싼 모델부터 사기보다 사용 빈도부터 따져야 합니다."},
+  {name:"저당 간식", img:"/images/snack.svg", verdict:"Worth It? · 맛 검증", cat:"food", price:"가격대 1만 원 안팎", worth:71, note:"신규 진입 트렌드. 맛 검증이 안 되면 재구매가 끊기는 구간입니다."},
+  {name:"미니 빔프로젝터", img:"/images/projector.svg", verdict:"Skip · 스펙 과장 주의", cat:"tech", price:"가격대 10만~30만 원대", worth:64, note:"자취·캠핑 수요는 꾸준하지만 밝기 스펙 과장을 먼저 걸러야 합니다."},
+  {name:"홈카페 소품", img:"/images/homecafe.svg", verdict:"Worth It · 작게 시작", cat:"living", price:"가격대 1만~5만 원대", worth:83, note:"머신보다 소품·원두에서 전환이 빠릅니다. 작게 시작하기 좋은 축입니다."},
 ];
 const timeline = [
   {when:"New Discovery", title:"저당 간식, TOP 10 신규 진입", note:"다이어트 시즌과 맞물려 처음 순위에 들어왔습니다. 다음 주 유지 여부가 관건입니다."},
@@ -44,7 +34,7 @@ const timeline = [
 
 <section class="hero-grid">
   <a class="discovery" href="#weekly-top">
-    <div class="art" style={`background:${grad[top1.cat]}`}></div>
+    <div class="art"><img src={trendImage(top1)} alt={`${top1.name} 에디토리얼 일러스트`} width="800" height="600" fetchpriority="high"></div>
     <div class="shade"></div>
     <div class="body">
       <span class="badge">This Week's Discovery</span>
@@ -53,22 +43,11 @@ const timeline = [
       <p>{top1.note} · 트렌드 지수 {top1.score} · 지난주 대비 {top1Chg.label} (예시)</p>
     </div>
   </a>
-  <div class="hero-side">
-    <a class="mini-card dark" href="#weekly-top">
-      <p class="kicker">WHAT'S HOT RIGHT NOW?</p>
-      <div class="num">TOP 10</div>
-      <p>이번 주 주목해야 할 소비 트렌드와 순위 변동을 한 화면에 정리했습니다.</p>
-    </a>
-    <a class="mini-card" href="#heatmap">
-      <p class="kicker">Trend Heatmap</p>
-      <div class="num">{heat[0].en} {heat[0].avg}</div>
-      <p>분야별 관심도 평균이 가장 높은 축입니다. 대표 트렌드는 {heat[0].lead}. (예시)</p>
-    </a>
-    <a class="mini-card" href="#hot-picks">
-      <p class="kicker">Hot Picks</p>
-      <div class="num">Worth It?</div>
-      <p>뜨는 것 중에서 실제로 돈을 써도 괜찮은 것만 골라 평가합니다.</p>
-    </a>
+  <div class="hero-list">
+    <a href="#weekly-top"><span><span class="kicker">Weekly Ranking</span><p>이번 주 소비 트렌드와 순위 변동을 한 화면에</p></span><span class="num">TOP 10 →</span></a>
+    <a href="#heatmap"><span><span class="kicker">Trend Heatmap</span><p>분야별 관심도 1위 {heat[0].lead} (예시)</p></span><span class="num">{heat[0].en} {heat[0].avg}</span></a>
+    <a href="#hot-picks"><span><span class="kicker">Hot Picks</span><p>뜨는 것 중 실제로 돈을 써도 괜찮은 것만</p></span><span class="num">Worth It?</span></a>
+    <a href="#new-discovery"><span><span class="kicker">New Discovery</span><p>아직 대중화 전, 먼저 발견한 신호</p></span><span class="num">NEW 3</span></a>
   </div>
 </section>
 
@@ -80,9 +59,9 @@ const timeline = [
   const rank=i+1; const chg=rankChange(t,rank);
   return (
   <article class="rank-card">
-    <div class="rank-art" style={`background:${grad[t.cat]}`}>
+    <div class="rank-art">
+      <img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading={rank===1?"eager":"lazy"}>
       <span class="rnum">{String(rank).padStart(2,"0")}</span>
-      <span class="emoji">{emoji[t.cat]}</span>
     </div>
     <div class="rank-body">
       <div><span class="cat-chip">{catName(t.cat)}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
@@ -99,9 +78,9 @@ const timeline = [
 <h2 id="heatmap"><span class="en">Trend Heatmap</span>분야별 관심도 히트맵</h2>
 <div class="heat">
 {heat.map(c=>(
-  <a class="heat-cell" href={`/trend/${c.slug}/`} style={`background:${heatBg(c.avg)}`}>
-    <span class="h-name">{c.emoji} {c.en}</span>
-    <span><span class="h-score">{c.avg}</span><br><small>대표 · {c.lead} (예시)</small></span>
+  <a class="heat-cell" href={`/trend/${c.slug}/`}>
+    <span class="h-name">{c.en}</span>
+    <span><span class="h-score">{c.avg}</span><span class="heat-bar"><i style={`width:${c.avg}%`}></i></span><small>대표 · {c.lead} (예시)</small></span>
   </a>
 ))}
 </div>
@@ -123,9 +102,9 @@ const timeline = [
 <div class="pick-grid">
 {picks.map(p=>(
   <article class="pick-card">
-    <div class="pick-art" style={`background:${grad[p.cat]}`}>{emoji[p.cat]}</div>
+    <div class="pick-art"><img src={p.img} alt={`${p.name} 상품 일러스트`} width="800" height="600" loading="lazy"></div>
     <div class="pick-body">
-      <span class="cat-chip">{catName(p.cat)}</span>
+      <span class="cat-chip">{catName(p.cat)}</span> <span class="verdict">{p.verdict}</span>
       <h3>{p.name}</h3>
       <p>{p.note}</p>
       <div class="price">{p.price}</div>
@@ -163,8 +142,9 @@ const timeline = [
 <h2><span class="en">Category Discovery</span>카테고리별 발견</h2>
 <div class="cat-grid">
 {categories.map(c=>(
-  <a class="cat-card" href={`/trend/${c.slug}/`} style={`background:${grad[c.slug]}`}>
-    <div class="body"><div class="en">{c.emoji} {c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div>
+  <a class="cat-card" href={`/trend/${c.slug}/`}>
+    <img src={categoryImage[c.slug]} alt={`${c.en} 카테고리 에디토리얼 일러스트`} width="800" height="600" loading="lazy">
+    <div class="body"><div class="en">{c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div>
   </a>
 ))}
 </div>

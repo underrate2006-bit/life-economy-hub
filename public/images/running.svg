@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="러닝 크루 룩 운동화 일러스트">
+<rect width="800" height="600" fill="#b8e62e"/>
+<circle cx="660" cy="110" r="150" fill="#b8e62e" opacity=".85"/>
+<path d="M90 600 V300 a170 170 0 0 1 340 0 V600 Z" fill="#fff" opacity=".45"/>
+<g stroke="#141310" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 420 q160-25 250-105 l70 55 q120 25 235 20 l15 75 q-300 35-570 10Z" fill="#fff"/>
+<path d="M120 475 q300 25 570-10" fill="none"/><path d="M330 350 l55 45 M375 322 l55 48 M420 300 l50 50" fill="none"/>
+<path d="M90 250 h190 M60 310 h150 M120 190 h120" fill="none"/>
+<circle cx="620" cy="180" r="55" fill="#fff"/><path d="M620 140 v45 l35 25" fill="none"/></g>
+<g fill="#141310"><circle cx="90" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
+<text x="48" y="556" font-family="Arial,sans-serif" font-size="26" font-weight="900" letter-spacing="6" fill="#141310">PICKLOG</text>
+</svg>

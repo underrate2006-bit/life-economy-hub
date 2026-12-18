@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="홈카페 세팅 일러스트">
+<rect width="800" height="600" fill="#e3d5b8"/>
+<circle cx="660" cy="110" r="150" fill="#b8e62e" opacity=".85"/>
+<path d="M90 600 V300 a170 170 0 0 1 340 0 V600 Z" fill="#fff" opacity=".45"/>
+<g stroke="#141310" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="215" y="150" width="250" height="300" rx="24" fill="#2b2b28"/>
+<rect x="250" y="190" width="180" height="90" rx="14" fill="#a8c3c7"/>
+<circle cx="340" cy="330" r="34" fill="#b8e62e"/>
+<path d="M300 450 v45 M380 450 v45" fill="none"/>
+<path d="M500 350 h130 v90 a55 55 0 0 1-110 0 v-90Z" fill="#fff"/>
+<path d="M630 375 q65 15 0 70" fill="none"/><path d="M535 315 q20-35 0-65 M585 315 q20-35 0-65" fill="none"/>
+<ellipse cx="565" cy="500" rx="120" ry="18" fill="#fff"/>
+<circle cx="180" cy="500" r="22" fill="#c96f4a"/><circle cx="240" cy="515" r="18" fill="#c96f4a"/></g>
+<g fill="#141310"><circle cx="90" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
+<text x="48" y="556" font-family="Arial,sans-serif" font-size="26" font-weight="900" letter-spacing="6" fill="#141310">PICKLOG</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="미니멀 인테리어 일러스트">
+<rect width="800" height="600" fill="#f4eee1"/>
+<circle cx="660" cy="110" r="150" fill="#b8e62e" opacity=".85"/>
+<path d="M90 600 V300 a170 170 0 0 1 340 0 V600 Z" fill="#fff" opacity=".45"/>
+<g stroke="#141310" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<rect x="150" y="330" width="420" height="140" rx="36" fill="#7d9b76"/>
+<rect x="180" y="255" width="170" height="110" rx="30" fill="#fff"/><rect x="370" y="255" width="170" height="110" rx="30" fill="#e3d5b8"/>
+<path d="M150 470 v45 M570 470 v45" fill="none"/>
+<path d="M650 500 V300 M590 300 h120 l-25-95 h-70Z" fill="#b8e62e"/>
+<path d="M105 500 v-90 M105 410 q-55-20-45-80 M105 395 q55-35 40-95" fill="none"/>
+<path d="M70 500 h75 l-12 55 H82Z" fill="#c96f4a"/></g>
+<g fill="#141310"><circle cx="90" cy="90" r="6"/><circle cx="130" cy="90" r="6"/><circle cx="170" cy="90" r="6"/></g>
+<text x="48" y="556" font-family="Arial,sans-serif" font-size="26" font-weight="900" letter-spacing="6" fill="#141310">PICKLOG</text>
+</svg>

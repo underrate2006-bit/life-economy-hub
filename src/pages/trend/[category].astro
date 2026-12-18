@@ -1,14 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { categories, categoryTops, rankChange, EXAMPLE_NOTICE } from "../../data/trends";
-const grad: Record<string,string> = {
-  beauty:"linear-gradient(135deg,#ff8fb2,#c2185b 60%,#6a0dad)",
-  fashion:"linear-gradient(135deg,#ffd166,#ef476f 60%,#7b2cbf)",
-  living:"linear-gradient(135deg,#f4a261,#bc6c25 60%,#606c38)",
-  food:"linear-gradient(135deg,#95d5b2,#2d6a4f 60%,#081c15)",
-  tech:"linear-gradient(135deg,#4cc9f0,#4361ee 60%,#10002b)",
-  experience:"linear-gradient(135deg,#ffb703,#fb8500 55%,#023047)",
-};
+import { categories, categoryTops, rankChange, categoryImage, trendImage, EXAMPLE_NOTICE } from "../../data/trends";
 export function getStaticPaths() {
   return categories.map((c) => ({ params: { category: c.slug }, props: { cat: c } }));
 }
@@ -17,16 +9,14 @@ const list = categoryTops[cat.slug];
 const others = categories.filter((c) => c.slug !== cat.slug);
 ---
 <Layout title={`${cat.en} 트렌드 TOP 5`} description={`picklog ${cat.ko} 카테고리 — ${cat.desc}. 지금 뜨는 것과 순위 변동을 정리합니다.`} category={`Trend · ${cat.en}`}>
-<p class="lead">{cat.emoji} {cat.desc} — 이번 주 {cat.ko}에서 주목할 것들입니다.</p>
+<p class="lead">{cat.desc} — 이번 주 {cat.ko}에서 주목할 것들입니다.</p>
 <p class="example-note">※ {EXAMPLE_NOTICE}</p>
 <div class="rank-grid">
 {list.map((t, i) => {
   const rank = i + 1;
   const chg = rankChange(t, rank);
   return (<article class="rank-card">
-    <div class="rank-art" style={`background:${grad[t.cat]}`}>
-      <span class="rnum">{String(rank).padStart(2,"0")}</span>
-    </div>
+    <div class="rank-art"><img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><span class="rnum">{String(rank).padStart(2,"0")}</span></div>
     <div class="rank-body">
       <div><span class="cat-chip">{t.cat}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
       <div class="rank-name">{t.name}</div>
@@ -50,9 +40,7 @@ const others = categories.filter((c) => c.slug !== cat.slug);
 <h2><span class="en">More Discovery</span>다른 카테고리</h2>
 <div class="cat-grid">
 {others.map((c) => (
-  <a class="cat-card" href={`/trend/${c.slug}/`} style={`background:${grad[c.slug]}`}>
-    <div class="body"><div class="en">{c.emoji} {c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div>
-  </a>
+  <a class="cat-card" href={`/trend/${c.slug}/`}><img src={categoryImage[c.slug]} alt={`${c.en} 카테고리 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><div class="body"><div class="en">{c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div></a>
 ))}
 </div>
 </Layout>

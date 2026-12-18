@@ -102,3 +102,16 @@ export function rankChange(item: TrendItem, rank: number): { label: string; cls:
 export function catName(slug: string): string {
   return categories.find((c) => c.slug === slug)?.en ?? slug;
 }
+
+// 자체 제작 에디토리얼 일러스트 (public/images/*.svg) — 외부 이미지·무단 URL 사용 없음
+export const categoryImage: Record<string,string> = {
+  beauty:"/images/beauty-device.svg", fashion:"/images/running.svg", living:"/images/homecafe.svg",
+  food:"/images/food-bowl.svg", tech:"/images/projector.svg", experience:"/images/travel.svg",
+};
+const trendImages: Record<string,string> = {
+  "저속노화 식단":"/images/food-bowl.svg","홈케어 디바이스":"/images/beauty-device.svg","홈카페 세팅":"/images/homecafe.svg",
+  "무선 청소기":"/images/vacuum.svg","저당 간식":"/images/snack.svg","미니 빔프로젝터":"/images/projector.svg",
+  "휴대용 마사지기":"/images/massager.svg","미니멀 인테리어":"/images/interior.svg","러닝 크루 룩":"/images/running.svg",
+  "국내 소도시 여행":"/images/travel.svg",
+};
+export function trendImage(t: TrendItem): string { return trendImages[t.name] ?? categoryImage[t.cat]; }

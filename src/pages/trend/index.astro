@@ -1,29 +1,19 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { categories, categoryTops, rankChange, EXAMPLE_NOTICE } from "../../data/trends";
-const grad: Record<string,string> = {
-  beauty:"linear-gradient(135deg,#ff8fb2,#c2185b 60%,#6a0dad)",
-  fashion:"linear-gradient(135deg,#ffd166,#ef476f 60%,#7b2cbf)",
-  living:"linear-gradient(135deg,#f4a261,#bc6c25 60%,#606c38)",
-  food:"linear-gradient(135deg,#95d5b2,#2d6a4f 60%,#081c15)",
-  tech:"linear-gradient(135deg,#4cc9f0,#4361ee 60%,#10002b)",
-  experience:"linear-gradient(135deg,#ffb703,#fb8500 55%,#023047)",
-};
+import { categories, categoryTops, rankChange, categoryImage, trendImage, EXAMPLE_NOTICE } from "../../data/trends";
 ---
 <Layout title="카테고리별 트렌드 TOP" description="picklog 카테고리별 소비 트렌드 랭킹 — Beauty, Fashion, Living, Food, Tech, Experience." category="Trend">
 <p class="lead">분야별로 지금 뜨는 것을 골랐습니다. 구매 의도가 있는 트렌드 중심으로 봅니다.</p>
 <p class="example-note">※ {EXAMPLE_NOTICE}</p>
 {categories.map((c) => (
 <section>
-<h2><span class="en">{c.en}</span>{c.emoji} {c.ko} TOP 5 <a href={`/trend/${c.slug}/`} style="font-size:16px">전체 보기 →</a></h2>
+<h2><span class="en">{c.en}</span>{c.ko} TOP 5 <a href={`/trend/${c.slug}/`} style="font-size:16px">전체 보기 →</a></h2>
 <div class="rank-grid">
 {categoryTops[c.slug].map((t, i) => {
   const rank = i + 1;
   const chg = rankChange(t, rank);
   return (<article class="rank-card">
-    <div class="rank-art" style={`background:${grad[t.cat]}`}>
-      <span class="rnum">{String(rank).padStart(2,"0")}</span>
-    </div>
+    <div class="rank-art"><img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading="lazy"><span class="rnum">{String(rank).padStart(2,"0")}</span></div>
     <div class="rank-body">
       <div><span class="cat-chip">{t.cat}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
       <div class="rank-name">{t.name}</div>
