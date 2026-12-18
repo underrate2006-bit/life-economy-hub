@@ -1,6 +1,27 @@
 ---
-const { title, description = "지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 고르는 트렌드 큐레이션", category = "", date = "", bare = false } = Astro.props;
+import { posts } from "../data/posts";
+const { title, description = "지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 고르는 트렌드 큐레이션", category = "", date = "", bare = false, noindex = false } = Astro.props;
 const siteName = "picklog";
+const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const canonical = new URL(Astro.url.pathname, origin).href;
+const ogImage = new URL("/og.svg", origin).href;
+const isArticle = Boolean(date);
+const ogType = isArticle ? "article" : "website";
+const catUrl: Record<string,string> = { "생활·세금 툴": "/life/", "소비 비교": "/compare/", "공시·지표": "/market/", "Trend": "/trend/" };
+const parentUrl = catUrl[category] || (category.startsWith("Trend") ? "/trend/" : "");
+const related = isArticle ? posts.filter((x) => x.cat === category && x.href !== Astro.url.pathname).slice(0, 4) : [];
+const org = { "@type": "Organization", "name": siteName, "url": origin + "/" };
+const jsonLd: any[] = [];
+if (bare) jsonLd.push({ "@context": "https://schema.org", "@type": "WebSite", "name": siteName, "url": origin + "/", "inLanguage": "ko-KR", "publisher": org });
+jsonLd.push(isArticle
+  ? { "@context": "https://schema.org", "@type": "Article", "headline": title, "description": description, "inLanguage": "ko-KR", "datePublished": date, "mainEntityOfPage": canonical, "image": ogImage, "author": org, "publisher": org }
+  : { "@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "inLanguage": "ko-KR", "url": canonical, "isPartOf": { "@type": "WebSite", "name": siteName, "url": origin + "/" } });
+if (!bare && category) {
+  const items: any[] = [{ "@type": "ListItem", "position": 1, "name": "홈", "item": origin + "/" }];
+  if (parentUrl && parentUrl !== Astro.url.pathname) items.push({ "@type": "ListItem", "position": 2, "name": category, "item": origin + parentUrl });
+  items.push({ "@type": "ListItem", "position": items.length + 1, "name": title, "item": canonical });
+  jsonLd.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items });
+}
 ---
 <!doctype html>
 <html lang="ko">
@@ -12,15 +33,19 @@ const siteName = "picklog";
 <meta name="description" content={description} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:type" content="article" />
+<meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={siteName} />
-<meta property="og:url" content={Astro.url.href} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
-<meta name="robots" content="index,follow" />
-<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":siteName}})} />
-<link rel="canonical" href={Astro.url.href} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="robots" content={noindex ? "noindex,follow" : "index,follow"} />
+{jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+<link rel="canonical" href={canonical} />
+<link rel="alternate" type="application/rss+xml" title="picklog RSS" href="/rss.xml" />
 <style>
 :root{color-scheme:light;--ink:#111;--paper:#faf7f0;--muted:#6b6257;--line:#e7dfd2;--lime:#b8e62e;--lime-d:#5c8a00;--red:#e03e2d;--blue:#2456d6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -143,13 +168,21 @@ ul li,ol li{margin:6px 0}label{display:block;font-weight:700;font-size:15px}
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/">pick<span>log</span>.</a>
-<nav><a href="/trend/">Trend TOP</a><a href="/trend/beauty/">Beauty</a><a href="/trend/fashion/">Fashion</a><a href="/trend/living/">Living</a><a href="/trend/food/">Food</a><a href="/trend/tech/">Tech</a><a href="/trend/experience/">Experience</a><a href="/life/">생활·세금</a><a href="/about/">소개</a></nav></div></header>
+<nav><a href="/trend/">Trend TOP</a><a href="/trend/beauty/">Beauty</a><a href="/trend/fashion/">Fashion</a><a href="/trend/living/">Living</a><a href="/trend/food/">Food</a><a href="/trend/tech/">Tech</a><a href="/trend/experience/">Experience</a><a href="/life/">생활·세금</a><a href="/trend/">Trend TOP</a><a href="/compare/">소비 비교</a><a href="/life/">생활·세금</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">
-{!bare && category && <p class="meta"><a href="/">홈</a> › {category}</p>}
+{!bare && category && <nav aria-label="breadcrumb"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{category}</a> : category}</p></nav>}
 {!bare && category && <span class="badge">{category}</span>}
 {!bare && <h1>{title}</h1>}
 {!bare && date && <p class="meta">{date} · picklog 편집팀</p>}
 <slot />
+{related.length > 0 && (
+<section aria-label="관련 글">
+<h2><span class="en">Related</span>함께 보면 좋은 글</h2>
+<div class="grid">
+{related.map((r) => (<div class="card"><span class="badge">{r.cat}</span><p><a href={r.href}>{r.title}</a></p><p>{r.desc}</p></div>))}
+</div>
+</section>
+)}
 </main>
 <footer><div class="wrap">
 <a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">투자 면책 고지</a>

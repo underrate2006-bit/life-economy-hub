@@ -41,3 +41,11 @@
 ### 옛 브랜드 문구 전수 제거
 - 전체 소스 grep으로 옛 브랜드 문구 잔여 0건 확인
 - 홈 title·meta description·OG·twitter 문구를 PICKLOG 문구로 통일
+
+### SEO 요구사항 반영 (2026-12-18)
+- PROJECT_BRIEF.md에 SEO 및 유입 성장 전략 섹션 추가 (검색/SNS/재방문 분리, 검색 의도 5종, 주간 운영안, 측정 지표)
+- Layout 구조화 데이터 구분: 홈 WebSite, 글 Article(날짜·이미지 포함), 그 외 WebPage, 카테고리 BreadcrumbList. og:type·og:locale·og:image·twitter 이미지 추가, canonical을 site 기준 절대 URL로 고정
+- public/og.svg (1200x630) 자체 제작 — 바이너리 PNG는 현재 푸시 경로(UTF-8 전용)로 올릴 수 없어 SVG 사용, PNG 전환은 추후 과제, RSS 피드 `/rss.xml` 추가 (네이버 서치어드바이저 제출용), 404 noindex
+- 내부 링크: 글 하단 관련 글 자동 노출, 푸터에 Trend TOP·소비 비교·생활·세금 추가, 트렌드 카테고리 → 소비 비교 허브 링크
+- `/compare/`를 구매·비교·트렌드·정보·랭킹 검색 의도별 허브로 확장 (구매 가이드·비교표 자리는 준비 중 표시, 제휴 링크 0 유지)
+- 기존 URL·title·메타 보존, 이미지 태그 0개라 alt 대상 없음 (도입 시 alt 필수 규칙 브리프 명시)
