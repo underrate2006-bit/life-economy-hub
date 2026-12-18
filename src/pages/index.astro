@@ -55,7 +55,7 @@ const timeline = [
   </a>
   <div class="hero-side">
     <a class="mini-card dark" href="#weekly-top">
-      <p class="kicker">What's Hot Right Now?</p>
+      <p class="kicker">WHAT'S HOT RIGHT NOW?</p>
       <div class="num">TOP 10</div>
       <p>이번 주 주목해야 할 소비 트렌드와 순위 변동을 한 화면에 정리했습니다.</p>
     </a>
@@ -72,7 +72,7 @@ const timeline = [
   </div>
 </section>
 
-<h2 id="weekly-top"><span class="en">Trend Ranking · Week 01</span>이번 주 소비 트렌드 TOP 10</h2>
+<h2 id="weekly-top"><span class="en">Trend Ranking TOP 10 · Week 01</span>이번 주 소비 트렌드 TOP 10</h2>
 <div class="rank-grid">
 {weeklyTop.map((t,i)=>{
   const rank=i+1; const chg=rankChange(t,rank);
@@ -104,7 +104,7 @@ const timeline = [
 ))}
 </div>
 
-<h2><span class="en">Rising Now</span>급상승 TOP 5</h2>
+<h2><span class="en">Rising Now TOP 5</span>급상승 TOP 5</h2>
 <div class="grid">
 {risingTop.map(t=>{
   const rank=weeklyTop.indexOf(t)+1; const chg=rankChange(t,rank);
@@ -117,7 +117,7 @@ const timeline = [
 })}
 </div>
 
-<h2 id="hot-picks"><span class="en">Hot Picks · Worth It?</span>지금 살 만한가, 상품 카드</h2>
+<h2 id="hot-picks"><span class="en">Hot Picks</span>지금 주목할 상품 카드</h2>
 <div class="pick-grid">
 {picks.map(p=>(
   <article class="pick-card">
@@ -135,6 +135,22 @@ const timeline = [
 </div>
 <p class="meta">가격대와 지수는 구조 확인용 예시입니다. 실제 구매 전에는 판매처 가격과 스펙을 다시 확인하세요. 제휴 링크는 아직 없습니다.</p>
 
+<h2 id="worth-it"><span class="en">Worth It?</span>살 가치가 있는가, 큐레이터 평가</h2>
+<div class="grid">
+<div class="card"><span class="badge">Worth It</span><p><a href="/trend/living/">홈카페 소품 — 작게 시작하면 가치 있음</a></p><p>머신보다 소품·원두부터. 사용 빈도가 확인된 뒤에 확장하는 순서가 안전합니다. (예시 평가)</p></div>
+<div class="card"><span class="badge">Wait</span><p><a href="/trend/beauty/">홈케어 디바이스 — 가격 검증 후</a></p><p>화제성은 높지만 가격대별 성능 차이가 큽니다. 비싼 모델부터 사는 건 보류입니다. (예시 평가)</p></div>
+<div class="card"><span class="badge">Skip</span><p><a href="/trend/tech/">미니 빔프로젝터 — 스펙 과장 주의</a></p><p>밝기 수치가 과장된 제품이 많습니다. 실제 사용 환경 기준으로 다시 봐야 합니다. (예시 평가)</p></div>
+</div>
+<p class="meta">구매 링크 자리는 애드센스 승인 전까지 비워둡니다. 실제 제휴 링크는 없습니다.</p>
+
+<h2 id="new-discovery"><span class="en">New Discovery</span>새로 발견한 트렌드</h2>
+<div class="grid">
+<div class="card"><span class="badge">NEW · Food</span><p><a href="/trend/food/">저당 간식</a></p><p>TOP 10 신규 진입. 맛 검증과 재구매 신호를 다음 주까지 지켜봅니다. (예시)</p></div>
+<div class="card"><span class="badge">NEW · Fashion</span><p><a href="/trend/fashion/">러닝 크루 룩</a></p><p>러닝 인구 증가와 함께 의류·신발이 동시에 움직이는지 확인 중입니다. (예시)</p></div>
+<div class="card"><span class="badge">NEW · Beauty</span><p><a href="/trend/beauty/">두피 케어</a></p><p>고민 연령대가 넓어지며 카테고리 순위에 새로 들어왔습니다. (예시)</p></div>
+</div>
+<p class="meta">picklog 자체 선정 기준에 따른 큐레이션입니다. 인스타그램 전체 순위나 공식 집계가 아닙니다.</p>
+
 <h2><span class="en">Discovery Timeline</span>발견 타임라인</h2>
 <div class="timeline">
 {timeline.map(x=>(
@@ -142,7 +158,7 @@ const timeline = [
 ))}
 </div>
 
-<h2><span class="en">Visual Discovery</span>카테고리별 발견</h2>
+<h2><span class="en">Category Discovery</span>카테고리별 발견</h2>
 <div class="cat-grid">
 {categories.map(c=>(
   <a class="cat-card" href={`/trend/${c.slug}/`} style={`background:${grad[c.slug]}`}>
@@ -165,7 +181,7 @@ const timeline = [
 <p>확보할 수 없는 판매량이나 특정 플랫폼 전체 데이터를 확보한 것처럼 표기하지 않습니다. 현재 화면의 수치는 모두 예시입니다.</p>
 </div>
 
-<h2><span class="en">Life &amp; Tax Tools</span>생활·세금 툴</h2>
+<h2><span class="en">Life &amp; Tax</span>생활·세금 툴</h2>
 <p class="lead">트렌드와 별도로, 검색으로 바로 해결하는 생활 문제도 정리합니다.</p>
 <div class="grid">
 {lifePosts.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
