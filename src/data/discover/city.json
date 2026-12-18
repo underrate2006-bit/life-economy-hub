@@ -1,0 +1,91 @@
+{
+  "slug": "seoul284-christmas-market",
+  "href": "/trend/read/seoul284-christmas-market/",
+  "field": "experience",
+  "category": "가볼 곳",
+  "kicker": "서울역 12.18–20",
+  "title": "서울역 비밀의 성탄역 2026, 예약 없이 갈 수 있나요?",
+  "short": "크리스마스 마켓으로 바뀐 옛 서울역",
+  "summary": "12월 18~20일, 옛 서울역의 크리스마스 마켓은 예약 없이 무료로 들어갈 수 있다. 사전예매가 필요한 체험과는 별개다. 본관과 별관은 여는 시간이 다르다.",
+  "date": "2026-12-18",
+  "read": "3분 읽기",
+  "image": "/images/editorial/seoul-station-284.webp",
+  "alt": "지금은 문화 공간이 된 옛 서울역 건물",
+  "caption": "문화역서울284 외관 자료 사진(2014년). 이번 행사 사진 아님.",
+  "facts": [
+    {
+      "label": "입장",
+      "value": "마켓 무료 · 사전예약 없음"
+    },
+    {
+      "label": "일정",
+      "value": "12월 18~20일"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "10분 늦게 가면 못 들어갈 수도 있다",
+      "paragraphs": [
+        "금·토요일 본관은 12시부터 18시까지, 별관 RTO는 11시부터 18시까지다. 일요일은 여는 시각은 같지만 두 곳 모두 17시에 닫는다. 입장이 종료 10분 전에 마감되니 금·토 17시 50분, 일 16시 50분이 마지막이다. 체험이나 공연은 별도 비용 또는 예매가 필요할 수 있다."
+      ],
+      "links": [
+        {
+          "label": "문화역서울284 공식 행사 안내",
+          "href": "https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"
+        },
+        {
+          "label": "한국공예·디자인문화진흥원 공식 보도자료",
+          "href": "https://www.kcdf.or.kr/brd/board/324/L/menu/293?bbIdx=9278&brdCodeValue=&brdType=R&thisPage=1"
+        }
+      ]
+    },
+    {
+      "heading": "마켓만 보기 아쉽다면 1층 중앙홀부터",
+      "paragraphs": [
+        "토·일요일 오후 1시에는 중앙홀 재즈 공연이, 오후 1시 30분에는 산타·엘프 포토타임이 안내돼 있다. 그림책 콘서트나 촛대 만들기처럼 사전예매가 붙은 행사는 마감 여부부터 확인하는 편이 좋다. 현장 대기 시간과 통제 여부는 확인되지 않았다."
+      ]
+    },
+    {
+      "heading": "지금의 서울역 말고, 옛 서울역 건물이다",
+      "paragraphs": [
+        "지하철 1·4호선 서울역 2번 출구로 나와 문화역서울284(서울 중구 통일로 1)로 간다. 휠체어·유아차 대여는 입구에서 문의할 수 있다. 행사 중 층간 이동 경로나 당일 대여 가능 여부는 방문 전에 확인하자."
+      ],
+      "links": [
+        {
+          "label": "문화역서울284 방문·접근성 안내",
+          "href": "https://seoul284.org/cms/content/view/250"
+        }
+      ]
+    }
+  ],
+  "evidence": "일정과 방문 조건은 주최기관 원문에서 확인했다. 인스타그램 게시물은 로그인 제한으로 직접 확인하지 못해 별도 큐레이션의 연결 경로만 제시했다. SNS 인기 순위나 현장 혼잡도를 확인한 것은 아니다.",
+  "sources": [
+    {
+      "label": "문화역서울284 공식 행사 안내",
+      "href": "https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"
+    },
+    {
+      "label": "한국공예·디자인문화진흥원 공식 보도자료",
+      "href": "https://www.kcdf.or.kr/brd/board/324/L/menu/293?bbIdx=9278&brdCodeValue=&brdType=R&thisPage=1"
+    },
+    {
+      "label": "문화역서울284 방문·접근성 안내",
+      "href": "https://seoul284.org/cms/content/view/250"
+    },
+    {
+      "label": "소셜 게시물에 연결한 뉴닉 큐레이션",
+      "href": "https://newneek.co/@gosum_beat/article/49489"
+    }
+  ],
+  "close": "한 곳만 볼 시간이 있다면 정오 이후에 본관부터. 별관은 그보다 한 시간 먼저 열린다.",
+  "credits": [
+    {
+      "label": "HaulS · Wikimedia Commons",
+      "href": "https://commons.wikimedia.org/wiki/File:Culture_Station_Seoul_284_(_2014_08_05_).jpg"
+    },
+    {
+      "label": "CC0",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ]
+}

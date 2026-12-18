@@ -1,0 +1,109 @@
+{
+  "slug": "kancho-hopang",
+  "href": "/trend/food/kancho-hopang/",
+  "field": "food",
+  "category": "먹거리",
+  "kicker": "이름 찾기",
+  "title": "칸쵸 호빵 어디서 팔까? 초코·옥수수 가격과 이름 찾기",
+  "short": "이름 찍힌 호빵은 초코만 있는 게 아니었다",
+  "summary": "빵 윗면에 사람 이름이 찍힌 영상이라면 롯데웰푸드 칸쵸 초코호빵이나 옥수수호빵이다. 12월 18일 롯데 공식몰에서 초코 묶음 구매 버튼은 확인됐지만, 이마트몰 초코 한 봉과 공식몰 옥수수 묶음은 확인 화면에서 품절이었다.",
+  "date": "2026-12-18",
+  "read": "3분 읽기",
+  "image": "/images/editorial/kancho-name-editorial.svg",
+  "alt": "일반적인 호빵 위에 이름이 찍히는 위치를 나타낸 그림",
+  "caption": "PICKLOG 설명 그림. 제품 실물이나 포장 사진이 아니다. 아래 원본 영상과 판매처에서 실물을 볼 수 있다.",
+  "facts": [
+    {
+      "label": "이름이 찍힌 맛",
+      "value": "초코 · 옥수수"
+    },
+    {
+      "label": "구매 화면 확인",
+      "value": "공식몰 초코 16개 묶음"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "포장지가 아니라 빵 표면을 본다",
+      "paragraphs": [
+        "포장에 적힌 제품명부터 확인하자. 영상처럼 사람 이름을 확인할 수 있는 건 새로 나온 초코와 옥수수다. 앞서 나온 단팥·야채·피자까지 ‘칸쵸’ 로고만 보고 같은 제품이라고 생각하면 헷갈리기 쉽다."
+      ],
+      "links": [
+        {
+          "label": "제조사 출시 설명을 확인한 보도",
+          "href": "https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&id=NISX20261125_0003882140"
+        },
+        {
+          "label": "한루즈의 초코호빵 쇼츠",
+          "href": "https://www.youtube.com/watch?v=uEJtiO1OTMQ"
+        },
+        {
+          "label": "또얌얌의 별도 호빵 영상",
+          "href": "https://www.youtube.com/watch?v=0hpDur7kFhQ"
+        }
+      ]
+    },
+    {
+      "heading": "한 봉과 네 봉 가격은 낱개로 비교한다",
+      "paragraphs": [
+        "이마트몰 초코 4개입 한 봉은 6,680원(한 개 1,670원)이지만 조회 화면에선 품절이었다. 롯데 공식몰 초코 4봉은 18,220원(한 개 약 1,139원)이고, 옥수수 4봉은 17,690원(한 개 약 1,106원)이지만 공식몰에서 품절로 확인됐다. 봉지 수가 다르니 표시 가격만 보고 더 싸다고 판단하기 어렵다. 재고와 배송지 조건은 결제 전에 바뀔 수 있다."
+      ]
+    }
+  ],
+  "evidence": "다른 제작자의 독립 영상 2개와 제조사 설명, 실제 온라인 상품 페이지를 대조했다. 영상 2개와 상품 리뷰·가격 표시는 소재와 판매를 확인하는 근거다. 플랫폼 전체 검색량이나 판매량을 뜻하지 않는다.",
+  "sources": [
+    {
+      "label": "한루즈의 초코호빵 쇼츠",
+      "href": "https://www.youtube.com/watch?v=uEJtiO1OTMQ"
+    },
+    {
+      "label": "또얌얌의 별도 호빵 영상",
+      "href": "https://www.youtube.com/watch?v=0hpDur7kFhQ"
+    },
+    {
+      "label": "제조사 출시 설명을 확인한 보도",
+      "href": "https://www.newsis.com/sokbo/new_view.htm?flag=alist_f&id=NISX20261125_0003882140"
+    },
+    {
+      "label": "이마트몰 초코",
+      "href": "https://emart.ssg.com/item/itemView.ssg?itemId=1000900745113&salestrNo=2551&siteNo=7009"
+    },
+    {
+      "label": "롯데 공식몰 초코",
+      "href": "https://m.lottesweetmall.com/product/detail.html?product_no=5667"
+    },
+    {
+      "label": "롯데 공식몰 옥수수",
+      "href": "https://m.lottesweetmall.com/product/detail.html?product_no=5666"
+    }
+  ],
+  "close": "이름 각인이 궁금한 정도라면 한 봉이 다시 들어올 때 사도 충분하다. 공식몰 묶음은 초코호빵 16개를 나눠 먹을 때만 계산해 보자.",
+  "video": "uEJtiO1OTMQ",
+  "videoUrl": "https://www.youtube.com/watch?v=uEJtiO1OTMQ",
+  "prices": [
+    {
+      "seller": "롯데 공식몰 초코",
+      "product": "4개입 × 4봉",
+      "price": "18,220원",
+      "unit": "1개 약 1,139원",
+      "status": "구매 버튼 표시 · 배송지 재확인",
+      "href": "https://m.lottesweetmall.com/product/detail.html?product_no=5667"
+    },
+    {
+      "seller": "롯데 공식몰 옥수수",
+      "product": "4개입 × 4봉",
+      "price": "17,690원",
+      "unit": "1개 약 1,106원",
+      "status": "조회 시 품절",
+      "href": "https://m.lottesweetmall.com/product/detail.html?product_no=5666"
+    },
+    {
+      "seller": "이마트몰 초코",
+      "product": "4개입 × 1봉",
+      "price": "6,680원",
+      "unit": "1개 1,670원",
+      "status": "조회 시 품절",
+      "href": "https://emart.ssg.com/item/itemView.ssg?itemId=1000900745113&salestrNo=2551&siteNo=7009"
+    }
+  ]
+}
