@@ -2,170 +2,329 @@
 import Layout from "../layouts/Layout.astro";
 import { posts } from "../data/posts";
 import { categories, categoryTops, weeklyTop, risingTop, rankChange, catName, categoryImage, trendImage, EXAMPLE_NOTICE } from "../data/trends";
+
 const lifePosts = posts.filter((p) => p.cat === "생활·세금 툴");
-const top1 = weeklyTop[0]; const top1Chg = rankChange(top1,1);
-const heat = categories.map(c=>{
+const top1 = weeklyTop[0];
+const heat = categories.map((c) => {
   const list = categoryTops[c.slug];
-  const avg = Math.round(list.reduce((s,t)=>s+t.score,0)/list.length);
-  return {...c, avg, lead:list[0].name};
-}).sort((a,b)=>b.avg-a.avg);
+  const avg = Math.round(list.reduce((sum, item) => sum + item.score, 0) / list.length);
+  return { ...c, avg, lead: list[0].name };
+}).sort((a, b) => b.avg - a.avg);
 const picks = [
-  {name:"홈케어 디바이스", img:"/images/beauty-device.svg", verdict:"Wait · 가격 검증 후", cat:"beauty", price:"가격대 10만~50만 원대", worth:78, note:"시술 대체재로 뜨는 중. 비싼 모델부터 사기보다 사용 빈도부터 따져야 합니다."},
-  {name:"저당 간식", img:"/images/snack.svg", verdict:"Worth It? · 맛 검증", cat:"food", price:"가격대 1만 원 안팎", worth:71, note:"신규 진입 트렌드. 맛 검증이 안 되면 재구매가 끊기는 구간입니다."},
-  {name:"미니 빔프로젝터", img:"/images/projector.svg", verdict:"Skip · 스펙 과장 주의", cat:"tech", price:"가격대 10만~30만 원대", worth:64, note:"자취·캠핑 수요는 꾸준하지만 밝기 스펙 과장을 먼저 걸러야 합니다."},
-  {name:"홈카페 소품", img:"/images/homecafe.svg", verdict:"Worth It · 작게 시작", cat:"living", price:"가격대 1만~5만 원대", worth:83, note:"머신보다 소품·원두에서 전환이 빠릅니다. 작게 시작하기 좋은 축입니다."},
+  { name: "홈케어 디바이스", img: "/images/beauty-device.svg", verdict: "WAIT", cat: "beauty", price: "10만~50만 원대", worth: 78, note: "가격대별 성능 차이가 큽니다. 비싼 모델보다 사용 빈도부터 확인하세요." },
+  { name: "저당 간식", img: "/images/snack.svg", verdict: "CHECK", cat: "food", price: "1만 원 안팎", worth: 71, note: "맛과 재구매가 핵심입니다. 성분표보다 실제 만족도를 먼저 보세요." },
+  { name: "미니 빔프로젝터", img: "/images/projector.svg", verdict: "SKIP", cat: "tech", price: "10만~30만 원대", worth: 64, note: "밝기와 해상도 표기부터 검증해야 합니다. 숫자만 보고 고르지 마세요." },
+  { name: "홈카페 세팅", img: "/images/homecafe.svg", verdict: "WORTH IT", cat: "living", price: "1만~5만 원대부터", worth: 83, note: "머신을 한 번에 사기보다 소품과 원두부터 작게 시작하기 좋습니다." },
 ];
 const timeline = [
-  {when:"New Discovery", title:"저당 간식, TOP 10 신규 진입", note:"다이어트 시즌과 맞물려 처음 순위에 들어왔습니다. 다음 주 유지 여부가 관건입니다."},
-  {when:"Rising Now", title:"홈케어 디바이스 9위 → 2위", note:"이번 주 가장 큰 상승. 가격대별 성능 차이 검증 콘텐츠가 필요한 시점입니다."},
-  {when:"Cooling Down", title:"미니멀 인테리어 2위 → 8위", note:"한때 상위권이었지만 피로감으로 하락 중입니다. 수납 아이템만 선별할 가치가 있습니다."},
-  {when:"Next Watch", title:"러닝 크루 룩 신규 진입", note:"러닝 인구 증가와 함께 의류·신발이 동시에 움직이는지 지켜봅니다."},
+  { when: "NEW DISCOVERY", title: "저당 간식, TOP 10 신규 진입", note: "새로운 후보로 편집 목록에 추가했습니다. 다음 업데이트에서 근거를 확인합니다." },
+  { when: "RISING NOW", title: "홈케어 디바이스 상승 관찰", note: "관심 후보로 추적 중입니다. 실제 수요와 가격 경쟁력을 별도로 검증해야 합니다." },
+  { when: "COOLING DOWN", title: "미니멀 인테리어 관심 둔화 관찰", note: "유행 전체보다 실제 구매로 이어지는 수납 아이템을 구분해 봅니다." },
 ];
 ---
-<Layout bare title="PICKLOG — 지금 뜨는 소비 트렌드 TOP 큐레이션" description="PICKLOG. What's Trending. What's Worth It. 지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 자체 기준으로 골라 순위로 보여줍니다.">
 
-<section class="masthead">
-  <p class="kicker">Trend Curator · What's Trending. What's Worth It.</p>
-  <p class="brand">PICK<span>LOG</span>.</p>
-  <h1 class="home-headline">WHAT'S HOT<br>RIGHT NOW?</h1>
-  <p class="home-lead">이번 주 사람들이 주목하는 소비 트렌드를 발견하고, 순위로 기록합니다.</p>
-  <div class="tag"><span>Trend / Culture / Picks</span><span>이번 주 발견 기록</span></div>
-</section>
-
-<section class="hero-grid">
-  <a class="discovery" href="#weekly-top">
-    <div class="art"><img src={trendImage(top1)} alt={`${top1.name} 에디토리얼 일러스트`} width="800" height="600" fetchpriority="high"></div>
-    <div class="shade"></div>
-    <div class="body">
-      <span class="badge">This Week's Discovery</span>
-      <div class="rank-big">01</div>
-      <h2>{top1.name}</h2>
-      <p>{top1.note} · 트렌드 지수 {top1.score} · 지난주 대비 {top1Chg.label} (예시)</p>
+<Layout bare title="PICKLOG — What's Trending. What's Worth It." description="인스타그램과 공개 신호에서 소비 트렌드를 발견하고, 살 가치까지 판단하는 PICKLOG 큐레이션.">
+  <div class="pl-home">
+    <div class="pl-topline">
+      <span>INDEPENDENT TREND CURATION</span>
+      <span>VOL. 01 <i></i> WEEKLY EDITION</span>
     </div>
-  </a>
-  <div class="hero-list">
-    <a href="#weekly-top"><span><span class="kicker">Weekly Ranking</span><p>이번 주 소비 트렌드와 순위 변동을 한 화면에</p></span><span class="num">TOP 10 →</span></a>
-    <a href="#heatmap"><span><span class="kicker">Trend Heatmap</span><p>분야별 관심도 1위 {heat[0].lead} (예시)</p></span><span class="num">{heat[0].en} {heat[0].avg}</span></a>
-    <a href="#hot-picks"><span><span class="kicker">Hot Picks</span><p>뜨는 것 중 실제로 돈을 써도 괜찮은 것만</p></span><span class="num">Worth It?</span></a>
-    <a href="#new-discovery"><span><span class="kicker">New Discovery</span><p>아직 대중화 전, 먼저 발견한 신호</p></span><span class="num">NEW 3</span></a>
+
+    <p class="pl-data-notice" id="pl-sample-note"><span>예시 데이터</span>{EXAMPLE_NOTICE}</p>
+
+    <section class="pl-hero" aria-labelledby="pl-title">
+      <div class="pl-hero-copy">
+        <p class="pl-eyebrow"><span class="pl-live"></span> TREND IS MOVING.</p>
+        <h1 id="pl-title">What's<br /><em>worth</em><br />your attention?</h1>
+        <p class="pl-intro">유행을 따라 사지 말고,<br />흐름을 읽고 제대로 고르기.</p>
+        <div class="pl-hero-actions">
+          <a class="pl-button" href="#weekly-top">이번 주 트렌드 보기 <span>↘</span></a>
+          <span class="pl-small-note">TREND / CULTURE / PICKS</span>
+        </div>
+      </div>
+      <a class="pl-feature" href="#weekly-top" aria-label={`예시 트렌드: ${top1.name}`} aria-describedby="pl-sample-note">
+        <img src={trendImage(top1)} alt={`${top1.name} 에디토리얼 그래픽`} width="900" height="900" fetchpriority="high" />
+        <div class="pl-feature-shade"></div>
+        <div class="pl-feature-index">01 <span>EDITOR'S SIGNAL</span></div>
+        <div class="pl-feature-caption">
+          <span class="pl-label">에디토리얼 예시</span>
+          <h2>{top1.name}</h2>
+          <p>{top1.note}</p>
+          <span class="pl-feature-link">DISCOVER THE SIGNAL ↗</span>
+        </div>
+      </a>
+    </section>
+
+    <div class="pl-proofline">
+      <span><b>01</b> 발견한다</span><span><b>02</b> 비교한다</span><span><b>03</b> 선별한다</span>
+      <span class="pl-proofline-end">WHAT'S TRENDING. WHAT'S WORTH IT.</span>
+    </div>
+
+    <section class="pl-section" id="weekly-top">
+      <div class="pl-section-head">
+        <div><p class="pl-eyebrow">THE WEEKLY INDEX <span>01—10</span></p><h2>이번 주,<br class="pl-mobile" /> 무엇이 뜨고 있나</h2></div>
+        <p class="pl-section-desc">순위만 보여주지 않습니다.<br />왜 주목할 만한지, 무엇을 더 확인해야 하는지 기록합니다.</p>
+      </div>
+      <div class="pl-ranking">
+        {weeklyTop.map((t, i) => {
+          const rank = i + 1;
+          const change = rankChange(t, rank);
+          return (
+            <article class:list={["pl-rank-row", { "is-featured": rank === 1 }]}>
+              <span class="pl-rank-number">{String(rank).padStart(2, "0")}</span>
+              <img src={trendImage(t)} alt="" width="112" height="112" loading="lazy" />
+              <div class="pl-rank-main">
+                <div class="pl-rank-meta"><span>{catName(t.cat)}</span><span class:list={["pl-change", change.cls]}>{change.label}</span></div>
+                <h3>{t.name}</h3>
+                <p>{t.note}</p>
+              </div>
+              <div class="pl-rank-score"><strong>{t.score}</strong><span>TREND<br />INDEX</span></div>
+            </article>
+          );
+        })}
+      </div>
+      <p class="pl-footnote">▲ 상승 · ▼ 하락 · NEW 신규 진입. 현재 순위와 지수는 편집 화면 구성을 위한 예시 데이터입니다.</p>
+    </section>
+
+    <section class="pl-signal-band">
+      <div><p class="pl-eyebrow">RISING NOW / TOP 05</p><h2>지금 움직이는<br />상승 신호</h2><p>순위가 올라간 후보를 따로 모아 다음 변화를 추적합니다.</p></div>
+      <div class="pl-rising-list">
+        {risingTop.map((t) => {
+          const rank = weeklyTop.indexOf(t) + 1;
+          const change = rankChange(t, rank);
+          return <a href={`/trend/${t.cat}/`}><span class="pl-rising-name">{t.name}<small>{catName(t.cat)}</small></span><span class="pl-rising-change">{change.label} <b>↗</b></span></a>;
+        })}
+      </div>
+    </section>
+
+    <section class="pl-section pl-heat-section" id="heatmap">
+      <div class="pl-section-head">
+        <div><p class="pl-eyebrow">CATEGORY PULSE</p><h2>카테고리별<br class="pl-mobile" /> 관심의 온도</h2></div>
+        <p class="pl-section-desc">분야별 후보를 한눈에 비교합니다.<br />숫자는 실제 시장 점유율이 아닌 예시 지수입니다.</p>
+      </div>
+      <div class="pl-heat-grid">
+        {heat.map((c, i) => <a href={`/trend/${c.slug}/`} class:list={["pl-heat-card", { "hot": i === 0 }]}>
+          <span class="pl-heat-name">{c.en}</span><strong>{String(c.avg).padStart(2, "0")}</strong><span class="pl-heat-lead">WATCHING <b>{c.lead}</b></span><span class="pl-heat-track"><i style={`width:${c.avg}%`}></i></span>
+        </a>)}
+      </div>
+    </section>
+
+    <section class="pl-section" id="hot-picks">
+      <div class="pl-section-head">
+        <div><p class="pl-eyebrow">THE PICKLOG EDIT</p><h2>뜨는 것과<br class="pl-mobile" /> 살 만한 것은 다르니까</h2></div>
+        <p class="pl-section-desc">화제성만으로 추천하지 않습니다.<br />가격, 활용도, 구매 전 확인할 점을 함께 봅니다.</p>
+      </div>
+      <div class="pl-picks">
+        {picks.map((p, i) => <article class="pl-pick-card">
+          <div class="pl-pick-image"><span>0{i + 1}</span><img src={p.img} alt={`${p.name} 일러스트`} width="420" height="320" loading="lazy" /></div>
+          <div class="pl-pick-content"><div class="pl-pick-meta"><span>{catName(p.cat)}</span><b class:list={["pl-verdict", p.verdict === "SKIP" ? "skip" : p.verdict === "WAIT" ? "wait" : "good"]}>{p.verdict}</b></div>
+            <h3>{p.name}</h3><p>{p.note}</p><div class="pl-pick-price"><span>PRICE RANGE</span><b>{p.price}</b></div>
+            <div class="pl-worth"><span>EDITORIAL VALUE / SAMPLE</span><b>{p.worth}</b></div><div class="pl-worth-bar"><i style={`width:${p.worth}%`}></i></div>
+          </div>
+        </article>)}
+      </div>
+      <p class="pl-footnote">상품 평가와 가격대는 화면 구조를 위한 예시입니다. 실제 사용 후기나 실구매 평가가 아닙니다.</p>
+    </section>
+
+    <section class="pl-discovery">
+      <div class="pl-discovery-heading"><p class="pl-eyebrow">THE WATCHLIST</p><h2>다음 유행의<br />초입을 기록하다.</h2><p>지금은 작지만, 다음 주 다시 확인할 신호들.</p></div>
+      <div class="pl-timeline">
+        {timeline.map((item, i) => <article><span>0{i + 1} / {item.when}</span><h3>{item.title}</h3><p>{item.note}</p></article>)}
+      </div>
+    </section>
+
+    <section class="pl-section pl-category-section">
+      <div class="pl-section-head"><div><p class="pl-eyebrow">EXPLORE BY INTEREST</p><h2>관심사에서<br class="pl-mobile" /> 발견을 시작하기</h2></div><a class="pl-text-link" href="/trend/">ALL TREND TOP ↗</a></div>
+      <div class="pl-categories">
+        {categories.map((c) => <a href={`/trend/${c.slug}/`}><img src={categoryImage[c.slug]} alt="" width="600" height="420" loading="lazy" /><span>{c.en}</span><small>{c.ko} · TOP 5 ↗</small></a>)}
+      </div>
+    </section>
+
+    <section class="pl-life">
+      <div><p class="pl-eyebrow">PRACTICAL LIFE</p><h2>트렌드 밖의<br />생활 문제도 쉽게.</h2><p>매일의 돈과 생활을 정리하는 실용 도구.</p><a href="/life/">LIFE & TAX 전체 보기 ↗</a></div>
+      <div class="pl-life-links">{lifePosts.slice(0, 4).map((p, i) => <a href={p.href}><span>0{i + 1}</span><b>{p.title}</b><small>{p.desc}</small><em>↗</em></a>)}</div>
+    </section>
+
+    <section class="pl-last-call"><span>PICKLOG / TREND IS MOVING.</span><p>유행의 흐름을 발견하고,<br /><em>소비의 기준</em>을 만들다.</p><a href="#weekly-top">BACK TO THE TOP ↑</a></section>
   </div>
-</section>
 
-<p class="example-note">※ {EXAMPLE_NOTICE}</p>
-
-<h2 id="weekly-top"><span class="en">Trend Ranking TOP 10 · Week 01</span>이번 주 소비 트렌드 TOP 10</h2>
-<div class="rank-grid">
-{weeklyTop.map((t,i)=>{
-  const rank=i+1; const chg=rankChange(t,rank);
-  return (
-  <article class="rank-card">
-    <div class="rank-art">
-      <img src={trendImage(t)} alt={`${t.name} 에디토리얼 일러스트`} width="800" height="600" loading={rank===1?"eager":"lazy"}>
-      <span class="rnum">{String(rank).padStart(2,"0")}</span>
-    </div>
-    <div class="rank-body">
-      <div><span class="cat-chip">{catName(t.cat)}</span> <span class={`chg ${chg.cls}`}>{chg.label}</span></div>
-      <div class="rank-name">{t.name}</div>
-      <p class="rank-note">{t.note}</p>
-      <div class="rank-meta"><span class="score">{t.score}<small> 트렌드 지수</small></span><span class="meta">지난주 {t.prev===null?"—":t.prev+"위"}</span></div>
-      <div class="bar"><i style={`width:${t.score}%`}></i></div>
-    </div>
-  </article>);
-})}
-</div>
-<p class="meta">순위 변동은 지난주 순위 대비입니다. ▲ 상승 · ▼ 하락 · NEW 신규 진입. (예시 데이터)</p>
-
-<h2 id="heatmap"><span class="en">Trend Heatmap</span>분야별 관심도 히트맵</h2>
-<div class="heat">
-{heat.map(c=>(
-  <a class="heat-cell" href={`/trend/${c.slug}/`}>
-    <span class="h-name">{c.en}</span>
-    <span><span class="h-score">{c.avg}</span><span class="heat-bar"><i style={`width:${c.avg}%`}></i></span><small>대표 · {c.lead} (예시)</small></span>
-  </a>
-))}
-</div>
-
-<h2><span class="en">Rising Now TOP 5</span>급상승 TOP 5</h2>
-<div class="grid">
-{risingTop.map(t=>{
-  const rank=weeklyTop.indexOf(t)+1; const chg=rankChange(t,rank);
-  return (
-  <div class="card"><span class="badge">{catName(t.cat)}</span>
-    <p><a href={`/trend/${t.cat}/`}>{t.name}</a></p>
-    <p>이번 주 {rank}위 · <span class={`chg ${chg.cls}`}>{chg.label}</span> · 지수 {t.score}</p>
-    <p>{t.note}</p>
-  </div>);
-})}
-</div>
-
-<h2 id="hot-picks"><span class="en">Hot Picks</span>지금 주목할 상품 카드</h2>
-<div class="pick-grid">
-{picks.map(p=>(
-  <article class="pick-card">
-    <div class="pick-art"><img src={p.img} alt={`${p.name} 상품 일러스트`} width="800" height="600" loading="lazy"></div>
-    <div class="pick-body">
-      <span class="cat-chip">{catName(p.cat)}</span> <span class="verdict">{p.verdict}</span>
-      <h3>{p.name}</h3>
-      <p>{p.note}</p>
-      <div class="price">{p.price}</div>
-      <div class="worth"><span>살 가치 지수 (예시)</span><span>{p.worth}</span></div>
-      <div class="bar"><i style={`width:${p.worth}%`}></i></div>
-    </div>
-  </article>
-))}
-</div>
-<p class="meta">가격대와 지수는 구조 확인용 예시입니다. 실제 구매 전에는 판매처 가격과 스펙을 다시 확인하세요. 제휴 링크는 아직 없습니다.</p>
-
-<h2 id="worth-it"><span class="en">Worth It?</span>살 가치가 있는가, 큐레이터 평가</h2>
-<div class="grid">
-<div class="card"><span class="badge">Worth It</span><p><a href="/trend/living/">홈카페 소품 — 작게 시작하면 가치 있음</a></p><p>머신보다 소품·원두부터. 사용 빈도가 확인된 뒤에 확장하는 순서가 안전합니다. (예시 평가)</p></div>
-<div class="card"><span class="badge">Wait</span><p><a href="/trend/beauty/">홈케어 디바이스 — 가격 검증 후</a></p><p>화제성은 높지만 가격대별 성능 차이가 큽니다. 비싼 모델부터 사는 건 보류입니다. (예시 평가)</p></div>
-<div class="card"><span class="badge">Skip</span><p><a href="/trend/tech/">미니 빔프로젝터 — 스펙 과장 주의</a></p><p>밝기 수치가 과장된 제품이 많습니다. 실제 사용 환경 기준으로 다시 봐야 합니다. (예시 평가)</p></div>
-</div>
-<p class="meta">구매 링크 자리는 애드센스 승인 전까지 비워둡니다. 실제 제휴 링크는 없습니다.</p>
-
-<h2 id="new-discovery"><span class="en">New Discovery</span>새로 발견한 트렌드</h2>
-<div class="grid">
-<div class="card"><span class="badge">NEW · Food</span><p><a href="/trend/food/">저당 간식</a></p><p>TOP 10 신규 진입. 맛 검증과 재구매 신호를 다음 주까지 지켜봅니다. (예시)</p></div>
-<div class="card"><span class="badge">NEW · Fashion</span><p><a href="/trend/fashion/">러닝 크루 룩</a></p><p>러닝 인구 증가와 함께 의류·신발이 동시에 움직이는지 확인 중입니다. (예시)</p></div>
-<div class="card"><span class="badge">NEW · Beauty</span><p><a href="/trend/beauty/">두피 케어</a></p><p>고민 연령대가 넓어지며 카테고리 순위에 새로 들어왔습니다. (예시)</p></div>
-</div>
-<p class="meta">picklog 자체 선정 기준에 따른 큐레이션입니다. 인스타그램 전체 순위나 공식 집계가 아닙니다.</p>
-
-<h2><span class="en">Discovery Timeline</span>발견 타임라인</h2>
-<div class="timeline">
-{timeline.map(x=>(
-  <div class="tl-item"><div class="when">{x.when}</div><h3>{x.title}</h3><p>{x.note}</p></div>
-))}
-</div>
-
-<h2><span class="en">Category Discovery</span>카테고리별 발견</h2>
-<div class="cat-grid">
-{categories.map(c=>(
-  <a class="cat-card" href={`/trend/${c.slug}/`}>
-    <img src={categoryImage[c.slug]} alt={`${c.en} 카테고리 에디토리얼 일러스트`} width="800" height="600" loading="lazy">
-    <div class="body"><div class="en">{c.en}</div><p>{c.ko} TOP 5 · {c.desc}</p></div>
-  </a>
-))}
-</div>
-
-<p class="big-quote">TREND IS MOVING.<br>유행의 흐름을 발견하고,<br>소비의 기준을 만들다.</p>
-
-<h2><span class="en">How We Pick</span>선정 기준</h2>
-<div class="note">
-<p>순위는 임의로 정하지 않습니다. 실데이터 연동 시 아래 신호를 종합해 자체 기준으로 산출합니다.</p>
-<ul>
-<li>검색 관심도 변화</li>
-<li>공개 SNS 반응·확산 신호</li>
-<li>쇼핑몰 인기 등 공개 지표</li>
-<li>가격 대비 활용도, 구매 접근성</li>
-</ul>
-<p>확보할 수 없는 판매량이나 특정 플랫폼 전체 데이터를 확보한 것처럼 표기하지 않습니다. 현재 화면의 수치는 모두 예시입니다.</p>
-</div>
-
-<h2><span class="en">Life &amp; Tax</span>생활·세금 툴</h2>
-<p class="lead">트렌드와 별도로, 검색으로 바로 해결하는 생활 문제도 정리합니다.</p>
-<div class="grid">
-{lifePosts.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
-</div>
+  <style>
+    .pl-home{--pl-ink:#171914;--pl-paper:#f4f1e8;--pl-muted:#77786e;--pl-line:#d9d7cc;--pl-lime:#c6f04b;color:var(--pl-ink);padding:10px 0 72px}
+    .pl-home a{color:inherit;text-decoration:none}
+    .pl-topline{display:flex;justify-content:space-between;gap:12px;padding:8px 0 14px;border-bottom:1px solid var(--pl-ink);font-size:10px;font-weight:850;letter-spacing:.16em}
+    .pl-topline i,.pl-live{display:inline-block;width:7px;height:7px;background:#8bbd19;border-radius:50%;margin:0 7px;vertical-align:middle}
+    .pl-hero{display:grid;grid-template-columns:1fr;gap:26px;padding:32px 0 28px}
+    .pl-hero-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+    .pl-eyebrow{font-size:10px;font-weight:900;letter-spacing:.18em;margin:0 0 18px;color:#62665a}
+    .pl-hero h1{font-size:clamp(58px,12vw,118px);line-height:.86;letter-spacing:-.075em;margin:0;font-weight:950}
+    .pl-hero h1 em,.pl-last-call em{font-family:Georgia,serif;font-weight:500;letter-spacing:-.07em}
+    .pl-intro{font-size:clamp(17px,2.3vw,22px);font-weight:650;line-height:1.55;margin:26px 0 28px}
+    .pl-hero-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .pl-button{display:inline-flex;align-items:center;gap:26px;background:var(--pl-ink);color:#fff!important;padding:14px 18px;font-size:12px;font-weight:850}
+    .pl-button span{color:var(--pl-lime);font-size:18px}
+    .pl-small-note{font-size:9px;letter-spacing:.12em;color:var(--pl-muted);font-weight:800}
+    .pl-feature{min-height:390px;position:relative;overflow:hidden;background:#d7d1bd;color:white!important;display:flex;flex-direction:column;justify-content:space-between;padding:20px}
+    .pl-feature>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.78}
+    .pl-feature-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,16,.08),rgba(20,22,16,.88))}
+    .pl-feature-index,.pl-feature-caption{position:relative;z-index:1}
+    .pl-feature-index{font-size:54px;line-height:1;font-weight:950;letter-spacing:-.06em}
+    .pl-feature-index span{font-size:9px;letter-spacing:.16em;vertical-align:middle}
+    .pl-label{font-size:9px;letter-spacing:.2em;font-weight:900;color:var(--pl-lime)}
+    .pl-feature h2{font-size:clamp(36px,6vw,64px);line-height:.95;letter-spacing:-.06em;margin:8px 0}
+    .pl-feature p{font-size:13px;max-width:440px;color:#f3f0e6;margin:0 0 20px}
+    .pl-feature-link{font-size:9px;font-weight:900;letter-spacing:.17em;border-top:1px solid rgba(255,255,255,.5);padding-top:12px;display:block}
+    .pl-proofline{display:flex;flex-wrap:wrap;gap:18px;padding:14px 0;border-top:1px solid var(--pl-ink);border-bottom:1px solid var(--pl-ink);font-size:10px;font-weight:850;letter-spacing:.06em}
+    .pl-proofline b{color:#6d8f19;margin-right:5px}.pl-proofline-end{margin-left:auto;color:var(--pl-muted);font-size:9px;letter-spacing:.12em}
+    .pl-data-notice{margin:0 0 12px;padding:11px 13px;background:#e9e6da;font-size:11px;line-height:1.5;color:#5c5d53}
+    .pl-data-notice span{display:inline-block;background:var(--pl-lime);color:var(--pl-ink);font-size:9px;font-weight:950;letter-spacing:.1em;padding:3px 6px;margin-right:9px}
+    .pl-section{padding:72px 0 10px}
+    .pl-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+    .pl-section-head .pl-eyebrow{margin-bottom:10px}
+    .pl-section-head h2,.pl-discovery h2,.pl-life h2{font-size:clamp(32px,5.2vw,58px);line-height:.98;letter-spacing:-.06em;margin:0;font-weight:950}
+    .pl-section-desc{font-size:12px;line-height:1.7;color:var(--pl-muted);margin:0 0 4px;max-width:270px}
+    .pl-mobile{display:none}
+    .pl-ranking{border-top:2px solid var(--pl-ink)}
+    .pl-rank-row{display:grid;grid-template-columns:44px 74px minmax(0,1fr) 64px;gap:16px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--pl-line)}
+    .pl-rank-row.is-featured{background:#e9e6da}
+    .pl-rank-number{font-size:26px;font-weight:950;letter-spacing:-.06em}
+    .pl-rank-row>img{width:74px;height:74px;object-fit:cover;background:#ddd8c9}
+    .pl-rank-meta{display:flex;gap:10px;align-items:center;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:850;color:var(--pl-muted)}
+    .pl-change{font-weight:950}.pl-change.up{color:#bb4c34}.pl-change.down{color:#315b9a}.pl-change.new{background:var(--pl-lime);color:var(--pl-ink);padding:2px 5px}
+    .pl-rank-main h3{font-size:19px;letter-spacing:-.035em;margin:5px 0 2px;font-weight:900}
+    .pl-rank-main p{font-size:11px;line-height:1.5;color:var(--pl-muted);margin:0}
+    .pl-rank-score{display:flex;align-items:center;gap:5px;justify-content:flex-end}
+    .pl-rank-score strong{font-size:25px;letter-spacing:-.06em}.pl-rank-score span{font-size:7px;line-height:1.2;letter-spacing:.08em;color:var(--pl-muted);font-weight:850}
+    .pl-footnote{font-size:10px;color:var(--pl-muted);margin:12px 0 0}
+    .pl-signal-band{margin:74px 0 0;background:var(--pl-ink);color:#f5f2e9;padding:30px;display:grid;grid-template-columns:1fr;gap:24px}
+    .pl-signal-band .pl-eyebrow{color:var(--pl-lime)}
+    .pl-signal-band h2{font-size:clamp(34px,5vw,56px);line-height:.96;letter-spacing:-.06em;margin:0 0 12px}
+    .pl-signal-band>div:first-child>p:last-child{font-size:12px;color:#c6c5bb;max-width:250px}
+    .pl-rising-list{border-top:1px solid #55574f}
+    .pl-rising-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #55574f}
+    .pl-rising-name{font-size:15px;font-weight:850}.pl-rising-name small{display:block;color:#aaa99e;font-size:9px;font-weight:650;letter-spacing:.12em;text-transform:uppercase}
+    .pl-rising-change{font-size:11px;color:var(--pl-lime);font-weight:900}.pl-rising-change b{font-size:17px}
+    .pl-heat-section{padding-top:80px}
+    .pl-heat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pl-heat-card{min-height:150px;background:#e9e6da;padding:15px;display:flex;flex-direction:column;justify-content:space-between}
+    .pl-heat-card.hot{background:var(--pl-lime)}
+    .pl-heat-name{font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase}
+    .pl-heat-card>strong{font-size:48px;line-height:.9;letter-spacing:-.08em}
+    .pl-heat-lead{font-size:8px;letter-spacing:.1em;color:#66685c}.pl-heat-lead b{display:block;font-size:11px;letter-spacing:0;color:var(--pl-ink);margin-top:3px}
+    .pl-heat-track,.pl-worth-bar{height:4px;background:rgba(0,0,0,.12);display:block}.pl-heat-track i,.pl-worth-bar i{height:100%;display:block;background:var(--pl-ink)}
+    .pl-picks{display:grid;grid-template-columns:1fr;gap:12px}
+    .pl-pick-card{background:#e9e6da;display:grid;grid-template-columns:120px minmax(0,1fr);min-width:0}
+    .pl-pick-image{position:relative;background:#d8d3c4;min-height:180px;overflow:hidden}
+    .pl-pick-image>span{position:absolute;top:8px;left:9px;z-index:1;font-size:10px;font-weight:950}
+    .pl-pick-image img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+    .pl-pick-content{padding:14px;min-width:0}
+    .pl-pick-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:8px;letter-spacing:.1em;font-weight:900;color:var(--pl-muted);text-transform:uppercase}
+    .pl-verdict{font-size:8px;padding:3px 6px;background:var(--pl-lime);color:var(--pl-ink)}
+    .pl-verdict.skip{background:#d9b6a9}.pl-verdict.wait{background:#e1d4a2}
+    .pl-pick-content h3{font-size:19px;letter-spacing:-.04em;margin:9px 0 5px}
+    .pl-pick-content p{font-size:10px;line-height:1.55;color:#67685f;margin:0 0 12px}
+    .pl-pick-price,.pl-worth{display:flex;justify-content:space-between;gap:8px;font-size:9px}
+    .pl-pick-price{padding-top:9px;border-top:1px solid #d1cec2}.pl-pick-price span,.pl-worth span{color:var(--pl-muted);font-size:8px;letter-spacing:.08em}
+    .pl-pick-price b{font-size:9px}.pl-worth{margin-top:10px}
+    .pl-worth-bar{margin-top:5px}
+    .pl-discovery{margin:80px 0 0;padding:34px;background:#dfe4d2;display:grid;grid-template-columns:1fr;gap:24px}
+    .pl-discovery .pl-eyebrow{color:#596444}.pl-discovery-heading>p:last-child{font-size:12px;color:#66685e}
+    .pl-timeline{border-top:1px solid #b9c0ad}
+    .pl-timeline article{padding:15px 0;border-bottom:1px solid #b9c0ad}
+    .pl-timeline article>span{font-size:8px;letter-spacing:.16em;font-weight:950;color:#65714e}
+    .pl-timeline h3{font-size:17px;margin:6px 0 4px;letter-spacing:-.03em}
+    .pl-timeline p{font-size:11px;color:#62675a;margin:0;line-height:1.55}
+    .pl-category-section{padding-top:80px}
+    .pl-text-link{font-size:9px;font-weight:950;letter-spacing:.1em;border-bottom:1px solid var(--pl-ink);padding-bottom:5px;white-space:nowrap}
+    .pl-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .pl-categories a{position:relative;min-height:140px;background:#e1ddcf;display:flex;flex-direction:column;justify-content:flex-end;padding:13px;overflow:hidden}
+    .pl-categories img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;mix-blend-mode:multiply}
+    .pl-categories a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(244,241,232,.88))}
+    .pl-categories a span,.pl-categories a small{position:relative;z-index:1}
+    .pl-categories a span{font-size:22px;font-weight:950;letter-spacing:-.05em}
+    .pl-categories a small{font-size:8px;font-weight:850;letter-spacing:.08em}
+    .pl-life{margin:80px 0 0;padding:28px;background:#e9e6da;display:grid;grid-template-columns:1fr;gap:24px}
+    .pl-life>div:first-child>p:last-of-type{font-size:12px;color:var(--pl-muted)}
+    .pl-life>div:first-child>a{font-size:9px;font-weight:950;letter-spacing:.1em;border-bottom:1px solid;padding-bottom:5px}
+    .pl-life-links{border-top:1px solid #cbc8bd}
+    .pl-life-links a{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:8px;align-items:center;padding:12px 0;border-bottom:1px solid #cbc8bd}
+    .pl-life-links a>span{font-size:9px;color:#78805e;font-weight:900}.pl-life-links b{font-size:12px}.pl-life-links small{grid-column:2;font-size:9px;color:var(--pl-muted)}.pl-life-links em{grid-column:3;grid-row:1/3}
+    .pl-last-call{margin-top:80px;padding:24px 0;border-top:2px solid var(--pl-ink);border-bottom:2px solid var(--pl-ink)}
+    .pl-last-call>span{font-size:9px;letter-spacing:.16em;font-weight:950}
+    .pl-last-call p{font-size:clamp(32px,7vw,76px);line-height:.98;letter-spacing:-.065em;font-weight:950;margin:20px 0}
+    .pl-last-call> a{font-size:9px;font-weight:950;letter-spacing:.12em}
+    @media(min-width:760px){
+      .pl-hero{grid-template-columns:.92fr 1.08fr;gap:34px;padding:52px 0 38px}
+      .pl-feature{min-height:600px;padding:28px}
+      .pl-hero h1{font-size:clamp(76px,9vw,124px)}
+      .pl-section{padding-top:100px}
+      .pl-rank-row{grid-template-columns:58px 92px minmax(0,1fr) 90px;padding:18px 14px;gap:20px}
+      .pl-rank-row>img{width:92px;height:92px}
+      .pl-rank-number{font-size:34px}
+      .pl-rank-main h3{font-size:23px}
+      .pl-rank-main p{font-size:12px}
+      .pl-rank-score strong{font-size:32px}
+      .pl-signal-band{grid-template-columns:.8fr 1.2fr;padding:42px;gap:50px}
+      .pl-heat-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .pl-heat-card{min-height:190px;padding:20px}
+      .pl-heat-card>strong{font-size:62px}
+      .pl-picks{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+      .pl-pick-card{grid-template-columns:140px minmax(0,1fr)}
+      .pl-pick-content{padding:18px}
+      .pl-discovery{grid-template-columns:.75fr 1.25fr;padding:48px;gap:60px}
+      .pl-categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+      .pl-categories a{min-height:210px;padding:18px}
+      .pl-categories a span{font-size:30px}
+      .pl-life{grid-template-columns:.8fr 1.2fr;padding:40px;gap:60px}
+    }
+    @media(min-width:1080px){
+      .pl-hero{grid-template-columns:.86fr 1.14fr}
+      .pl-feature{min-height:660px}
+      .pl-picks{grid-template-columns:repeat(4,minmax(0,1fr))}
+      .pl-pick-card{display:flex;flex-direction:column}
+      .pl-pick-image{height:190px;min-height:190px}
+      .pl-pick-content{flex:1}
+    }
+    @media(max-width:520px){
+      .pl-home{padding-top:4px}
+      .pl-topline{font-size:8px;letter-spacing:.1em}
+      .pl-hero{gap:20px;padding-top:26px}
+      .pl-hero h1{font-size:clamp(58px,17vw,82px)}
+      .pl-feature{min-height:350px;padding:16px}
+      .pl-feature-index{font-size:42px}
+      .pl-proofline{gap:10px;font-size:8px}
+      .pl-proofline-end{width:100%;margin-left:0}
+      .pl-section{padding-top:58px}
+      .pl-section-head{display:block}
+      .pl-section-desc{margin-top:12px}
+      .pl-mobile{display:block}
+      .pl-rank-row{grid-template-columns:30px 62px minmax(0,1fr);gap:10px;padding:13px 2px}
+      .pl-rank-row>img{width:62px;height:70px}
+      .pl-rank-number{font-size:21px}
+      .pl-rank-main h3{font-size:16px}
+      .pl-rank-main p{font-size:9px}
+      .pl-rank-score{grid-column:3;justify-content:flex-start;margin-top:-5px}
+      .pl-rank-score strong{font-size:17px}
+      .pl-rank-score span{font-size:6px}
+      .pl-signal-band{padding:22px;margin-top:58px}
+      .pl-heat-grid{gap:6px}
+      .pl-heat-card{min-height:130px;padding:11px}
+      .pl-heat-card>strong{font-size:40px}
+      .pl-pick-card{grid-template-columns:104px minmax(0,1fr)}
+      .pl-pick-image{min-height:190px}
+      .pl-pick-content{padding:11px}
+      .pl-pick-content h3{font-size:16px}
+      .pl-pick-content p{font-size:9px}
+      .pl-discovery,.pl-life{padding:22px;margin-top:58px}
+      .pl-category-section{padding-top:58px}
+      .pl-categories a{min-height:125px;padding:10px}
+      .pl-categories a span{font-size:19px}
+      .pl-last-call{margin-top:58px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .pl-button,.pl-feature,.pl-rank-row,.pl-heat-card,.pl-pick-card,.pl-categories a{transition:transform .2s ease,background-color .2s ease}
+      .pl-button:hover{transform:translateY(-2px)}
+      .pl-rank-row:hover{background:#e9e6da}
+      .pl-categories a:hover{transform:translateY(-3px)}
+    }
+  </style>
 </Layout>

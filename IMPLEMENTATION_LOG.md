@@ -57,3 +57,9 @@
 - 내비 중복 제거·한 줄 가로 스크롤·전체 영문(Trend TOP/Beauty/.../Life & Tax/Compare/About)
 - 다크 강제 변환 방지: color-scheme light only, theme-color, html/body 아이보리 배경 강제
 - 기존 URL·SEO·예시 고지 유지, 제휴 링크 0, 빌드 32페이지, 홈 img 21개 alt 전부 존재
+
+### Dot 운영 인수: 홈 미리보기와 첫 조사 초안
+- PR #3의 에디토리얼 홈을 바탕으로, 첫 화면 순위 카드와 랭킹 앞에 예시 데이터 고지를 표시했습니다.
+- Cloudflare용 Wrangler 설정에 Astro 정적 결과물 경로, 기존 슬래시 URL 형식, 404 응답을 명시했습니다. 운영 Worker나 Cloudflare 대시보드 설정은 바꾸지 않았습니다.
+- AI 협업 프로토콜(PR #2) 기준의 첫 조사 초안을 `editorial/candidates/`에 추가하고, 출처·날짜·상태를 검사하는 `node scripts/check-editorial.mjs`를 추가했습니다. 검증은 형식 검사이며 소스 내용과 발행 승인을 대신하지 않습니다. 초안은 사이트 빌드에서 노출되지 않습니다.
+- Astro 정적 빌드 32페이지 및 Wrangler 4.135.0 무배포 검사 통과. 원격 Cloudflare 미리보기는 별도 확인합니다.
