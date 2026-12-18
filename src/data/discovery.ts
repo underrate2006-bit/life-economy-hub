@@ -5,7 +5,7 @@ import extra from './discover/extra.json';
 import fashion from './discover/fashion.json';
 
 type Link = { label:string; href:string };
-type Section = { heading:string; paragraphs:string[]; links?:Link[] };
+type Section = { heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
 export type Story = {
  slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; date:string; read:string; image:string; alt:string;
