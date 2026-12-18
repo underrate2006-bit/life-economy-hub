@@ -9,10 +9,10 @@ export function getStaticPaths() {
 const { slug,name } = Astro.props;
 const results=stories.filter(s=>s.field===slug);
 ---
-<DiscoverLayout title={`${name} 트렌드`} description={`PICKLOG가 확인한 ${name} 글과 가이드`} active={slug} image={results[0]?.image}>
+<DiscoverLayout title={`${name} 트렌드`} description={`픽로그의 ${name} 기사 모음`} active={slug} image={results[0]?.image}>
  {!results.length && <meta name="robots" slot="head" content="noindex,follow" />}
- <main class="wrap archive" id="main"><p class="bread"><a href="/trend/">전체 발견 글</a></p><h1>{name}<span>.</span></h1>
+ <main class="wrap archive" id="main"><p class="bread"><a href="/trend/">기사 전체 보기</a></p><h1>{name}<span>.</span></h1>
  {results.length ? <div class="rail">{results.map(s=><DiscoveryCard story={s}/>)}</div> :
-  <section class="archive-group"><h2>지금 읽을 수 있는 글</h2><nav class="field-nav" aria-label="다른 분야">{fields.map(f=><a href={`/trend/#${f.id}`}>{f.label} ↗</a>)}</nav></section>}
+  <section class="archive-group"><h2>다른 분야의 기사 보기</h2><nav class="field-nav" aria-label="다른 분야">{fields.map(f=><a href={`/trend/#${f.id}`}>{f.label} ↗</a>)}</nav></section>}
  </main>
 </DiscoverLayout>

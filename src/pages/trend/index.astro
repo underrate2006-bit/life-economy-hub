@@ -3,10 +3,10 @@ import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../../components/DiscoveryCard.astro";
 import { stories, fields } from "../../data/discovery";
 ---
-<DiscoverLayout title="트렌드 탐색" description="PICKLOG가 확인한 가볼 곳, 스타일, 먹거리 등 분야별 발견 글." image={stories[0].image} imageAlt={stories[0].alt} active="all" section="collection">
+<DiscoverLayout title="트렌드 기사" description="가볼 곳, 먹거리, 테크 등 픽로그 기사 전체를 분야별로 모았습니다." image={stories[0].image} imageAlt={stories[0].alt} active="all" section="collection">
  <main id="main" class="wrap archive">
-  <p class="eyebrow edition">THE DISCOVERY INDEX</p><h1>트렌드 탐색<span>.</span></h1><p class="intro-deck">궁금한 분야부터 골라보세요.</p>
-  <nav aria-label="분야 바로가기" class="field-nav">{fields.map(f=><a href={`#${f.id}`}>{f.label} ↓</a>)}</nav>
+  <p class="eyebrow edition">픽로그 기사</p><h1>트렌드 기사</h1><p class="intro-deck">가보고 싶은 곳부터 궁금했던 물건까지, 분야별로 모았습니다.</p>
+  <nav aria-label="분야 선택" class="field-nav">{fields.map(f=><a href={`#${f.id}`}>{f.label} ↓</a>)}</nav>
   {fields.map(f=><section id={f.id} aria-label={f.label} class="archive-group"><div class="section-title"><h2>{f.label}</h2></div><div class="rail">{stories.filter(x=>x.field===f.id).map(s=><DiscoveryCard story={s} />)}</div></section>)}
  </main>
 </DiscoverLayout>

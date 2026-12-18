@@ -4,17 +4,17 @@ import DiscoveryCard from "../components/DiscoveryCard.astro";
 import { stories, trendReport as t } from "../data/discovery";
 const [lead,...others]=stories;
 ---
-<DiscoverLayout title="트렌드 큐레이션" description="요즘 피드에 자꾸 뜨는 것. 먹거리, 스타일, 가볼 곳을 확인하고 다음 트렌드를 발견하는 PICKLOG." image={lead.image} imageAlt={lead.alt}>
+<DiscoverLayout title="트렌드 큐레이션" description="릴스와 쇼츠에서 본 음식, 물건, 가볼 만한 곳. 이름부터 가격, 판매처, 운영 시간까지 확인합니다." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home">
   <section class="home-intro" aria-label="픽로그 소개">
-   <div><p class="eyebrow edition">THE DISCOVERY EDIT <span>01</span></p><h1>트렌드<br/>큐레이션<span>.</span></h1><p class="intro-deck">피드에서 스쳐 간 것, 알고 보면 더 재밌어요.</p></div>
-   <a href="/trend/" class="all-pill"><span>전체 글 둘러보기</span><b aria-hidden="true">↗</b></a>
+   <div><p class="eyebrow edition">픽로그 <span>01</span></p><h1>트렌드 큐레이션</h1><p class="intro-deck">릴스에서 본 그곳, 쇼츠에 나온 그 물건. 이름부터 찾아보세요.</p></div>
+   <a href="/trend/" class="all-pill"><span>기사 전체 보기</span><b aria-hidden="true">↗</b></a>
   </section>
   <section class="signal" aria-labelledby="signal-title">
-   <div class="signal-top"><div><h2 id="signal-title">이번 주 검색 신호</h2><p>지그재그 상품 검색량 상승률 · 공개된 4개 예시 내 순서</p></div><a href={t.source}><time datetime={t.date}>12.15 발표</time> · 출처 ↗</a></div>
+   <div class="signal-top"><div><h2 id="signal-title">지그재그 검색어 살펴보기</h2><p>12월 셋째 주 검색량 상승률 · 공개된 예시 4개</p></div><a href={t.source}><time datetime={t.date}>12월 15일</time> 발표 원문 ↗</a></div>
    <ol>{t.rows.map(row=><li><b>{row.label}</b><span>+{row.value}%</span></li>)}</ol>
   </section>
-  <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">이번 주 발견</h2><a href="/trend/">분야별 탐색 ↗</a></div>
+  <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">새로 올라온 글</h2><a href="/trend/">분야별 기사 보기 ↗</a></div>
    <div class="home-grid"><DiscoveryCard story={lead} lead /><div class="home-side">{others.map(s=><DiscoveryCard story={s} small />)}</div></div>
   </section>
  </main>

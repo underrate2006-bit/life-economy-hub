@@ -23,9 +23,9 @@ export function GET({ site }: { site?: URL }) {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>picklog</title>
+    <title>PICKLOG</title>
     <link>${origin}/</link>
-    <description>음식·문화·공간·스타일을 원본과 함께 읽는 트렌드 큐레이션</description>
+    <description>영상에서 본 음식과 물건, 가볼 곳을 소개하는 픽로그 기사</description>
     <language>ko-KR</language>
 ${items}
   </channel>

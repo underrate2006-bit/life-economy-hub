@@ -14,12 +14,12 @@ export type TrendItem = {
 };
 
 export const categories = [
-  { slug: "beauty", en: "Beauty", ko: "뷰티", desc: "스킨케어·메이크업·홈케어 디바이스", emoji: "💄" },
-  { slug: "fashion", en: "Fashion", ko: "패션", desc: "스타일·잡화·시즌 아이템", emoji: "👟" },
-  { slug: "living", en: "Living", ko: "리빙", desc: "인테리어·생활용품·홈카페", emoji: "🛋️" },
-  { slug: "food", en: "Food", ko: "푸드", desc: "간식·식품·외식 트렌드", emoji: "🍰" },
-  { slug: "tech", en: "Tech", ko: "테크", desc: "디지털·전자기기·주변기기", emoji: "🎧" },
-  { slug: "experience", en: "Experience", ko: "익스피리언스", desc: "여행·공간·체험·서비스", emoji: "✈️" },
+  { slug: "beauty", en: "Beauty", ko: "뷰티", desc: "피부 관리, 화장품, 미용 기기", emoji: "💄" },
+  { slug: "fashion", en: "Fashion", ko: "패션", desc: "옷과 신발, 계절에 맞는 소품", emoji: "👟" },
+  { slug: "living", en: "Living", ko: "생활", desc: "집 꾸미기와 생활용품", emoji: "🛋️" },
+  { slug: "food", en: "Food", ko: "먹거리", desc: "간식, 새로 나온 식품, 가볼 만한 식당", emoji: "🍰" },
+  { slug: "tech", en: "Tech", ko: "테크", desc: "전자기기와 함께 쓰는 제품", emoji: "🎧" },
+  { slug: "experience", en: "Experience", ko: "가볼 곳", desc: "여행지, 전시, 마켓과 체험", emoji: "✈️" },
 ];
 
 // 주간 TOP 10 (예시)
