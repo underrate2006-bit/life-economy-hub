@@ -16,30 +16,34 @@ const scenes = [
   { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "빛 조형물만 가까이 찍으면 비슷해져요. 물 위 반사와 지나가는 사람을 함께 보면, 조형물 전시가 아니라 한 장면의 이야기로 보입니다.", source: "https://sto.or.kr/press/16891_/16891", social: officialInstagram },
 ] as const;
 ---
-<Layout bare title="PICKLOG — 이번 주, 저장해 둘 장면" description="PICKLOG가 고른 이번 주 인스타그램에서 더 볼 만한 장면과 직접 볼 때의 관전 포인트. 쇼핑은 필요할 때만 덧붙입니다.">
+<Layout bare title="PICKLOG | 트렌드 큐레이션" description="문화, 공간, 음식, 스타일과 인터넷에서 사람들이 따라 하고 찾아가는 흐름을 살핍니다. PICKLOG의 트렌드 큐레이션.">
   <div class="curator">
-    <div class="mast"><strong>PICKLOG</strong><span>인스타 트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time></div>
+    <div class="folio mast">
+      <div class="folio-top"><span>독립 트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time></div>
+      <strong class="wordmark">PICKLOG<span>.</span></strong>
+      <div class="folio-bottom"><span>요즘 사람들은 무엇을 따라 하고, 어디로 갈까?</span><span>문화 · 공간 · 음식 · 스타일 · 인터넷</span></div>
+    </div>
     <section class="cover" aria-labelledby="cover-title">
-      <div class="cover-copy">
-        <p class="eyebrow"><i></i> 이번 주 저장할 장면</p>
-        <h1 id="cover-title">연말의 서울,<br /><em>어떻게</em><br />쉴까?</h1>
-        <p>한강의 야외 사우나, 동대문의 움직이는 빛, 청계천의 느린 산책. 쇼핑을 하지 않아도 한 저녁을 잘 보낼 수 있는 세 장면을 골랐습니다.</p>
-        <a class="cover-cta" href="#discover">세 장면 펼쳐보기 <span aria-hidden="true">↓</span></a>
-        <a class="cover-social" href={saunaReel}>서울시가 연결한 한강 사우나 릴스 ↗</a>
-      </div>
       <figure class="cover-art">
         <img src="/images/editorial/cover.webp"
           srcset="/images/editorial/cover-small.webp 512w, /images/editorial/cover.webp 949w"
-          sizes="(min-width: 760px) 52vw, 100vw" width="949" height="1260"
+          sizes="(min-width: 900px) 71vw, 100vw" width="949" height="1260"
           alt="서울 밤의 강변과 그곳에 모여 밤을 즐기는 사람들" fetchpriority="high" />
+        <div class="cover-label">이 호의 표지 <span aria-hidden="true">↘</span></div>
         <figcaption>서울 강변 자료 사진 · 행사 현장 아님 <a href={photos.cover.source}>{photos.cover.credit}</a> · <a href={photos.cover.license}>이용 조건</a></figcaption>
       </figure>
+      <div class="cover-copy">
+        <p class="eyebrow">VOL. 01 <span aria-hidden="true">/</span> 도시의 밤</p>
+        <h1 id="cover-title">연말의 서울,<br /><em>어떻게</em><br />쉴까?</h1>
+        <p>한강에서 쉬고, 동대문에서 올려다보고, 청계천을 걷는 저녁. 같은 도시에서 세 가지 다른 밤을 골랐습니다.</p>
+        <a class="cover-cta" href="#discover">이번 호 펼치기 <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
 
-    <section class="discovery" id="discover" aria-labelledby="discover-title">
+    <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
       <div class="section-head">
-        <div><p class="eyebrow">THE DISCOVERY EDIT</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
-        <p>마음에 드는 장면부터 열어보세요. 인기 순위가 아니라 PICKLOG의 편집 선택입니다.</p>
+        <div><p class="eyebrow">THIS EDIT / 01—03</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
+        <p>세 곳은 인기 순위가 아니라, 한 주제를 서로 다른 방식으로 보여주는 편집 선택입니다.</p>
       </div>
       <div class="scenes">
         {scenes.map(scene => (
@@ -54,7 +58,7 @@ const scenes = [
               <h3>{scene.title}</h3>
               <p class="event-name">{scene.event}</p>
               <p>{scene.lens}</p>
-              <div class="source-links"><a href={scene.social}>{scene.social === saunaReel ? "공식 인스타그램 릴스 ↗" : "공식 인스타그램 ↗"}</a><a href={scene.source}>주최 측 안내 ↗</a>{scene.social === saunaReel && <a href="https://www.winterfestival.co.kr/event-news-view?idx=21">예약 결과 근거 ↗</a>}</div>
+              <div class="source-links"><a href={scene.source}>주최 측 안내 ↗</a><a href={scene.social}>{scene.social === saunaReel ? "공식 릴스 ↗" : "공식 소셜 ↗"}</a>{scene.social === saunaReel && <a href="https://www.winterfestival.co.kr/event-news-view?idx=21">예약 결과 근거 ↗</a>}</div>
             </div>
           </article>
         ))}
@@ -62,56 +66,61 @@ const scenes = [
       <p class="evidence">확인: <a href={season}>서울시 공식 행사 안내</a>와 각 주최 측 공개 정보. 서울시가 연결한 사우나 릴스와 공식 계정을 연결했습니다. 개별 게시물 반응·조회수·인기 순위는 집계하지 않았습니다.</p>
     </section>
 
-    <section class="side-note" aria-label="쇼핑은 참고로">
-      <p class="eyebrow">선택 사항 · 집에서 보내는 연말</p>
-      <div><h2>나들이 대신 홈파티라면?</h2><p>홀케이크까지 살 필요는 없어요. 먹을 인원과 남길 양부터 보고, 필요할 때만 <a href="https://cs.shinsegaefood.com/company/pr/news_detail.sf?newsId=1514">유통사 시즌 안내</a>를 참고하세요.</p></div>
-    </section>
+    <aside class="desk" aria-label="PICKLOG의 취재 기준">
+      <p class="eyebrow">FROM THE DESK</p>
+      <div><h2>플랫폼 말고, 흐름을 봅니다.</h2><p>소셜 영상에서 처음 봤든, 뉴스에서 읽었든, 동네에서 마주쳤든 출발점은 달라도 됩니다. 한 곳의 사례만 있으면 ‘발견’으로, 여러 곳에서 반복된 근거가 보일 때는 ‘흐름’으로 구분합니다.</p></div>
+    </aside>
     <p class="utility"><a href="/trend/">카테고리 모아보기 ↗</a><a href="/life/">생활·세금 도구 ↗</a><a href="/compare/">소비 비교 ↗</a></p>
   </div>
 
   <style>
-    .curator{--ink:#1b211b;--lime:#d0ef60;--line:#deddd1;color:var(--ink);padding:14px 0 68px}
-    .mast{display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;border-bottom:1px solid var(--ink);padding:8px 0 13px;font-size:12px}
-    .mast strong{font-weight:950;font-size:18px;letter-spacing:-.04em}.mast time{margin-left:auto;color:#555c49}
-    .cover{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;padding:34px 0 38px}
-    .cover-copy{align-self:center}
-    .eyebrow{font-size:11px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin:0 0 12px}
-    .eyebrow i{display:inline-block;background:#a9cb38;width:9px;height:9px;border-radius:50%;margin-right:6px}
-    .cover h1{margin:0;font-size:clamp(38px,8.4vw,86px);line-height:1.02;letter-spacing:-.075em;word-break:keep-all}
-    .cover h1 em{font-style:normal;background:var(--lime);padding:0 .09em}
-    .cover-copy>p:not(.eyebrow){max-width:440px;font-size:clamp(14px,2vw,17px);line-height:1.65;margin:17px 0;word-break:keep-all}
-    .cover-cta{display:inline-flex;align-items:center;gap:20px;background:var(--ink);color:#fff!important;padding:12px 15px;font-weight:800;font-size:13px;text-decoration:none}.cover-cta span{color:var(--lime);font-size:17px}
-    .cover-social{display:block;width:fit-content;font-size:13px;font-weight:750;margin-top:10px;text-decoration:underline}
-    .cover-art{margin:0;min-width:0;position:relative;background:#181d22;align-self:stretch;min-height:350px;overflow:hidden}
-    .cover-art img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 64%}
-    .cover-art figcaption{position:absolute;right:0;bottom:0;font-size:10px;line-height:1.45;padding:5px 7px;background:#121817e8;color:#fff;max-width:100%}
-    .cover-art figcaption a{color:#fff}
-    .discovery{scroll-margin-top:20px;border-top:1px solid var(--ink);padding:28px 0 25px}
+    .curator{--c-ink:#1b1a18;--c-paper:#faf7f0;--c-punch:#ff825a;--c-violet:#e4ddff;--c-muted:#58534c;color:var(--c-ink);padding:5px 0 60px}
+    .folio-top,.folio-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.35}
+    .folio-top{font-size:11px;font-weight:850;letter-spacing:.13em;padding-bottom:9px;border-bottom:1px solid var(--c-ink)}
+    .folio-bottom{font-size:12px;font-weight:700;border-top:1px solid var(--c-ink);padding:9px 0 11px;flex-wrap:wrap}
+    .folio-bottom span:last-child{color:var(--c-muted)}
+    .wordmark{display:block;font-size:clamp(49px,13.7vw,175px);font-weight:1000;line-height:.86;letter-spacing:-.095em;padding:8px 0 10px;white-space:nowrap}
+    .wordmark span{color:#bd3f20}
+    .cover{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 42px}
+    .cover-art{grid-area:1/1;margin:0;min-width:0;position:relative;background:#171b21;min-height:410px;overflow:hidden}
+    .cover-art img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 57%}
+    .cover-label{position:absolute;top:12px;left:13px;background:var(--c-paper);padding:7px 10px;font-size:11px;font-weight:900;letter-spacing:.07em}
+    .cover-label span{margin-left:5px}
+    .cover-art figcaption{position:absolute;top:52px;left:0;font-size:10px;line-height:1.45;padding:5px 7px;background:#151312ed;color:#fff;max-width:100%}
+    .cover-art figcaption a,.scene-visual figcaption a{color:#fff}
+    .cover-copy{position:relative;align-self:end;background:var(--c-ink);color:var(--c-paper);padding:24px 22px 26px;margin:-62px 0 0 18px}
+    .eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
+    .cover-copy .eyebrow{color:#ffad92}.cover-copy .eyebrow span{padding:0 5px}
+    .cover h1{margin:0;font-size:clamp(37px,8.8vw,84px);line-height:.99;letter-spacing:-.07em;word-break:keep-all}
+    .cover h1 em{font-style:normal;color:#ffad92}
+    .cover-copy>p:not(.eyebrow){max-width:320px;font-size:14px;line-height:1.65;margin:14px 0 16px;word-break:keep-all}
+    .curator a{color:inherit;text-underline-offset:3px}
+    .cover .cover-cta{display:inline-flex;align-items:center;gap:25px;background:var(--c-punch);color:var(--c-ink);padding:10px 13px;font-weight:900;font-size:13px;text-decoration:none}
+    .cover-cta span{font-size:17px}
+    .curator a:focus-visible{outline:3px solid #454acc;outline-offset:3px}
+    .cover a:focus-visible{outline-color:#ffad92}
+    .editorial-spread{scroll-margin-top:20px;border-top:2px solid var(--c-ink);padding:22px 0 24px}
     .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
-    h2{font-size:clamp(27px,5vw,47px);letter-spacing:-.057em;line-height:1.06;margin:0;word-break:keep-all}
-    .section-head>p{font-size:14px;color:#555c49;max-width:300px;margin:0}
-    .scenes{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
-    .scene{min-width:0;border-block-start:1px solid var(--ink);display:flex;flex-direction:column}
-    .scene-visual{margin:0;position:relative;aspect-ratio:5/3;background:#1a2321;overflow:hidden}
+    .curator h2{font-size:clamp(29px,5.7vw,62px);letter-spacing:-.065em;line-height:1.04;margin:0;word-break:keep-all}
+    .section-head>p{font-size:14px;color:var(--c-muted);max-width:260px;margin:0}
+    .scenes{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
+    .scene{min-width:0;border-block-start:1px solid var(--c-ink);display:flex;flex-direction:column}
+    .scene-visual{margin:0;position:relative;aspect-ratio:5/3;background:#201d22;overflow:hidden}
     .scene-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-    .scene-visual span{position:absolute;top:0;left:0;background:var(--lime);padding:4px 10px;color:var(--ink);font-size:18px;font-weight:900}
-    .scene-visual figcaption{position:absolute;right:0;bottom:0;background:#121817e8;color:#fff;padding:4px 6px;font-size:9px;max-width:100%}
-    .scene-visual figcaption a{color:#fff}
+    .scene-visual span{position:absolute;top:0;left:0;background:var(--c-punch);padding:4px 10px;color:var(--c-ink);font-size:clamp(19px,4.2vw,41px);line-height:1.2;font-weight:950;letter-spacing:-.09em}
+    .scene-visual figcaption{position:absolute;right:0;bottom:0;background:#151312f3;color:#fff;padding:4px 6px;font-size:10px;max-width:100%}
     .scene-visual.facade{aspect-ratio:2.05}
     .scene-visual.river{aspect-ratio:1.65}
-    @media(min-width:820px){
-      .scenes{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:29px;align-items:start}
-      .scene:first-child{grid-row:span 2}.scene:first-child .scene-visual{aspect-ratio:1.03}
-      .scene:first-child h3{font-size:clamp(28px,4vw,42px)}
-      .scene:nth-child(2){margin-top:45px}.scene:nth-child(3){margin-left:34px}
-    }
-    .scene-copy{padding:13px 0 9px;flex:1;display:flex;flex-direction:column}.scene-copy h3{margin:0;font-size:22px;line-height:1.2;letter-spacing:-.04em;word-break:keep-all}
-    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:#555c49;margin:4px 0 0;font-weight:750}
-    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;font-size:12px}.curator a{color:#314922;text-underline-offset:3px}.curator a:focus-visible{outline:2px solid #435beb;outline-offset:3px}
-    .evidence,.utility{font-size:13px;color:#555c49;line-height:1.55;margin:18px 0 0}
-    .side-note{background:#eeeade;border-left:3px solid #8fa637;padding:18px;margin:16px 0;display:grid;gap:6px}
-    .side-note .eyebrow,.side-note p{margin:0}.side-note h2{font-size:20px;line-height:1.2;margin-bottom:7px}.side-note p{font-size:14px}
+    .scene-copy{padding:15px 0 9px;flex:1;display:flex;flex-direction:column}
+    .scene-copy h3{margin:0;font-size:clamp(25px,3.3vw,37px);line-height:1.14;letter-spacing:-.06em;word-break:keep-all}
+    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:var(--c-muted);margin:5px 0 0;font-weight:750}
+    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:9px 12px;font-size:12px;font-weight:800}
+    .evidence,.utility{font-size:13px;color:var(--c-muted);line-height:1.55;margin:19px 0 0}
+    .desk{background:var(--c-violet);padding:clamp(20px,4vw,40px);margin:16px 0;display:grid;gap:6px;border-top:2px solid var(--c-ink)}
+    .desk .eyebrow,.desk p{margin:0}.curator .desk h2{font-size:clamp(23px,4vw,42px);margin-bottom:9px}.desk p{font-size:14px;max-width:57ch}
     .utility{display:flex;gap:15px;flex-wrap:wrap}
-    @media(min-width:760px){.cover{grid-template-columns:minmax(0,.94fr) minmax(0,1.25fr);gap:28px;padding:43px 0 46px}.cover-art{min-height:510px}.side-note{grid-template-columns:180px 1fr}}
+    @media(max-width:380px){.cover-art{min-height:350px}.cover-label{left:9px;top:9px}}
+    @media(min-width:740px){.scenes{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:27px 36px;align-items:start}.scene:first-child{grid-row:span 2}.scene:first-child .scene-visual{aspect-ratio:.91}.scene:first-child h3{font-size:clamp(32px,5vw,54px)}.scene:nth-child(2){margin-top:52px}.scene:nth-child(3){margin-left:34px}.desk{grid-template-columns:165px 1fr}}
+    @media(min-width:900px){.cover{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);align-items:end;margin-bottom:62px}.cover-art{min-height:610px}.cover-copy{margin:0 0 44px -66px;padding:32px 36px 34px}.folio-bottom{padding-bottom:14px}}
   </style>
 </Layout>
