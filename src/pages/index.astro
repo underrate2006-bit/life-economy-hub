@@ -1,14 +1,18 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../components/DiscoveryCard.astro";
-import { stories, fields, trendReport as t } from "../data/discovery";
+import { stories, fields, editorialSignals as signals, googleSnapshot } from "../data/discovery";
 const [lead,...rest]=stories;
 ---
 <DiscoverLayout title="오늘의 트렌드" description="릴스와 쇼츠에서 본 음식, 물건, 가볼 만한 곳. 요즘 사람들이 찾는 것과 가격, 판매처를 살펴보세요." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home magazine-home">
   <section class="daily-chart" aria-labelledby="signal-title">
-    <div class="chart-heading"><div><p class="section-kicker">TREND CHART</p><h1 id="signal-title">지금 뜨는 검색어</h1><p class="chart-context">지그재그 12월 셋째 주 · 공개 검색량 상승 사례</p></div><a class="chart-source" href={t.source}><time datetime={t.date}>12.15</time> 발표 ↗</a></div>
-    <ol class="trend-rows">{t.rows.map((r,i)=><li><span class="rank-no">{String(i+1).padStart(2,"0")}</span>{r.label==="연말룩"?<a href={lead.href}>{r.label} ↗</a>:r.label==="기모 치마바지"?<a href="/trend/read/fleece-skirt-pants-guide/">{r.label} ↗</a>:<b>{r.label}</b>}<div class="trend-meter" aria-hidden="true"><i style={`width:${r.value/315*100}%`}></i></div><strong>+{r.value}%</strong></li>)}</ol>
+    <div class="chart-heading"><div><h1 id="signal-title">지금 뜨는 검색어</h1><p class="chart-context">12.18 확인 · 분야별 관심 키워드</p></div></div>
+    <input class="chart-radio" type="radio" name="chart-tab" id="chart-consumer" checked />
+    <input class="chart-radio" type="radio" name="chart-tab" id="chart-google" />
+    <div class="chart-tabs"><label for="chart-consumer">소비 트렌드</label><label for="chart-google">구글 급상승</label></div>
+    <div class="chart-panel consumer-panel"><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부 선정 항목입니다. 순위는 각 플랫폼·분야에서의 순위이며 합산하지 않습니다. 네이버 쇼핑은 12.11~17, 구글은 최근 7일, 다이소몰은 2026 연말 결산입니다.</p><a href="https://trend.smithlab.co.kr/day/2026-12-18/">12.18 검색·쇼핑 집계</a> · <a href="https://daiso.co.kr/brand/daiso_news/128129?btype=product&search=2026">다이소 공식 결산</a></details></div>
+    <div class="chart-panel google-panel"><p class="chart-context">Google Trends 대한민국 · 최근 24시간 · 관련성 순서</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>12월 18일 확인한 Google Trends 목록 상위 5개 항목입니다. 검색량 순위가 아니라 공식 화면의 관련성 정렬 순서이며 검색량 구간을 표시합니다. 자동 실시간 갱신은 아직 적용하지 않았습니다.</p><a href="https://trends.google.com/trending?geo=KR&hl=ko">Google Trends 원본</a></details></div>
   </section>
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h2 id="featured-title">오늘의 발견</h2><a href="/trend/">전체 기사 ↗</a></div>
    <DiscoveryCard story={lead} lead />

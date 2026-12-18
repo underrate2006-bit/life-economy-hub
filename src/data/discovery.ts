@@ -1,3 +1,6 @@
+import daiso from './discover/daiso.json';
+import modu from './discover/modu.json';
+import gwamegi from './discover/gwamegi.json';
 import skirt from './discover/skirt.json';
 import lantern from './discover/lantern.json';
 import kancho from './discover/kancho.json';
@@ -20,7 +23,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [fashion,lantern,skirt,cake,extra,kancho,city];
+export const stories:Story[] = [gwamegi,daiso,modu,cake,kancho,lantern,extra,fashion,city,skirt];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
@@ -34,3 +37,18 @@ export const trendReport = {
   {label:'크리스마스 반팔',value:98},
  ],
 };
+
+export const editorialSignals = [
+ {label:'과메기',source:'네이버 쇼핑 · 식품',metric:'1위',href:gwamegi.href},
+ {label:'AI 안경',source:'네이버 쇼핑 · 디지털/가전',metric:'3위',href:extra.href},
+ {label:'모두의 AI',source:'Google Trends · 최근 7일',metric:'5만+ 검색',href:modu.href},
+ {label:'파우치',source:'다이소몰 · 2026 결산 검색',metric:'1위',href:daiso.href},
+ {label:'바다포도 스킨팩',source:'다이소몰 · 2026 결산 뷰티 판매',metric:'1위',href:daiso.href},
+];
+export const googleSnapshot = [
+ {label:'분리 수거',metric:'1만+'},
+ {label:'이준호',metric:'1만+'},
+ {label:'이준영',metric:'1만+'},
+ {label:'청남대',metric:'5천+'},
+ {label:'노소영',metric:'1만+'},
+];

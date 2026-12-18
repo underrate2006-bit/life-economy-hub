@@ -5,9 +5,9 @@ import { stories, type Story } from "../data/discovery";
 interface Props { story:Story }
 const { story:s } = Astro.props;
 const sources = [...new Map([...(s.videoUrl?[{label:"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
-const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr"]);
+const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr"]);
 const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
-const officialSources=sources.filter(l=>officialHosts.has(new URL(l.href).hostname)&&l.href!==directAction?.href).slice(0,2);
+const officialSources=sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,2);
 const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===s.field)-Number(a.field===s.field)).slice(0,3);
 ---
 <DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex}>
