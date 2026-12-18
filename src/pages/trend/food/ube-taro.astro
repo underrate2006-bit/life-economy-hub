@@ -2,8 +2,9 @@
 import Layout from "../../../layouts/Layout.astro";
 import { ubeStory as s } from "../../../data/editorial";
 ---
-<Layout story title={s.title} description={s.summary} category="Trend · Food" date={s.date} ogImagePath={s.image}>
+<Layout story noindex title={s.title} description={s.summary} category="Trend · Food" date={s.date} ogImagePath={s.image}>
   <article class="read">
+  <p class="meta">편집 검토 중인 글입니다. 현재 검색 추세를 검증하기 전에는 최신 트렌드로 분류하지 않습니다.</p>
     <p class="lead intro"><strong>우베는 필리핀 디저트에 오래 쓰인 보라색 얌</strong>입니다. 타로(토란)나 자색고구마와 같은 재료가 아니에요. 보라색 음료에서 처음 봤다면, 필리핀에서는 우베를 익혀 으깬 잼 형태의 <em>할라야</em>로도 즐긴다는 것부터 알면 됩니다. <a href={s.dti}>필리핀 표준국</a> · <a href={s.fnri}>필리핀 식품성분표</a></p>
     <figure class="story-shot">
       <img src={s.image} srcset={`${s.small} 540w, ${s.image} 1180w`} sizes="(min-width: 820px) 760px, calc(100vw - 40px)" width="1180" height="885" alt={s.alt} fetchpriority="high"/>

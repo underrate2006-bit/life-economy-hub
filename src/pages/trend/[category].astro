@@ -1,15 +1,13 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { ubeStory, meringueStory } from "../../data/editorial";
 export function getStaticPaths() {
   const cats={beauty:"뷰티",fashion:"패션",living:"생활",food:"음식",tech:"테크",experience:"공간·체험"} as const;
   return Object.entries(cats).map(([slug,name]) => ({params:{category:slug},props:{slug,name}}));
 }
 const { slug, name } = Astro.props;
-const hasStory = slug === "food" || slug === "experience";
+const hasStory = slug === "experience";
 ---
 <Layout story title={`${name} 트렌드 읽기`} description={`PICKLOG의 ${name} 트렌드 기사와 특집을 모았습니다.`} noindex={!hasStory}>
-  {slug === "food" && [meringueStory, ubeStory].map(story => <section><h2><a href={story.href}>{story.title}</a></h2><p>{story.summary}</p></section>)}
   {slug === "experience" && <section><h2><a href="/#discover">연말 서울의 세 장면</a></h2><p>한강과 동대문, 청계천에서 만나는 서로 다른 밤.</p></section>}
   {!hasStory && <p>아직 이 분야에서 검증을 마친 글은 없습니다.</p>}
   <p><a href="/trend/">트렌드 기사 전체 보기</a></p>
