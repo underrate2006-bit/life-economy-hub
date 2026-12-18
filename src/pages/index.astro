@@ -8,29 +8,29 @@ const season = "https://news.seoul.go.kr/culture/archives/535603";
 const officialInstagram = "https://www.instagram.com/seoulwinterfestival/";
 const photos = {
   village: { image: "/images/editorial/han.webp", alt: "뚝섬 한강공원의 밤과 강 건너 불빛", label: "뚝섬 야경 자료 사진 · 사우나 현장 아님", source: "https://commons.wikimedia.org/wiki/File:Han_river_park_night_view.jpg", credit: "Liziyuan0216", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  facade: { image: "/images/editorial/street.webp", alt: "불이 켜진 서울 야간 거리를 지나는 사람", label: "서울 거리 자료 사진 · DDP 공연 아님", source: "https://unsplash.com/photos/person-walking-past-shop-in-seoul-r9xMKtz1Ha0", credit: "Vincent Yap / Unsplash", license: "https://unsplash.com/license" },
+  facade: { image: "/images/editorial/ddp-facade.svg", alt: "동대문디자인플라자 외벽을 형상화한 도식", label: "PICKLOG 일러스트 · 실제 공연 아님", source: "/images/editorial/ddp-facade.svg", credit: "PICKLOG", license: "" },
   river: { image: "/images/editorial/lantern.webp", alt: "청계천을 밝힌 서울빛초롱축제의 등불", label: "2012년 서울빛초롱축제 자료 사진", source: "https://commons.wikimedia.org/wiki/File:Seoul_Lantern_Festival_2012.jpg", credit: "Bohyunlee", license: "https://creativecommons.org/licenses/by-sa/3.0/" },
 };
 const scenes = [
-  { num: "01", style: "village", area: "뚝섬", tag: "쉼", title: "한강에서 사우나를 하는 밤", event: "한강 나이트 사우나", lens: "한강에서 더 많이 구경하는 대신 잠깐 멈춰 쉬는 프로그램입니다. 참가 가능 여부와 운영 회차는 공식 안내에서 확인하세요.", source: winterSauna, social: saunaReel },
-  { num: "02", style: "facade", area: "동대문", tag: "움직이는 빛", title: "건물이 스크린이 되는 순간", event: "서울라이트 DDP 겨울", lens: "건물 전체를 한 컷에 담는 대신 한 지점에 멈춰 보세요. 같은 표면이 몇 초 사이 전혀 다른 풍경이 되는 게 포인트입니다.", source: "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452", social: "https://www.instagram.com/seoullight_ddp/" },
-  { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "빛 조형물만 가까이 찍으면 비슷해져요. 물 위 반사와 지나가는 사람을 함께 보면, 조형물 전시가 아니라 한 장면의 이야기로 보입니다.", source: "https://sto.or.kr/press/16891_/16891", social: officialInstagram },
+  { num: "01", style: "village", area: "뚝섬", tag: "쉼", title: "한강에서 사우나를 하는 밤", event: "한강 나이트 사우나", lens: "12월 24~31일 16:00~22:00, 뚝섬한강공원 청담대교 아래. 사전 예약은 전 회차 마감됐습니다. 취소분 추가 예약은 운영사무국 공지에서, 현장 접수는 남는 자리가 있을 때만 확인하세요.", source: winterSauna, social: saunaReel },
+  { num: "02", style: "facade", area: "동대문", tag: "움직이는 빛", title: "건물이 스크린이 되는 순간", event: "서울라이트 DDP 겨울", lens: "12월 17~31일 18:00~22:00, DDP 전면부와 어울림광장 일대. 금·토요일과 12월 24~25일은 23:00까지입니다. 야외 상영 무료. 12월 31일 카운트다운은 별도 일정을 확인하세요.", source: "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452", social: "https://www.instagram.com/seoullight_ddp/" },
+  { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "12월 11일~2027년 1월 31일 18:00~23:00, 청계광장부터 삼일교까지. 빛 조형물 전시는 무료입니다. 청계광장에서 시작해 물길을 따라 걸으면 네 구역을 차례로 볼 수 있습니다.", source: "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=983", social: officialInstagram },
 ] as const;
 ---
-<Layout bare ogImagePath="/images/editorial/pop-umbrellas.webp" title="트렌드 큐레이션" description="인터넷 문화와 일상의 새로운 장면을 원본과 함께 읽는 PICKLOG 트렌드 큐레이션.">
+<Layout bare ogImagePath={photos.river.image} title="트렌드 큐레이션" description="인터넷 문화와 일상의 새로운 장면을 원본과 함께 읽는 PICKLOG 트렌드 큐레이션.">
   <div class="curator">
     <div class="pop-edition">
       <div class="pop-top"><span>트렌드 큐레이션</span><a href="/trend/">기사 전체 보기</a></div>
       <section class="pop-hero" aria-labelledby="cover-title">
         <div class="pop-intro">
           <p class="pop-kicker">시즌 가이드</p>
-          <h1 id="cover-title">연말 서울,<br/>밤에 갈 만한 곳</h1>
-          <p>청계천에서는 등불을 따라 걷고, 동대문에서는 DDP 외벽을 채우는 빛을 봐요. 뚝섬에는 한강을 보며 즐기는 사우나도 있습니다.</p>
+          <h1 id="cover-title">서울 겨울밤<br/>축제 가이드</h1>
+          <p>청계천 빛초롱과 DDP 미디어아트는 예약 없이 볼 수 있습니다. 뚝섬 사우나는 12월 24일 시작하며 사전 예약은 마감됐습니다.</p>
           <a class="pop-button" href="#discover">서울 겨울밤 가이드 보기</a>
         </div>
         <figure class="pop-story-art">
-          <a href="#discover" aria-label="서울 겨울밤 가이드"><img src="/images/editorial/pop-umbrellas.webp" alt="알록달록한 서울 상점 앞 우산을 쓴 사람들" width="1060" height="731" fetchpriority="high"></a>
-          <figcaption>서울 거리 자료 사진 · <a href="https://commons.wikimedia.org/wiki/File:Umbrellas_outside_a_colorful_shop_in_Seoul_(55621713301).jpg">Sergiy Galyonkin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption>
+          <a href="#discover" aria-label="서울 겨울밤 가이드"><img src={photos.river.image} alt={photos.river.alt} width="1100" height="734" fetchpriority="high"></a>
+          <figcaption>{photos.river.label} · <a href={photos.river.source}>{photos.river.credit}</a> · <a href={photos.river.license}>CC BY-SA 3.0</a> · 크기 및 표시 영역 조정</figcaption>
         </figure>
       </section>
       <div class="pop-rail">
@@ -41,14 +41,14 @@ const scenes = [
     <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
       <div class="section-head">
         <div><p class="eyebrow">연말 특집 · 서울</p><h2 id="discover-title">청계천·동대문·뚝섬, 어디로 갈까?</h2></div>
-        <p>예약 없이 볼 곳은 동대문과 청계천. 한강 사우나는 출발 전에 신청 안내를 확인하세요.</p>
+        <p>같은 저녁에 두 곳을 보려면 운영 종료가 더 이른 DDP를 먼저 보고 청계천으로 이동하세요. 아래 안내는 2026년 12월 18일 확인 기준입니다.</p>
       </div>
       <div class="scenes">
         {scenes.map(scene => (
           <article class="scene">
             <figure class:list={["scene-visual", scene.style]}>
               <img src={photos[scene.style].image} alt={photos[scene.style].alt} loading="lazy" decoding="async" />
-              <figcaption>{photos[scene.style].label} · <a href={photos[scene.style].source}>{photos[scene.style].credit}</a> · <a href={photos[scene.style].license}>라이선스</a> · 크기 및 표시 영역 조정</figcaption>
+              <figcaption>{photos[scene.style].label} · <a href={photos[scene.style].source}>{photos[scene.style].credit}</a>{photos[scene.style].license && <> · <a href={photos[scene.style].license}>라이선스</a> · 크기 및 표시 영역 조정</>}</figcaption>
             </figure>
             <div class="scene-copy">
               <p class="eyebrow">{scene.area} · {scene.tag}</p>
