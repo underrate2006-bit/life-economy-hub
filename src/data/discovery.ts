@@ -4,17 +4,23 @@ import city from './discover/city.json';
 import extra from './discover/extra.json';
 import fashion from './discover/fashion.json';
 
+import culinary from './discover/culinary.json';
+import inpeace from './discover/inpeace.json';
+import ube from './discover/ube.json';
+import meringue from './discover/meringue.json';
+
 type Link = { label:string; href:string };
-type Section = { heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
+type Section = { image?:{src:string;alt:string;caption:string;credits?:Link[]}; heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
 export type Story = {
  slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; date:string; read:string; image:string; alt:string;
- caption:string; credits?:Link[]; video?:string; videoUrl?:string;
+ caption:string; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [fashion,cake,extra,kancho,city];
-export const getStory = (slug:string) => stories.find(s=>s.slug===slug)!;
+export const stories:Story[] = [fashion,cake,extra,kancho,city,culinary,inpeace];
+export const allStories:Story[] = [...stories,ube,meringue];
+export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
 export const trendReport = {
  date:'2026-12-15',

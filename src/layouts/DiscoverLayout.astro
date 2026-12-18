@@ -1,7 +1,7 @@
 ---
 import "../styles/sns-discover.css";
 import { fields } from "../data/discovery";
-const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website" } = Astro.props;
+const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const home = new URL("/", canonical).href;
 const socialImage = new URL(image, home).href;
@@ -17,7 +17,9 @@ const schema = date ? {
  <meta charset="utf-8" />
  <meta name="viewport" content="width=device-width,initial-scale=1" />
  <slot name="head" />
- <meta name="theme-color" content="#fdfaf2" />
+ <meta name="theme-color" content="#f8f7f5" />
+ <meta name="color-scheme" content="light only" />
+ {noindex && <meta name="robots" content="noindex,follow" />}
  <title>{title} | PICKLOG</title>
  <meta name="description" content={description} />
  <link rel="canonical" href={canonical} />

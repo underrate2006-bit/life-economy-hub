@@ -1,26 +1,5 @@
 ---
-import Layout from "../../../layouts/Layout.astro";
-import { meringueStory as story } from "../../../data/editorial";
-const mary = "https://maryberry.co.uk/recipes/recipe/strawberry-meringue-roulade";
-const sally = "https://sallysbakingaddiction.com/meringue-roulade/";
-const ottolenghi = "https://ottolenghi.co.uk/pages/recipes/brown-sugar-meringue-roulade-burnt-honey-apples";
+import DiscoveryArticle from "../../../components/DiscoveryArticle.astro";
+import { getStory } from "../../../data/discovery";
 ---
-<Layout story noindex title={story.title} description={story.summary} category="먹거리" date={story.date} ogImagePath={story.image}>
-<article class="roll">
-  <p class="meta">편집 검토 중인 글입니다.</p>
-<p class="lead"><strong>머랭롤은 속이 폭신한 게 정상이다.</strong> 겉의 얇은 머랭까지 축축해졌다면 언제부터 그랬는지 살펴보자. 크림을 넣기 전이었는지, 말고 나서였는지에 따라 확인할 것이 다르다. <a href={mary}>메리 베리의 원본 레시피</a></p>
-<figure><img src={story.image} alt={story.alt} width="1160" height="760"/><figcaption>머랭롤 단면을 그린 PICKLOG 일러스트. 실제 조리 사진은 아니다.</figcaption></figure>
-<h2>굽고 나서부터 겉이 끈적할 때</h2>
-<p>먼저 레시피에 적힌 겉의 색과 질감을 확인하자. 습한 날에는 오븐에서 꺼낸 뒤에도 머랭이 끈적해질 수 있다. 온도부터 올리기보다, 다음에는 꺼내자마자 끈적했는지 식힌 뒤에 달라졌는지 비교하면 원인을 좁히기 쉽다. <a href={sally}>Sally의 레시피와 습도 설명</a></p>
-<h2>크림을 넣고 말자마자 눅눅할 때</h2>
-<p>머랭 시트나 익힌 과일이 따뜻한 채로 크림을 올렸는지 살펴보자. 오토렝기 레시피는 재료를 완전히 식힌 뒤 합치라고 안내한다. 과일과 크림을 먼저 준비하더라도 식힌 머랭과는 따로 두고, 마지막에 올려 말면 된다. <a href={ottolenghi}>오토렝기의 준비 순서</a></p>
-<h2>바삭한 겉을 원하면 크림은 먹기 직전에</h2>
-<p>겉이 바삭한 편을 좋아한다면 먹기 직전에 크림을 넣고 말자. 미리 만들어야 한다면 사용하는 레시피의 냉장 보관 안내를 따르는 게 좋다. 바삭함이 얼마나 가는지는 과일과 크림, 습도에 따라 달라진다. 레시피가 달라도 통하는 보관 시간은 확인하지 못했다. <a href={sally}>Sally의 미리 준비하는 방법</a></p>
-<h2>국내에서 관심이 늘어난 시기</h2>
-<p>11월 하순부터 국내에서 머랭롤 검색 관심이 높아졌다고 연합뉴스와 뉴시스가 보도했다. 두 기사가 인용한 자료는 같은 구글 트렌드다. 검색에 관심이 늘어난 시점은 알 수 있지만, 실제 판매량을 보여 주는 자료는 아니다. <a href="https://www.yna.co.kr/view/AKR20261205031800030">연합뉴스 12월 6일</a> · <a href="https://mobile.newsis.com/view_amp.html?ar_id=NISX20261207_0003898912">뉴시스 12월 7일</a></p>
-<p class="more"><a href="/trend/">다른 기사 보기</a></p>
-</article>
-</Layout>
-<style>
-.roll{max-width:760px;color:#30343b}.roll .lead{line-height:1.72}.roll h2{font-size:clamp(23px,4vw,34px);letter-spacing:-.045em;margin:31px 0 8px;word-break:keep-all}.roll figure{margin:17px 0}.roll img{display:block;width:100%;height:auto;border-radius:12px}.roll figcaption{font-size:12px;color:#515861;margin-top:5px}.more{margin-top:30px;padding-top:14px;border-top:1px solid #e5e7e9}
-</style>
+<DiscoveryArticle story={getStory("meringue-roll")} />

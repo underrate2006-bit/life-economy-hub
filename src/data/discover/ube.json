@@ -1,0 +1,111 @@
+{
+  "date": "2026-12-18",
+  "read": "3분 읽기",
+  "slug": "ube-taro",
+  "href": "/trend/food/ube-taro/",
+  "field": "food",
+  "category": "먹거리",
+  "kicker": "디저트",
+  "title": "우베와 타로, 자색고구마는 뭐가 다를까요?",
+  "short": "보랏빛 우베 디저트, 타로와 뭐가 다를까?",
+  "noindex": true,
+  "summary": "보라색 라떼나 아이스크림을 보고 우베가 궁금해졌나요? 우베는 필리핀에서 디저트 재료로 즐겨 쓰는 보라색 얌이에요. 색이 닮은 타로와 자색고구마는 다른 재료랍니다.",
+  "image": "/images/editorial/ube-ice.webp",
+  "alt": "필리핀 우베 아이스크림 두 스쿱",
+  "caption": "필리핀 우베 아이스크림입니다.",
+  "credits": [
+    {
+      "label": "Obsidian Soul / Wikimedia Commons",
+      "href": "https://commons.wikimedia.org/wiki/File:Ube_Ice_Cream_(Philippines)_01.jpg"
+    },
+    {
+      "label": "CC0",
+      "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+    }
+  ],
+  "facts": [
+    {
+      "label": "우베",
+      "value": "보라색 얌"
+    },
+    {
+      "label": "타로",
+      "value": "토란"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "색은 비슷하지만 다른 재료예요",
+      "paragraphs": [
+        "우베는 얌, 타로는 토란이에요. 자색고구마는 속이 보라색인 고구마죠. 카페의 보라색 메뉴를 고를 때는 어떤 재료를 사용했는지 물어보면 구분하기 쉬워요. 라떼라도 커피 샷이 들어가는지는 매장마다 다릅니다."
+      ],
+      "table": {
+        "headers": [
+          "재료",
+          "특징"
+        ],
+        "rows": [
+          [
+            "우베",
+            "보라색 얌"
+          ],
+          [
+            "타로",
+            "토란"
+          ],
+          [
+            "자색고구마",
+            "보라색 속살의 고구마"
+          ]
+        ]
+      }
+    },
+    {
+      "heading": "필리핀에서는 어떻게 먹을까요?",
+      "paragraphs": [
+        "필리핀에서는 우베를 으깨 잼처럼 만든 할라야나 아이스크림, 할로할로에 넣어 즐겨요. 구글코리아의 2026년 검색 자료에서는 4월에 우베에 대한 관심이 커진 것으로 소개됐지만, 이 자료만으로 현재 판매 순위를 알 수는 없어요."
+      ],
+      "image": {
+        "src": "/images/editorial/ube-halaya.webp",
+        "alt": "보라색 우베 할라야",
+        "caption": "필리핀의 우베 할라야입니다.",
+        "credits": [
+          {
+            "label": "Obsidian Soul / Wikimedia Commons",
+            "href": "https://commons.wikimedia.org/wiki/File:Ube_halaya_-_mashed_purple_yam_(Philippines)_01.jpg"
+          },
+          {
+            "label": "CC0",
+            "href": "https://creativecommons.org/publicdomain/zero/1.0/"
+          }
+        ]
+      }
+    },
+    {
+      "heading": "처음이라면 할라야나 아이스크림부터",
+      "paragraphs": [
+        "우베 자체의 식감이 궁금하다면 할라야를, 익숙한 디저트를 원한다면 아이스크림을 골라보세요. 우유나 설탕이 들어갈 수 있으니 알레르기가 있다면 원재료도 확인해 주세요."
+      ]
+    }
+  ],
+  "evidence": "기존 필리핀 표준·식품 자료 및 KOTRA, 구글코리아 자료를 참고했습니다. 현재 국내 판매 순위는 확인하지 못했습니다.",
+  "sources": [
+    {
+      "label": "필리핀 표준국",
+      "href": "https://bps.dti.gov.ph/component/booklibrary/115/view_bl/678/fruits-vegetables/8970/purple-yam-ube-jam-halaya-specification"
+    },
+    {
+      "label": "필리핀 식품성분표",
+      "href": "https://i.fnri.dost.gov.ph/fct/library/food_content/B"
+    },
+    {
+      "label": "KOTRA",
+      "href": "https://dream.kotra.or.kr/kotranews/cms/news/actionKotraBoardDetail.do?CONTENTS_NO=1&MENU_ID=180&SITE_NO=3&bbsGbn=243&bbsSn=243&pNttSn=241542"
+    },
+    {
+      "label": "구글코리아 올해의 검색어",
+      "href": "https://blog.google/intl/ko-kr/products/explore-get-answers/year-in-search-2026-kr/"
+    }
+  ],
+  "close": "다음에 보라색 디저트를 만난다면 색보다 어떤 재료인지 먼저 살펴보세요."
+}
