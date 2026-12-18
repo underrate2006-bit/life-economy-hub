@@ -25,7 +25,7 @@ const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===
    {directAction && <p class="official-action"><a href={directAction.href}>{directAction.label} ↗</a></p>}
    <aside class="close">{s.close}</aside>
 
-   <details class="sources"><summary>출처와 확인 범위</summary><p>{s.evidence}</p>{officialSources.length>0 && <ul>{officialSources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul>}<p class="source-description">참고 자료: {sources.map(l=>l.label).filter((v,i,ar)=>ar.indexOf(v)===i).join(" · ")}</p></details>
+   <details class="sources"><summary>{["year-end-velvet-skirt","sungsimdang-siru-december","kancho-hopang","gentle-monster-ai-glasses-demo"].includes(s.slug)?"출처 및 구매처":s.field==="experience"||s.slug==="sansa-inpeace"?"출처 및 이용 안내":"출처 및 참고 자료"}</summary><p>{s.evidence}</p>{officialSources.length>0 && <ul>{officialSources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul>}<p class="source-description">참고 자료: {sources.map(l=>l.label).filter((v,i,ar)=>ar.indexOf(v)===i).join(" · ")}</p></details>
   </div>
  </main>
  <section class="wrap next" aria-labelledby="next-title"><div class="section-title"><h2 id="next-title">관련 글</h2><a href="/trend/">기사 전체 보기 ↗</a></div><div class="rail">{related.map(x=><DiscoveryCard story={x} small />)}</div></section>
