@@ -1,0 +1,15 @@
+export const quietFeature = {
+  title: "온라인 절 산사와 성당 인피스, 두 화면은 어떻게 다를까?",
+  homeTitle: "피드를 닫고,\n인터넷의 다른 방으로.",
+  description: "온라인 절 산사와 가상 성당 인피스의 차이를 비교했습니다. 두 곳의 첫 행동, 인피스의 크리스마스 마을, 확인된 기능과 확인하지 못한 범위를 나눴습니다.",
+  summary: "온라인 절과 성당이 건네는 첫 동작은 달라요. 염주를 굴리는 화면과 촛불을 켜는 화면을 비교했습니다.",
+  date: "2026-12-18",
+  href: "/trend/tech/sansa-inpeace/",
+  image: "/images/editorial/inpeace-nave.webp",
+  imageAlt: "인피스 운영자가 제공한 온라인 성당 내부의 기둥과 제단 화면",
+  press: "https://inpeace.online/press/",
+  sansa: "https://sansatemple.com/",
+  inpeace: "https://inpeace.online/ko/",
+  christmas: "https://inpeace.online/en/christmas/",
+  yearInSearch: "https://blog.google/intl/ko-kr/products/explore-get-answers/year-in-search-2026-kr/",
+} as const;

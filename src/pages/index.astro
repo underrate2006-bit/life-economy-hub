@@ -1,5 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { quietFeature as f } from "../data/quiet-feature";
+import "../styles/pop-edition.css";
 const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
 const saunaReel = "https://www.instagram.com/reel/Df3oopphW-w/";
 const season = "https://news.seoul.go.kr/culture/archives/535603";
@@ -15,24 +17,27 @@ const scenes = [
   { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "빛 조형물만 가까이 찍으면 비슷해져요. 물 위 반사와 지나가는 사람을 함께 보면, 조형물 전시가 아니라 한 장면의 이야기로 보입니다.", source: "https://sto.or.kr/press/16891_/16891", social: officialInstagram },
 ] as const;
 ---
-<Layout bare ogImagePath={photos.river.image} title="트렌드 큐레이션" description="PICKLOG는 출처를 확인한 주제를 다룹니다. 현재는 서울의 연말 행사 가이드를 제공합니다.">
+<Layout bare ogImagePath={f.image} title="트렌드 큐레이션" description="인터넷 문화와 일상의 새로운 장면을 원본과 함께 읽는 PICKLOG 트렌드 큐레이션.">
   <div class="curator">
-    <div class="edition">
-      <span>트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time>
-    </div>
-    <section class="cover" aria-labelledby="cover-title">
-      <figure class="cover-art">
-        <div class="cover-photo"><img src={photos.river.image} width="1100" height="825" alt={photos.river.alt} fetchpriority="high" /></div>
-        <figcaption>{photos.river.label} · <a href={photos.river.source}>{photos.river.credit}</a> · <a href={photos.river.license}>라이선스</a> · 표시 영역 조정</figcaption>
-      </figure>
-      <div class="cover-copy">
-        <p class="eyebrow">연말 가이드 · 서울</p>
-        <h1 id="cover-title">연말 서울,<br />겨울밤에 볼 세 장면</h1>
-        <p>한강·동대문·청계천. 서울시와 주최 측이 공개한 원문을 모았습니다. 순위가 아니라 한 저녁을 고르는 가이드입니다.</p>
-        <a class="cover-cta" href="#discover">세 곳의 공식 안내 보기 <span aria-hidden="true">↘</span></a>
+    <div class="pop-edition">
+      <div class="pop-top"><span>트렌드 큐레이션</span><a href="/trend/">기사 전체 보기</a></div>
+      <section class="pop-hero" aria-labelledby="cover-title">
+        <div class="pop-intro">
+          <p class="pop-kicker">인터넷 문화</p>
+          <h1 id="cover-title">피드를 닫고,<br/>인터넷의<br/>다른 방으로.</h1>
+          <p>{f.summary}</p>
+          <a class="pop-button" href={f.href}>산사·인피스 기사 읽기</a>
+        </div>
+        <figure class="pop-story-art">
+          <a href={f.href} aria-label={f.title}><img src={f.image} alt={f.imageAlt} width="1060" height="596" fetchpriority="high"></a>
+          <figcaption>인피스 내부 · <a href={f.press}>운영자 제공 화면</a></figcaption>
+        </figure>
+      </section>
+      <div class="pop-rail">
+        <article class="pop-rail-note"><div><p>도시 · 가이드</p><h2><a href="#discover">연말 서울, 겨울밤에 볼 세 장면</a></h2><p>한강·동대문·청계천을 주최 측 원문으로 살펴봅니다.</p></div><figure><img src="/images/editorial/pop-umbrellas.webp" width="1060" height="731" loading="lazy" alt="서울 낮 거리의 알록달록한 상점과 우산을 쓴 사람들"><figcaption>서울 거리 자료 사진 · 행사 현장 아님 · <a href="https://commons.wikimedia.org/wiki/File:Umbrellas_outside_a_colorful_shop_in_Seoul_(55621713301).jpg">Sergiy Galyonkin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption></figure></article>
+        <div class="pop-rail-links"><p>더 읽기</p><a href="/trend/">트렌드 기사 목록</a><a href="/life/">생활·세금 도구</a></div>
       </div>
-    </section>
-
+    </div>
     <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
       <div class="section-head">
         <div><p class="eyebrow">연말 특집 · 서울</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>

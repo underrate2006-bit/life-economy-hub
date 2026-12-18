@@ -211,7 +211,7 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 </head>
 <body class:list={[{ editorial: story || bare }]}>
 <header><div class="wrap"><a class="logo" href="/">pick<span>log</span>.</a>
-<nav aria-label="주 메뉴"><a href="/trend/">트렌드</a><a href="/life/">생활·세금</a><a href="/market/">공시·지표</a><a href="/compare/">소비 비교</a><a href="/about/">소개</a></nav></div></header>
+<nav aria-label="주 메뉴"><a href="/trend/">트렌드</a><a href="/life/">생활·세금</a><a href="/compare/">소비 비교</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">
 {!bare && category && <nav aria-label="breadcrumb"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{category}</a> : category}</p></nav>}
 {!bare && category && <span class="badge">{category}</span>}
