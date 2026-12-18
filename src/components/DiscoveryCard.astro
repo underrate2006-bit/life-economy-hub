@@ -5,7 +5,7 @@ const { story:s, lead=false, small=false } = Astro.props;
 ---
 <article class:list={["storycard",lead&&"storylead",small&&"storysmall"]} data-category={s.field}>
  <a class="card-hit" href={s.href}>
-  <div class="card-image"><img src={s.image} alt={s.alt} width="1000" height="670" loading={lead?"eager":"lazy"} fetchpriority={lead?"high":"auto"} decoding="async" /></div>
+  <div class="card-image"><img src={s.image} alt={s.alt} width="1000" height="670" loading={lead?"eager":"lazy"} fetchpriority={lead?"high":"auto"} decoding="async" /><span class="media-note">{s.image.includes("year-end-style")?"AI 코디 연출":s.image.endsWith(".svg")?"설명 그림":"자료 사진"}</span></div>
   <div class="card-text"><p class="eyebrow">{s.category} <span>·</span> {s.kicker}</p><h3>{s.short}</h3>
   {!small && <p class="card-summary">{s.summary}</p>}<p class="card-meta">{s.read} <span aria-hidden="true">↗</span></p></div>
  </a>

@@ -2,6 +2,7 @@ import kancho from './discover/kancho.json';
 import cake from './discover/cake.json';
 import city from './discover/city.json';
 import extra from './discover/extra.json';
+import fashion from './discover/fashion.json';
 
 type Link = { label:string; href:string };
 type Section = { heading:string; paragraphs:string[]; links?:Link[] };
@@ -12,7 +13,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [city,cake,extra,kancho];
+export const stories:Story[] = [fashion,cake,extra,kancho,city];
 export const getStory = (slug:string) => stories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
 export const trendReport = {
