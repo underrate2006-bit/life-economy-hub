@@ -7,6 +7,7 @@ const siteName = "picklog";
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
 <title>{title} | {siteName}</title>
 <meta name="description" content={description} />
 <meta property="og:title" content={title} />
@@ -19,7 +20,7 @@ const siteName = "picklog";
 <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":siteName}})} />
 <link rel="canonical" href={Astro.url.href} />
 <style>
-:root{--ink:#111;--paper:#faf7f0;--muted:#6b6257;--line:#e7dfd2;--lime:#b8e62e;--lime-d:#5c8a00;--red:#e03e2d;--blue:#2456d6}
+:root{color-scheme:light;--ink:#111;--paper:#faf7f0;--muted:#6b6257;--line:#e7dfd2;--lime:#b8e62e;--lime-d:#5c8a00;--red:#e03e2d;--blue:#2456d6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;color:var(--ink);line-height:1.65;background:var(--paper)}
 a{color:inherit}
@@ -69,6 +70,8 @@ ul li,ol li{margin:6px 0}label{display:block;font-weight:700;font-size:15px}
 .masthead .brand{font-size:clamp(56px,14vw,132px);font-weight:950;letter-spacing:-.055em;line-height:.92;margin:0}
 .masthead .brand span{color:var(--lime-d)}
 .masthead .tag{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:2px solid var(--ink);margin-top:16px;padding-top:12px;font-weight:900;letter-spacing:.22em;font-size:12px;text-transform:uppercase}
+.masthead .home-headline{font-size:clamp(42px,11vw,96px);line-height:.95;letter-spacing:-.04em;margin:22px 0 10px;font-weight:950}
+.masthead .home-lead{font-size:clamp(17px,3.5vw,22px);color:#3d382f;margin:0;font-weight:700}
 .hero-grid{display:grid;grid-template-columns:1fr;gap:16px;margin:22px 0}
 @media(min-width:860px){.hero-grid{grid-template-columns:1.55fr 1fr}}
 .discovery{position:relative;border:2px solid var(--ink);border-radius:24px;overflow:hidden;min-height:380px;display:flex;align-items:flex-end;color:#fff;box-shadow:7px 7px 0 var(--ink);text-decoration:none}
