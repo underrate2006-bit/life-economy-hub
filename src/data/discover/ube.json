@@ -107,5 +107,9 @@
       "href": "https://blog.google/intl/ko-kr/products/explore-get-answers/year-in-search-2026-kr/"
     }
   ],
-  "close": "다음에 보라색 디저트를 만난다면 색보다 어떤 재료인지 먼저 살펴보세요."
+  "close": "보라색 디저트를 살 때는 색보다 원재료 이름을 보세요. 우베, 타로, 자색고구마는 같은 재료가 아니므로 원하는 맛과 원료를 확인하고 고르는 편이 좋습니다.",
+  "nextPick": {
+    "slug": "seven-eleven-hello-kitty-tiramisu",
+    "reason": "편의점 디저트가 궁금하다면? 헬로키티 미니 티라미수의 두 가지 맛도 확인해 보세요."
+  }
 }

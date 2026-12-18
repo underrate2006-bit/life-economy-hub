@@ -1,5 +1,6 @@
 ---
 import { posts } from "../data/posts";
+import { articleOutros } from "../data/article-outros";
 const { title, description = "영상에서 본 음식과 물건, 가볼 곳을 소개하는 픽로그입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
 const siteName = "PICKLOG";
 const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
@@ -11,7 +12,8 @@ const catUrl: Record<string,string> = { "생활·세금 툴": "/life/", "소비 
 const displayCategory:Record<string,string> = { "생활·세금 툴":"생활·세금", "소비 비교":"구매 전 비교", "Trend":"트렌드" };
 const categoryLabel = (key:string) => (displayCategory[key] ?? (key.startsWith("Trend") ? key.replace(/^Trend ?[·:]? ?/,"") : key));
 const parentUrl = catUrl[category] || (category.startsWith("Trend") ? "/trend/" : "");
-const related = isArticle ? posts.filter((x) => x.cat === category && x.href !== Astro.url.pathname).slice(0, 4) : [];
+const outro=articleOutros[Astro.url.pathname];
+const related = isArticle ? [...new Map([...(outro?.related??[]).map(href=>posts.find(p=>p.href===href)).filter(Boolean),...posts.filter(x=>x.cat===category&&x.href!==Astro.url.pathname)].map(p=>[p!.href,p!])).values()].slice(0,3) : [];
 const org = { "@type": "Organization", "name": siteName, "url": origin + "/" };
 const jsonLd: any[] = [];
 if (bare) jsonLd.push({ "@context": "https://schema.org", "@type": "WebSite", "name": siteName, "url": origin + "/", "inLanguage": "ko-KR", "publisher": org });
@@ -209,7 +211,7 @@ img.art-img{width:100%;height:100%;object-fit:cover;display:block}
 .hero-list p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .verdict{display:inline-block;border:2px solid var(--ink);border-radius:999px;padding:1px 10px;font-size:12px;font-weight:950;background:var(--lime)}
 body.editorial{background:#fff!important}body.editorial header{background:#fff;border-bottom:1px solid #e5e7e9}body.editorial .badge{background:#eef3ff;color:#204bbe}body.editorial .logo span{color:inherit}
-</style>
+.article-verdict{border:1px solid #e4d7b8;border-left:5px solid #6b8d25;background:#fff9e9;border-radius:12px;padding:19px 22px;margin:28px 0}.article-verdict h2{font-size:16px;margin:0 0 8px;color:#4c6d13}.article-verdict p{font-size:19px;font-weight:750;line-height:1.65;margin:0}</style>
 </head>
 <body class:list={[{ editorial: story || bare }]}>
 <header><div class="wrap"><a class="logo" href="/">pick<span>log</span>.</a>
@@ -220,9 +222,10 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 {!bare && <h1>{title}</h1>}
 {!bare && date && <p class="meta">{date} · PICKLOG 편집부</p>}
 <slot />
+{outro && <aside class="article-verdict"><h2>픽로그의 결론</h2><p>{outro.conclusion}</p></aside>}
 {related.length > 0 && (
 <section aria-label="관련 글">
-<h2>관련 글</h2>
+<h2>함께 읽으면 좋은 글</h2>
 <div class="grid">
 {related.map((r) => (<div class="card"><span class="badge">{categoryLabel(r.cat)}</span><p><a href={r.href}>{r.title}</a></p><p>{r.desc}</p></div>))}
 </div>

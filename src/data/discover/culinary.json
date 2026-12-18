@@ -57,6 +57,10 @@
       "href": "https://www.netflix.com/kr/title/81728365"
     }
   ],
-  "close": "시즌3는 팀워크가 어떻게 요리의 완성도를 바꾸는지 지켜보는 재미가 있겠어요.",
-  "noindex": true
+  "close": "이번 시즌은 개인의 요리 실력뿐 아니라 주방 팀이 얼마나 손발을 잘 맞추는지가 관전 포인트입니다. 공개 전까지 공식 발표에서 확인된 대결 방식만 기억해 두세요.",
+  "noindex": true,
+  "nextPick": {
+    "slug": "sungsimdang-siru-december",
+    "reason": "방송에 나오는 이야기만큼 요즘 화제가 된 겨울 먹거리도 궁금하지 않으세요?"
+  }
 }

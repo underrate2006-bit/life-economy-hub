@@ -69,6 +69,10 @@
       "href": "https://sansatemple.com/"
     }
   ],
-  "close": "일상에서 잠깐 쉬어 가고 싶을 때, 부담 없이 둘러볼 만한 온라인 공간이에요.",
-  "noindex": true
+  "close": "앱을 설치하기 전 공식 웹사이트에서 촛불 기능과 이용 방법을 확인해 보세요. 잠깐 둘러보는 것만으로도 어떤 서비스인지 알 수 있습니다.",
+  "noindex": true,
+  "nextPick": {
+    "slug": "ai-for-all-korea-guide",
+    "reason": "온라인으로 가볍게 체험하는 다른 기능, 전화와 카톡으로 이용하는 AI도 있습니다."
+  }
 }
