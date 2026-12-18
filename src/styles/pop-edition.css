@@ -11,7 +11,7 @@ body:has(.pop-edition) header .logo span,body:has(.pop-reading) header .logo spa
 .pop-edition .pop-kicker{display:inline-block;padding:5px 11px;font-size:13px;font-weight:800;line-height:1.25;background:#2434d1;color:white;border-radius:20px;margin:0 0 14px}
 .pop-edition .pop-intro h1{font-size:clamp(39px,8.6vw,75px);line-height:.99;letter-spacing:-.074em;font-weight:940;margin:0;word-break:keep-all}
 .pop-intro>p:not(.pop-kicker){font-size:clamp(16px,1.7vw,18px);line-height:1.6;margin:15px 0 17px;max-width:34ch;word-break:keep-all}
-.pop-edition a.pop-button{display:inline-flex;align-items:center;padding:9px 13px;min-height:43px;border-radius:9px;background:#2535d4;color:white;font-size:14px;font-weight:820;text-decoration:none}
+.curator .pop-edition a.pop-button{display:inline-flex;align-items:center;padding:9px 13px;min-height:43px;border-radius:9px;background:#2535d4;color:white;font-size:14px;font-weight:820;text-decoration:none}
 .pop-story-art{margin:0;min-width:0;border-radius:19px;padding:10px;background:#ffe0d9;display:flex;flex-direction:column;justify-content:center}
 .pop-story-art img{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;border-radius:12px}
 .pop-story-art figcaption,.pop-rail figcaption{font-size:12px;color:#4d4860;margin:5px 4px 0;line-height:1.4}
