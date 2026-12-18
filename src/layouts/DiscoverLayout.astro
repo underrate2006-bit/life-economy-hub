@@ -20,8 +20,9 @@ const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"
  <meta charset="utf-8" />
  <meta name="viewport" content="width=device-width,initial-scale=1" />
  <slot name="head" />
- <meta name="theme-color" content="#f8f7f5" />
- <meta name="color-scheme" content="light only" />
+ <meta name="theme-color" content="#ffffff" />
+ <meta name="color-scheme" content="only light" />
+ <style is:inline>html{color-scheme:only light;background-color:#fff;color:#201b2d}body{color-scheme:only light}</style>
  {noindex && <meta name="robots" content="noindex,follow" />}
  <title>{title} | PICKLOG</title>
  <meta name="description" content={description} />

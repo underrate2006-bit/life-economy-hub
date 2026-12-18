@@ -22,7 +22,7 @@ const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.n
 <DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex} keywords={s.keywords} category={s.category} field={s.field}>
  <main id="main" class="article">
   <p class="bread"><a href="/trend/">기사 전체</a><span aria-hidden="true"> / </span><a href={`/trend/#${s.field}`}>{s.category}</a></p>
-  <h1>{s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
+  <h1>{s.accent && s.title.includes(s.accent)?<>{s.title.slice(0,s.title.indexOf(s.accent))}<span class="headline-accent">{s.accent}</span>{s.title.slice(s.title.indexOf(s.accent)+s.accent.length)}</>:s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
   <p class="lede">{highlight(s.summary).map(t=>t.strong?<strong>{t.text}</strong>:t.text)}</p>
   <dl class="facts">{s.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
   <figure class="article-art"><img src={s.image} alt={s.alt} width="1000" height="670" fetchpriority="high" /><figcaption>{s.caption}{s.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>
