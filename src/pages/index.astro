@@ -8,7 +8,7 @@ const [lead,...rest]=stories;
  <main id="main" class="wrap home magazine-home">
   <section class="daily-chart" aria-labelledby="signal-title">
     <div class="chart-heading"><div><p class="section-kicker">TREND CHART</p><h1 id="signal-title">지금 뜨는 검색어</h1><p class="chart-context">지그재그 12월 셋째 주 · 공개 검색량 상승 사례</p></div><a class="chart-source" href={t.source}><time datetime={t.date}>12.15</time> 발표 ↗</a></div>
-    <ol class="trend-rows">{t.rows.map((r,i)=><li><span class="rank-no">{String(i+1).padStart(2,"0")}</span>{r.label==="연말룩"?<a href={lead.href}>{r.label} ↗</a>:<b>{r.label}</b>}<div class="trend-meter" aria-hidden="true"><i style={`width:${r.value/315*100}%`}></i></div><strong>+{r.value}%</strong></li>)}</ol>
+    <ol class="trend-rows">{t.rows.map((r,i)=><li><span class="rank-no">{String(i+1).padStart(2,"0")}</span>{r.label==="연말룩"?<a href={lead.href}>{r.label} ↗</a>:r.label==="기모 치마바지"?<a href="/trend/read/fleece-skirt-pants-guide/">{r.label} ↗</a>:<b>{r.label}</b>}<div class="trend-meter" aria-hidden="true"><i style={`width:${r.value/315*100}%`}></i></div><strong>+{r.value}%</strong></li>)}</ol>
   </section>
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h2 id="featured-title">오늘의 발견</h2><a href="/trend/">전체 기사 ↗</a></div>
    <DiscoveryCard story={lead} lead />
