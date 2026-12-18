@@ -1,15 +1,16 @@
 ---
 import "../styles/sns-discover.css";
 import { fields } from "../data/discovery";
-const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false } = Astro.props;
+const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false, keywords = [], category = '', field = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const home = new URL("/", canonical).href;
 const socialImage = new URL(image, home).href;
 const organization = { "@type":"Organization", name:"PICKLOG", url:home };
 const schema = date ? {
  "@context":"https://schema.org", "@type":"Article", headline:title, description, image:socialImage,
- author:organization,publisher:organization,datePublished:date, mainEntityOfPage:canonical,inLanguage:"ko-KR"
+ author:organization,publisher:organization,datePublished:date, mainEntityOfPage:canonical,inLanguage:"ko-KR", ...(keywords.length?{keywords:keywords.join(", ")}:{}), ...(category?{articleSection:category}:{})
 } : { "@context":"https://schema.org", "@type":section==="collection"?"CollectionPage":"WebSite", name:title, description, url:canonical,inLanguage:"ko-KR" };
+const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"PICKLOG",item:home},{"@type":"ListItem",position:2,name:category,item:new URL(`/trend/#${field}`,home).href},{"@type":"ListItem",position:3,name:title,item:canonical}]} : null;
 ---
 <!doctype html>
 <html lang="ko">
@@ -35,6 +36,7 @@ const schema = date ? {
  {date && <meta property="article:published_time" content={date} />}
  <meta name="twitter:card" content="summary_large_image" />
  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+ {breadcrumb && <script type="application/ld+json" set:html={JSON.stringify(breadcrumb)} />}
 </head>
 <body>
  <a class="skip" href="#main">본문으로 이동</a>

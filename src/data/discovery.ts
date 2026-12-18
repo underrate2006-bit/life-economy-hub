@@ -19,7 +19,7 @@ type Section = { image?:{src:string;alt:string;caption:string;credits?:Link[]}; 
 export type Story = {
  slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; date:string; read:string; image:string; alt:string;
- caption:string; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string;
+ caption:string; keywords?:string[]; topics?:string[]; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
@@ -51,4 +51,12 @@ export const googleSnapshot = [
  {label:'이준영',metric:'1만+'},
  {label:'청남대',metric:'5천+'},
  {label:'노소영',metric:'1만+'},
+];
+
+export const topics = [
+ {id:'winter-food',label:'겨울 먹거리'},
+ {id:'year-end',label:'연말 트렌드'},
+ {id:'seoul-winter',label:'서울 겨울 나들이'},
+ {id:'daily-ai',label:'AI 일상 활용'},
+ {id:'winter-style',label:'겨울 패션'},
 ];

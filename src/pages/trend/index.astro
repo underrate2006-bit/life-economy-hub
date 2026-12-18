@@ -1,12 +1,13 @@
 ---
 import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../../components/DiscoveryCard.astro";
-import { stories, fields } from "../../data/discovery";
+import { stories, fields, topics } from "../../data/discovery";
 ---
 <DiscoverLayout title="트렌드 기사" description="가볼 곳, 먹거리, 테크 등 픽로그 기사 전체를 분야별로 모았습니다." image={stories[0].image} imageAlt={stories[0].alt} active="all" section="collection">
  <main id="main" class="wrap archive">
   <h1>트렌드 기사</h1><p class="intro-deck">궁금했던 물건부터 가보고 싶은 곳까지, 관심 있는 분야를 골라보세요.</p>
   <nav aria-label="분야 선택" class="field-nav">{fields.map(f=><a href={`#${f.id}`}>{f.label} ↓</a>)}</nav>
   {fields.map(f=><section id={f.id} aria-label={f.label} class="archive-group"><div class="section-title"><h2>{f.label}</h2></div><div class="rail">{stories.filter(x=>x.field===f.id).map(s=><DiscoveryCard story={s} />)}</div></section>)}
+  <section class="archive-topics" aria-labelledby="topics-title"><h2 id="topics-title">주제별로 읽기</h2><div class="topic-grid">{topics.map(t=><section id={`topic-${t.id}`}><h3>{t.label}</h3><ul>{stories.filter(s=>s.topics?.includes(t.id)).map(s=><li><a href={s.href}>{s.title}</a></li>)}</ul></section>)}</div></section>
  </main>
 </DiscoverLayout>

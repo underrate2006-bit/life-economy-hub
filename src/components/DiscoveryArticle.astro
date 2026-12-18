@@ -1,16 +1,18 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "./DiscoveryCard.astro";
-import { stories, type Story } from "../data/discovery";
+import { stories, topics, type Story } from "../data/discovery";
 interface Props { story:Story }
 const { story:s } = Astro.props;
 const sources = [...new Map([...(s.videoUrl?[{label:"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
 const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr"]);
 const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
 const officialSources=sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,2);
-const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===s.field)-Number(a.field===s.field)).slice(0,3);
+const currentTopics=topics.filter(t=>s.topics?.includes(t.id));
+const relevance=(x:Story)=>Number(x.field===s.field)*2+(x.topics??[]).filter(t=>s.topics?.includes(t)).length*3;
+const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>relevance(b)-relevance(a)).slice(0,3);
 ---
-<DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex}>
+<DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex} keywords={s.keywords} category={s.category} field={s.field}>
  <main id="main" class="article">
   <p class="bread"><a href="/trend/">기사 전체</a><span aria-hidden="true"> / </span><a href={`/trend/#${s.field}`}>{s.category}</a></p>
   <h1>{s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
@@ -24,6 +26,7 @@ const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===
    {s.prices && <section id="where"><h2>가격과 판매처</h2><div class="price-grid">{s.prices.map(p=><div class="price-card"><span class="seller-label">{p.seller}</span><b>{p.price}</b><p>{p.product}<br/>{p.unit}<br/>{p.status}</p></div>)}</div><p class="fine">가격과 재고는 기사 작성일 기준입니다.</p></section>}
    {directAction && <p class="official-action"><a href={directAction.href}>{directAction.label} ↗</a></p>}
    <aside class="close">{s.close}</aside>
+   {currentTopics.length>0 && <nav class="article-tags" aria-label="관련 주제">{currentTopics.map(t=><a href={`/trend/#topic-${t.id}`}>#{t.label.replaceAll(' ','')}</a>)}</nav>}
 
    <details class="sources"><summary>{["year-end-velvet-skirt","sungsimdang-siru-december","kancho-hopang","gentle-monster-ai-glasses-demo"].includes(s.slug)?"출처 및 구매처":s.field==="experience"||s.slug==="sansa-inpeace"?"출처 및 이용 안내":"출처 및 참고 자료"}</summary><p>{s.evidence}</p>{officialSources.length>0 && <ul>{officialSources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul>}</details>
   </div>
