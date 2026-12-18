@@ -5,7 +5,6 @@ import { categories, categoryTops, weeklyTop, risingTop, rankChange, catName, ca
 
 const lifePosts = posts.filter((p) => p.cat === "생활·세금 툴");
 const top1 = weeklyTop[0];
-const top1Chg = rankChange(top1, 1);
 const heat = categories.map((c) => {
   const list = categoryTops[c.slug];
   const avg = Math.round(list.reduce((sum, item) => sum + item.score, 0) / list.length);
@@ -31,6 +30,8 @@ const timeline = [
       <span>VOL. 01 <i></i> WEEKLY EDITION</span>
     </div>
 
+    <p class="pl-data-notice" id="pl-sample-note"><span>예시 데이터</span>{EXAMPLE_NOTICE}</p>
+
     <section class="pl-hero" aria-labelledby="pl-title">
       <div class="pl-hero-copy">
         <p class="pl-eyebrow"><span class="pl-live"></span> TREND IS MOVING.</p>
@@ -41,12 +42,12 @@ const timeline = [
           <span class="pl-small-note">TREND / CULTURE / PICKS</span>
         </div>
       </div>
-      <a class="pl-feature" href="#weekly-top" aria-label={`이번 주 주목할 트렌드 ${top1.name}`}>
+      <a class="pl-feature" href="#weekly-top" aria-label={`예시 트렌드: ${top1.name}`} aria-describedby="pl-sample-note">
         <img src={trendImage(top1)} alt={`${top1.name} 에디토리얼 그래픽`} width="900" height="900" fetchpriority="high" />
         <div class="pl-feature-shade"></div>
         <div class="pl-feature-index">01 <span>EDITOR'S SIGNAL</span></div>
         <div class="pl-feature-caption">
-          <span class="pl-label">THIS WEEK'S FOCUS</span>
+          <span class="pl-label">에디토리얼 예시</span>
           <h2>{top1.name}</h2>
           <p>{top1.note}</p>
           <span class="pl-feature-link">DISCOVER THE SIGNAL ↗</span>
@@ -58,8 +59,6 @@ const timeline = [
       <span><b>01</b> 발견한다</span><span><b>02</b> 비교한다</span><span><b>03</b> 선별한다</span>
       <span class="pl-proofline-end">WHAT'S TRENDING. WHAT'S WORTH IT.</span>
     </div>
-
-    <div class="pl-data-notice"><span>EDITORIAL SAMPLE</span>{EXAMPLE_NOTICE}</div>
 
     <section class="pl-section" id="weekly-top">
       <div class="pl-section-head">
@@ -176,7 +175,7 @@ const timeline = [
     .pl-feature-link{font-size:9px;font-weight:900;letter-spacing:.17em;border-top:1px solid rgba(255,255,255,.5);padding-top:12px;display:block}
     .pl-proofline{display:flex;flex-wrap:wrap;gap:18px;padding:14px 0;border-top:1px solid var(--pl-ink);border-bottom:1px solid var(--pl-ink);font-size:10px;font-weight:850;letter-spacing:.06em}
     .pl-proofline b{color:#6d8f19;margin-right:5px}.pl-proofline-end{margin-left:auto;color:var(--pl-muted);font-size:9px;letter-spacing:.12em}
-    .pl-data-notice{margin:18px 0 0;padding:11px 13px;background:#e9e6da;font-size:11px;line-height:1.5;color:#5c5d53}
+    .pl-data-notice{margin:0 0 12px;padding:11px 13px;background:#e9e6da;font-size:11px;line-height:1.5;color:#5c5d53}
     .pl-data-notice span{display:inline-block;background:var(--pl-lime);color:var(--pl-ink);font-size:9px;font-weight:950;letter-spacing:.1em;padding:3px 6px;margin-right:9px}
     .pl-section{padding:72px 0 10px}
     .pl-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
