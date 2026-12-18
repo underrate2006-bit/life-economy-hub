@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import TrendChart from "../components/TrendChart.astro";
 import { culinaryFeature as c } from "../data/culinary-feature";
 import "../styles/pop-edition.css";
 const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
@@ -19,6 +20,7 @@ const scenes = [
 ---
 <Layout bare ogImagePath="/images/editorial/pop-umbrellas.webp" title="트렌드 큐레이션" description="인터넷 문화와 일상의 새로운 장면을 원본과 함께 읽는 PICKLOG 트렌드 큐레이션.">
   <div class="curator">
+    <TrendChart />
     <div class="pop-edition">
       <div class="pop-top"><span>트렌드 큐레이션</span><a href="/trend/">기사 전체 보기</a></div>
       <section class="pop-hero" aria-labelledby="cover-title">

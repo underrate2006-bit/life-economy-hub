@@ -1,0 +1,60 @@
+{
+  "source": "https://trends.google.com/trending/rss?geo=KR",
+  "webSource": "https://trends.google.com/trending?geo=KR&hl=ko",
+  "collectedAt": "2026-12-18T04:18:04+00:00",
+  "region": "대한민국",
+  "periodLabel": "RSS 최근 항목 · 집계 기간 미공개",
+  "orderLabel": "Google RSS 제공 순",
+  "entries": [
+    {
+      "term": "nepal vs namibia",
+      "volume": "500+",
+      "publishedAt": "2026-12-17T19:10:00-08:00"
+    },
+    {
+      "term": "제주특별자치도",
+      "volume": "500+",
+      "publishedAt": "2026-12-17T19:10:00-08:00"
+    },
+    {
+      "term": "이준호",
+      "volume": "2000+",
+      "publishedAt": "2026-12-17T19:00:00-08:00"
+    },
+    {
+      "term": "홍창기 보상 선수",
+      "volume": "1000+",
+      "publishedAt": "2026-12-17T19:00:00-08:00"
+    },
+    {
+      "term": "한우",
+      "volume": "1000+",
+      "publishedAt": "2026-12-17T19:00:00-08:00"
+    },
+    {
+      "term": "선수",
+      "volume": "200+",
+      "publishedAt": "2026-12-17T19:00:00-08:00"
+    },
+    {
+      "term": "대한민국 대통령",
+      "volume": "100+",
+      "publishedAt": "2026-12-17T19:00:00-08:00"
+    },
+    {
+      "term": "현대 싼타페",
+      "volume": "5000+",
+      "publishedAt": "2026-12-17T18:40:00-08:00"
+    },
+    {
+      "term": "모로코",
+      "volume": "1000+",
+      "publishedAt": "2026-12-17T18:40:00-08:00"
+    },
+    {
+      "term": "서울대학교 관악캠퍼스",
+      "volume": "200+",
+      "publishedAt": "2026-12-17T18:40:00-08:00"
+    }
+  ]
+}
