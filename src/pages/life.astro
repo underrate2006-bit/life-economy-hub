@@ -5,7 +5,7 @@ import { posts } from "../data/posts";
 import { stories } from "../data/discovery";
 const tools=posts.filter(p=>p.cat==="생활·세금 툴" && p.href.includes("calculator"));
 const guides=posts.filter(p=>p.cat==="생활·세금 툴" && !p.href.includes("calculator"));
-const living=stories.filter(s=>s.field==="living");
+const living=stories.filter(s=>s.evergreen);
 ---
 <DiscoverLayout title="생활 정보와 계산기" description="생활비, 전기 사용량, 고정비를 직접 계산하고 구매하기 전 생활 정보를 확인하세요." active="life" section="collection">
 <main id="main" class="wrap archive life-hub">
