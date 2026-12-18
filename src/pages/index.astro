@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import { culinaryFeature as c } from "../data/culinary-feature";
 import "../styles/pop-edition.css";
 const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
 const saunaReel = "https://www.instagram.com/reel/Df3oopphW-w/";
@@ -33,6 +34,7 @@ const scenes = [
         </figure>
       </section>
       <div class="pop-rail">
+        <article class="pop-rail-note"><div><p>새 글 · 예능</p><h2><a href={c.href}>{c.title}</a></h2><p>{c.deck}</p></div><figure><a href={c.href} aria-label={c.title}><img src={c.image} alt={c.alt} width="1060" height="596" loading="lazy"></a></figure></article>
         <div class="pop-rail-links"><p>더 읽기</p><a href="/trend/">트렌드 기사 목록</a><a href="/life/">생활·세금 도구</a></div>
       </div>
     </div>
