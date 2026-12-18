@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import { posts } from "../data/posts";
 import { articleOutros } from "../data/article-outros";
 const { title, description = "영상에서 본 음식과 물건, 가볼 곳을 소개하는 픽로그입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
@@ -236,4 +237,5 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 <a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">투자 안내</a>
 <p>픽로그는 영상에서 본 음식과 물건, 가볼 곳을 소개합니다. 생활·세금·투자 글은 일반 정보이며 개인별 상담이나 자문을 대신하지 않습니다.</p>
 </div></footer>
+<Analytics />
 </body></html>

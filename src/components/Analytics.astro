@@ -1,0 +1,107 @@
+---
+const cfToken = (import.meta.env.PUBLIC_CF_WEB_ANALYTICS_TOKEN ?? "").trim();
+const gaId = (import.meta.env.PUBLIC_GA_MEASUREMENT_ID ?? "").trim();
+const cf = /^[a-f0-9]{32}$/i.test(cfToken) ? cfToken : "";
+const ga = /^G-[A-Z0-9]+$/.test(gaId) ? gaId : "";
+const productionHost = Astro.site?.hostname ?? "";
+const enabled = import.meta.env.PROD && productionHost && (cf || ga);
+---
+{enabled && <>
+  {ga && <div id="picklog-analytics" hidden>
+    <div id="picklog-analytics-prompt" hidden>
+      <p>사이트 개선을 위한 방문 통계에 동의하시나요? 선택은 언제든 바꿀 수 있어요.</p>
+      <button type="button" data-analytics-choice="yes">동의</button>
+      <button type="button" data-analytics-choice="no">거부</button>
+      <a href="/privacy/">개인정보처리방침</a>
+    </div>
+    <button type="button" id="picklog-analytics-settings" hidden>방문 통계 설정</button>
+  </div>}
+  <script is:inline define:vars={{cf, ga, productionHost}}>
+    (() => {
+      if (location.hostname !== productionHost || window.__picklogAnalyticsReady) return;
+      window.__picklogAnalyticsReady = true;
+      if (cf && !document.querySelector('script[data-cf-beacon]')) {
+        const beacon = document.createElement('script');
+        beacon.defer = true;
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', JSON.stringify({token: cf}));
+        document.body.appendChild(beacon);
+      }
+      if (!ga) return;
+      const key = 'picklog-analytics-consent-v1';
+      const panel = document.getElementById('picklog-analytics');
+      const prompt = document.getElementById('picklog-analytics-prompt');
+      const settings = document.getElementById('picklog-analytics-settings');
+      if (!panel || !prompt || !settings) return;
+      let consent = '';
+      try { consent = localStorage.getItem(key) || ''; } catch {}
+      let started = false;
+      function start() {
+        if (started || consent !== 'yes') return;
+        started = true;
+        window['ga-disable-' + ga] = false;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', {
+          analytics_storage: 'granted', ad_storage: 'denied',
+          ad_user_data: 'denied', ad_personalization: 'denied'
+        });
+        window.gtag('js', new Date());
+        const page = new URL(location.origin + location.pathname);
+        const query = new URLSearchParams(location.search);
+        for (const name of ['utm_source','utm_medium','utm_campaign']) {
+          const value = query.get(name);
+          if (value && /^[a-z0-9_-]{1,80}$/i.test(value)) page.searchParams.set(name, value);
+        }
+        window.gtag('config', ga, {
+          page_location: page.href,
+          allow_google_signals: false,
+          allow_ad_personalization_signals: false
+        });
+        const script = document.createElement('script');
+        script.async = true;
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(ga);
+        document.head.appendChild(script);
+      }
+      function show() {
+        panel.hidden = false;
+        prompt.hidden = consent === 'yes' || consent === 'no';
+        settings.hidden = !prompt.hidden;
+      }
+      panel.addEventListener('click', (event) => {
+        const button = event.target instanceof Element ? event.target.closest('[data-analytics-choice]') : null;
+        if (!button) return;
+        consent = button.dataset.analyticsChoice;
+        try { localStorage.setItem(key, consent); } catch {}
+        if (consent === 'yes') {
+          if (started) location.reload(); else start();
+        } else if (started) {
+          window['ga-disable-' + ga] = true;
+          window.gtag('consent', 'update', {analytics_storage: 'denied'});
+          location.reload();
+        }
+        show();
+      });
+      settings.addEventListener('click', () => { prompt.hidden = false; settings.hidden = true; });
+      function onAffiliate(event) {
+        if (!started || consent !== 'yes' || event.defaultPrevented) return;
+        if (event.type === 'auxclick' && event.button !== 1) return;
+        const link = event.target instanceof Element ? event.target.closest('a[data-affiliate-platform][rel~="sponsored"]') : null;
+        const platform = link?.dataset.affiliatePlatform;
+        if (platform !== 'naver' && platform !== 'coupang') return;
+        window.gtag('event', 'affiliate_click', {affiliate_platform: platform, article_path: location.pathname});
+      }
+      document.addEventListener('click', onAffiliate);
+      document.addEventListener('auxclick', onAffiliate);
+      show();
+      start();
+    })();
+  </script>
+  <style>
+    #picklog-analytics{max-width:1120px;margin:0 auto;padding:8px 20px;color:#635b6c;font-size:12px;text-align:right}
+    #picklog-analytics-prompt{padding:10px 0;border-top:1px solid #ddd;text-align:left}
+    #picklog-analytics-prompt p{margin:0 0 8px;line-height:1.5}
+    #picklog-analytics button{font:inherit;color:inherit;background:transparent;border:1px solid #ccc;border-radius:5px;padding:5px 9px;cursor:pointer;margin-right:6px}
+    #picklog-analytics-settings{border:0!important;text-decoration:underline}
+  </style>
+</>}

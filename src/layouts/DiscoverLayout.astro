@@ -1,4 +1,5 @@
 ---
+import Analytics from "../components/Analytics.astro";
 import "../styles/sns-discover.css";
 import { fields } from "../data/discovery";
 const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false, keywords = [], category = '', field = '' } = Astro.props;
@@ -54,5 +55,6 @@ const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"
   <p><a class="logo" href="/">PICKLOG<span>.</span></a><br/>SNS에서 스쳐 지나간 궁금증을 한 발 더 깊이.</p>
   <nav aria-label="하단 링크"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">면책 안내</a></nav>
  </div></footer>
+<Analytics />
 </body>
 </html>
