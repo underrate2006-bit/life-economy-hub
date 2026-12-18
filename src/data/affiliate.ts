@@ -1,4 +1,6 @@
 // Only official, unmodified affiliate links verified in the partner dashboard.
+// Global publication switch: keep links registered, but publish only after approval.
+export const affiliatePublicationEnabled = false;
 export interface AffiliateLink {
   platform: "naver" | "coupang";
   title: string;
