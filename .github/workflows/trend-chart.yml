@@ -22,7 +22,7 @@ jobs:
           git add -- src/data/trend-chart
           if git diff --cached --quiet; then exit 0; fi
           git -c user.name="PICKLOG chart" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "data: update Google Trends KR snapshot"
-          git push origin HEAD
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
       - name: Flag delayed data
         if: steps.refresh.outcome == 'failure'
         run: exit 1
