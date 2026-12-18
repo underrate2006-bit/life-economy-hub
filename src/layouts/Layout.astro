@@ -12,6 +12,11 @@ const siteName = "생활경제 허브";
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="article" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:url" content={Astro.url.href} />
+<meta name="twitter:card" content="summary" />
+<meta name="robots" content="index,follow" />
+<script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":siteName}})} />
 <link rel="canonical" href={Astro.url.href} />
 <style>
 :root{--ink:#17202b;--muted:#5b6b7c;--line:#e3e8ef;--accent:#1d5fd1;--bg:#f6f8fb}
@@ -31,12 +36,32 @@ input{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;mar
 button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:11px 18px;font-size:16px;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer a{color:var(--muted);margin-right:14px}
+
+.hero{background:linear-gradient(135deg,#eef4ff,#f6f8fb);border:1px solid var(--line);border-radius:20px;padding:28px 24px;margin-bottom:8px}
+.hero .lead{font-size:21px;font-weight:700;color:var(--ink);margin:0 0 16px}
+.hero-links{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:10px 18px;font-weight:700}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.grid .card{margin:0}
+.card{transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:#b9cdf2;box-shadow:0 4px 16px rgba(23,32,43,.06)}
+.card p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.card p a{color:var(--ink);font-size:17px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+details p{color:#334155}
+ul li,ol li{margin:6px 0}
+label{display:block;font-weight:600;font-size:15px}
+@media(max-width:640px){h1{font-size:26px}.hero .lead{font-size:18px}table{font-size:14px;display:block;overflow-x:auto}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap"><a class="logo" href="/">생활경제 허브</a>
 <nav><a href="/life/">생활·세금 툴</a><a href="/market/">공시·지표</a><a href="/compare/">소비 비교</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">
+{category && <p class="meta"><a href="/">홈</a> › {category}</p>}
 {category && <span class="badge">{category}</span>}
 <h1>{title}</h1>
 {date && <p class="meta">{date} · 생활경제 허브 편집팀</p>}

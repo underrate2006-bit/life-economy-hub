@@ -1,0 +1,18 @@
+export const posts = [
+ {href:"/posts/year-end-tax-checklist/",cat:"생활·세금 툴",title:"연말정산 준비 체크리스트",desc:"놓치기 쉬운 공제 항목과 증빙 준비 순서"},
+ {href:"/posts/fixed-cost-calculator/",cat:"생활·세금 툴",title:"월 고정비 계산기",desc:"통신·구독·보험료를 넣으면 월·연 절감액을 바로 계산"},
+ {href:"/posts/emergency-fund-calculator/",cat:"생활·세금 툴",title:"비상금 목표 계산기",desc:"월 생활비 기준으로 목표액과 매달 모을 금액 계산"},
+ {href:"/posts/subscription-audit-checklist/",cat:"생활·세금 툴",title:"구독 정리 체크리스트",desc:"자동결제 목록에서 해지 후보 가려내는 순서"},
+ {href:"/posts/utility-bill-checklist/",cat:"생활·세금 툴",title:"공과금 점검 체크리스트",desc:"요금이 갑자기 올랐을 때 확인할 항목"},
+ {href:"/posts/rent-vs-jeonse-checklist/",cat:"생활·세금 툴",title:"전세·월세 비교 체크리스트",desc:"보증금 기회비용과 월세를 같은 기준으로 비교"},
+ {href:"/posts/support-fund-checklist/",cat:"생활·세금 툴",title:"정부지원금 찾기 체크리스트",desc:"복지로·정부24 조회 순서와 놓치기 쉬운 조건"},
+ {href:"/posts/salary-deductions-guide/",cat:"생활·세금 툴",title:"월급 공제 항목 읽는 법",desc:"4대보험과 세금 공제, 명세서 확인 포인트"},
+ {href:"/posts/us-market-indicators/",cat:"공시·지표",title:"미증시 지표 요약 읽는 법",desc:"지수·금리·물가 지표를 한 표로 확인하는 틀"},
+ {href:"/posts/disclosure-check-guide/",cat:"공시·지표",title:"공시 확인법",desc:"DART에서 기업 공시를 찾고 읽는 기본 순서"},
+ {href:"/posts/dart-disclosure-types/",cat:"공시·지표",title:"공시 종류 읽는 법",desc:"정기공시·주요사항보고·지분공시의 차이"},
+ {href:"/posts/earnings-report-reading/",cat:"공시·지표",title:"실적 발표 읽는 법",desc:"매출·영업이익·순이익 구분과 먼저 볼 숫자"},
+ {href:"/posts/dividend-disclosure-guide/",cat:"공시·지표",title:"배당 공시 읽는 법",desc:"기준일·배당금·지급일 확인과 주의점"},
+ {href:"/posts/interest-rate-indicators/",cat:"공시·지표",title:"금리 지표 읽는 법",desc:"기준금리와 시장금리, 생활에 닿는 경로"},
+ {href:"/posts/inflation-indicators/",cat:"공시·지표",title:"물가 지표 읽는 법",desc:"소비자물가지수와 체감 물가가 다른 이유"},
+ {href:"/posts/value-comparison-guide/",cat:"소비 비교",title:"가성비 비교 기준",desc:"가격만 보지 않고 총비용으로 비교하는 방법"},
+];
