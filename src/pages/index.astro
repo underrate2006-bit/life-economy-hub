@@ -18,10 +18,8 @@ const scenes = [
 ---
 <Layout bare title="PICKLOG | 트렌드 큐레이션" description="문화, 공간, 음식, 스타일과 인터넷에서 사람들이 따라 하고 찾아가는 흐름을 살핍니다. PICKLOG의 트렌드 큐레이션.">
   <div class="curator">
-    <div class="folio mast">
-      <div class="folio-top"><span>트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time></div>
-      <strong class="wordmark">PICKLOG<span>.</span></strong>
-      <div class="folio-bottom"><span>요즘 사람들은 무엇을 따라 하고, 어디로 갈까?</span><span>문화 · 공간 · 음식 · 스타일 · 인터넷</span></div>
+    <div class="edition">
+      <span>트렌드 큐레이션</span><time datetime="2026-12-18">2026.12.18</time>
     </div>
     <section class="cover" aria-labelledby="cover-title">
       <figure class="cover-art">
@@ -32,16 +30,16 @@ const scenes = [
         <figcaption>서울 강변 자료 사진 · 행사 현장 아님 <a href={photos.cover.source}>{photos.cover.credit}</a> · <a href={photos.cover.license}>이용 조건</a></figcaption>
       </figure>
       <div class="cover-copy">
-        <p class="eyebrow">VOL. 01 <span aria-hidden="true">/</span> 도시의 밤</p>
-        <h1 id="cover-title">연말의 서울,<br /><em>어떻게</em><br />쉴까?</h1>
+        <p class="eyebrow">이번 주 · 공간</p>
+        <h1 id="cover-title">연말 서울에서<br />한 저녁을 보낸다면</h1>
         <p>한강에서 쉬고, 동대문에서 올려다보고, 청계천을 걷는 저녁. 같은 도시에서 세 가지 다른 밤을 골랐습니다.</p>
-        <a class="cover-cta" href="#discover">이번 호 펼치기 <span aria-hidden="true">↓</span></a>
+        <a class="cover-cta" href="#discover">세 곳 보기 <span aria-hidden="true">↘</span></a>
       </div>
     </section>
 
     <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
       <div class="section-head">
-        <div><p class="eyebrow">THIS EDIT / 01—03</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
+        <div><p class="eyebrow">서울 · 세 장면</p><h2 id="discover-title">같은 겨울밤, 다른 방식의 쉼.</h2></div>
         <p>세 곳은 인기 순위가 아니라, 한 주제를 서로 다른 방식으로 보여주는 편집 선택입니다.</p>
       </div>
       <div class="scenes">
@@ -49,7 +47,6 @@ const scenes = [
           <article class="scene">
             <figure class:list={["scene-visual", scene.style]}>
               <img src={photos[scene.style].image} alt={photos[scene.style].alt} loading="lazy" decoding="async" />
-              <span aria-hidden="true">{scene.num}</span>
               <figcaption>{photos[scene.style].label} · <a href={photos[scene.style].source}>{photos[scene.style].credit}</a> · <a href={photos[scene.style].license}>라이선스</a> · 크기 및 표시 영역 조정</figcaption>
             </figure>
             <div class="scene-copy">
@@ -66,59 +63,53 @@ const scenes = [
     </section>
 
     <aside class="desk" aria-label="PICKLOG의 취재 기준">
-      <p class="eyebrow">FROM THE DESK</p>
+      <p class="eyebrow">편집 기준</p>
       <div><h2>플랫폼 말고, 흐름을 봅니다.</h2><p>소셜 영상에서 처음 봤든, 뉴스에서 읽었든, 동네에서 마주쳤든 출발점은 달라도 됩니다. 한 곳의 사례만 있으면 ‘발견’으로, 여러 곳에서 반복된 근거가 보일 때는 ‘흐름’으로 구분합니다.</p></div>
     </aside>
     <p class="utility"><a href="/trend/">카테고리 모아보기 ↗</a><a href="/life/">생활·세금 도구 ↗</a><a href="/compare/">소비 비교 ↗</a></p>
   </div>
 
   <style>
-    .curator{--c-ink:#1b1a18;--c-paper:#faf7f0;--c-punch:#ff825a;--c-violet:#e4ddff;--c-muted:#58534c;color:var(--c-ink);padding:5px 0 60px}
-    .folio-top,.folio-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;line-height:1.35}
-    .folio-top{font-size:11px;font-weight:850;letter-spacing:.13em;padding-bottom:9px;border-bottom:1px solid var(--c-ink)}
-    .folio-bottom{font-size:12px;font-weight:700;border-top:1px solid var(--c-ink);padding:9px 0 11px;flex-wrap:wrap}
-    .folio-bottom span:last-child{color:var(--c-muted)}
-    .wordmark{display:block;font-size:clamp(49px,13.7vw,175px);font-weight:1000;line-height:.86;letter-spacing:-.095em;padding:8px 0 10px;white-space:nowrap}
-    .wordmark span{color:#bd3f20}
-    .cover{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 42px}
-    .cover-art{grid-area:1/1;margin:0;min-width:0;display:flex;flex-direction:column}
-    .cover-photo{position:relative;background:#171b21;min-height:410px;flex:1;overflow:hidden}
+    :global(body:has(.curator)),:global(html:has(.curator)){background:#fff!important}
+    :global(body:has(.curator) header){background:#fff;border-bottom:1px solid #ececec}
+    :global(body:has(.curator) .logo span){color:#17191c}
+    :global(body:has(.curator) header nav a){font-weight:650;font-size:12px;color:#404349}
+    .curator{--c-ink:#151719;--c-muted:#53585f;--c-line:#e5e7e9;--c-accent:#204bbe;color:var(--c-ink);padding:0 0 66px}
+    .edition{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;font-size:12px;font-weight:700;color:var(--c-muted)}
+    .edition time{font-variant-numeric:tabular-nums;font-weight:550}
+    .cover{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 46px}
+    .cover-art{margin:0;min-width:0}
+    .cover-photo{position:relative;background:#202630;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden}
     .cover-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 57%}
-    .cover-art figcaption{font-size:11px;line-height:1.45;padding:8px 0 0;color:var(--c-muted);overflow-wrap:anywhere}
-    .scene-visual figcaption a{color:#fff}
-    .cover-copy{display:flex;flex-direction:column;justify-content:center;background:var(--c-ink);color:var(--c-paper);padding:24px 22px 26px;margin:12px 0 0;min-width:0}
-    .eyebrow{font-size:11px;font-weight:850;letter-spacing:.13em;text-transform:uppercase;margin:0 0 12px}
-    .cover-copy .eyebrow{color:#ffad92}.cover-copy .eyebrow span{padding:0 5px}
-    .cover h1{margin:0;font-size:clamp(37px,8.8vw,84px);line-height:.99;letter-spacing:-.07em;word-break:keep-all}
-    .cover h1 em{font-style:normal;color:#ffad92}
-    .cover-copy>p:not(.eyebrow){max-width:320px;font-size:14px;line-height:1.65;margin:14px 0 16px;word-break:keep-all}
+    .cover-art figcaption,.scene-visual figcaption{font-size:11px;line-height:1.5;margin-top:6px;color:var(--c-muted);overflow-wrap:anywhere}
+    .cover-copy{display:flex;flex-direction:column;justify-content:center;padding:9px 0 0;min-width:0}
+    .eyebrow{font-size:12px;font-weight:760;letter-spacing:.01em;margin:0 0 10px;color:var(--c-muted)}
+    .cover-copy .eyebrow{color:var(--c-accent)}
+    .cover h1{margin:0;font-size:clamp(34px,8.7vw,57px);font-weight:820;line-height:1.09;letter-spacing:-.063em;word-break:keep-all}
+    .cover-copy>p:not(.eyebrow){max-width:335px;color:var(--c-muted);font-size:15px;line-height:1.65;margin:13px 0 16px;word-break:keep-all}
     .curator a{color:inherit;text-underline-offset:3px}
-    .cover .cover-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:25px;background:var(--c-punch);color:var(--c-ink);padding:10px 13px;font-weight:900;font-size:13px;text-decoration:none}
-    .cover-cta span{font-size:17px}
-    .curator a:focus-visible{outline:3px solid #454acc;outline-offset:3px}
-    .cover a:focus-visible{outline-color:#ffad92}
-    .editorial-spread{scroll-margin-top:20px;border-top:2px solid var(--c-ink);padding:22px 0 24px}
-    .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:22px}
-    .curator h2{font-size:clamp(29px,5.7vw,62px);letter-spacing:-.065em;line-height:1.04;margin:0;word-break:keep-all}
-    .section-head>p{font-size:14px;color:var(--c-muted);max-width:260px;margin:0}
-    .scenes{display:grid;gap:32px;grid-template-columns:minmax(0,1fr)}
-    .scene{min-width:0;border-block-start:1px solid var(--c-ink);display:flex;flex-direction:column}
-    .scene-visual{margin:0;position:relative;aspect-ratio:5/3;background:#201d22;overflow:hidden}
-    .scene-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-    .scene-visual span{position:absolute;top:0;left:0;background:var(--c-punch);padding:4px 10px;color:var(--c-ink);font-size:clamp(19px,4.2vw,41px);line-height:1.2;font-weight:950;letter-spacing:-.09em}
-    .scene-visual figcaption{position:absolute;right:0;bottom:0;background:#151312f3;color:#fff;padding:4px 6px;font-size:10px;max-width:100%}
-    .scene-visual.facade{aspect-ratio:2.05}
-    .scene-visual.river{aspect-ratio:1.65}
-    .scene-copy{padding:15px 0 9px;flex:1;display:flex;flex-direction:column}
-    .scene-copy h3{margin:0;font-size:clamp(25px,3.3vw,37px);line-height:1.14;letter-spacing:-.06em;word-break:keep-all}
-    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:var(--c-muted);margin:5px 0 0;font-weight:750}
-    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:9px 12px;font-size:12px;font-weight:800}
-    .evidence,.utility{font-size:13px;color:var(--c-muted);line-height:1.55;margin:19px 0 0}
-    .desk{background:var(--c-violet);padding:clamp(20px,4vw,40px);margin:16px 0;display:grid;gap:6px;border-top:2px solid var(--c-ink)}
-    .desk .eyebrow,.desk p{margin:0}.curator .desk h2{font-size:clamp(23px,4vw,42px);margin-bottom:9px}.desk p{font-size:14px;max-width:57ch}
+    .cover .cover-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;color:var(--c-accent);padding:4px 0;font-weight:800;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
+    .cover-cta span{font-size:16px}
+    .curator a:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px}
+    .editorial-spread{scroll-margin-top:60px;border-top:1px solid var(--c-line);padding:23px 0 24px}
+    .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}
+    .curator h2{font-size:clamp(28px,5vw,46px);font-weight:830;letter-spacing:-.06em;line-height:1.08;margin:0;word-break:keep-all}
+    .section-head>p{font-size:14px;color:var(--c-muted);max-width:295px;margin:0}
+    .scenes{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+    .scene{min-width:0;border-bottom:1px solid var(--c-line);display:flex;flex-direction:column}
+    .scene-visual{margin:0;display:flex;min-width:0;flex-direction:column}
+    .scene-visual img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;aspect-ratio:5/3;border-radius:10px;background:#23262a}
+    .scene-visual.facade img{aspect-ratio:2.05}
+    .scene-visual.river img{aspect-ratio:1.65}
+    .scene-copy{padding:13px 0 15px;flex:1;display:flex;flex-direction:column}
+    .scene-copy h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:820;line-height:1.16;letter-spacing:-.06em;word-break:keep-all}
+    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:var(--c-muted);margin:5px 0 0;font-weight:700}
+    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;font-weight:700}
+    .evidence,.utility{font-size:13px;color:var(--c-muted);line-height:1.55;margin:18px 0 0}
+    .desk{background:#f6f7f8;padding:clamp(17px,4vw,33px);margin:16px 0;display:grid;gap:6px;border-radius:12px}
+    .desk .eyebrow,.desk p{margin:0}.curator .desk h2{font-size:clamp(22px,3.5vw,34px);margin-bottom:9px}.desk p{font-size:14px;max-width:60ch}
     .utility{display:flex;gap:15px;flex-wrap:wrap}
-    @media(max-width:380px){.cover-photo{min-height:350px}}
-    @media(min-width:740px){.scenes{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:27px 36px;align-items:start}.scene:first-child{grid-row:span 2}.scene:first-child .scene-visual{aspect-ratio:.91}.scene:first-child h3{font-size:clamp(32px,5vw,54px)}.scene:nth-child(2){margin-top:52px}.scene:nth-child(3){margin-left:34px}.desk{grid-template-columns:165px 1fr}}
-    @media(min-width:900px){.cover{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:stretch;gap:20px;margin-bottom:62px}.cover-photo{min-height:565px}.cover-copy{margin:0;padding:26px 29px}.cover h1{font-size:clamp(40px,6.2vw,81px)}.folio-bottom{padding-bottom:14px}}
+    @media(min-width:740px){.scenes{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px 32px;align-items:start}.scene:first-child{grid-row:span 2}.scene:first-child .scene-visual img{aspect-ratio:1.02}.scene:nth-child(2){margin-top:22px}.desk{grid-template-columns:135px 1fr}}
+    @media(min-width:900px){.cover{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(25px,3.7vw,57px);margin-bottom:57px}.cover-photo{aspect-ratio:1.22}.cover-copy{padding:0 0 20px}.cover h1{font-size:clamp(42px,4.4vw,62px)}}
   </style>
 </Layout>
