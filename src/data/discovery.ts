@@ -70,5 +70,5 @@ export const topics = [
 ];
 
 // Only articles with specific, documented short/video references occupy the primary discovery feed.
-export const videoDiscoveries:Story[] = [kancho,cake,extra,lantern];
+export const videoDiscoveries:Story[] = [toast,campus,kancho,cake,extra,lantern];
 export const searchDiscoveries:Story[] = stories.filter(s=>!videoDiscoveries.includes(s));

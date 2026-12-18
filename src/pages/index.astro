@@ -11,6 +11,9 @@ const recent=searchDiscoveries.filter(s=>!s.evergreen);
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">오늘의 추천 기사</h1><a href="/trend/">전체 기사 ↗</a></div>
    <DiscoveryCard story={lead} lead />
   </section>
+  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">영상에서 발견한 이야기</h2><a href="/trend/">더 보기 ↗</a></div>
+   <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
+  </section>
   <section class="daily-chart" aria-labelledby="signal-title">
     <div class="chart-heading"><div><h2 id="signal-title">검색 트렌드</h2><p class="chart-context">12월 18일 확인 · 분야별 관심 키워드</p></div></div>
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-consumer" checked />
@@ -18,9 +21,6 @@ const recent=searchDiscoveries.filter(s=>!s.evergreen);
     <div class="chart-tabs"><label for="chart-consumer">소비 트렌드</label><label for="chart-google">구글 급상승</label></div>
     <div class="chart-panel consumer-panel"><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부 선정 항목입니다. 순위는 각 플랫폼·분야에서의 순위이며 합산하지 않습니다. 네이버 쇼핑은 12.11~17, 구글은 최근 7일, 다이소몰은 2026 연말 결산입니다.</p><a href="https://trend.smithlab.co.kr/day/2026-12-18/">12.18 검색·쇼핑 집계</a> · <a href="https://daiso.co.kr/brand/daiso_news/128129?btype=product&search=2026">다이소 공식 결산</a></details></div>
     <div class="chart-panel google-panel"><p class="chart-context">Google Trends 대한민국 · 최근 24시간 · 관련성 순서</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>12월 18일 확인한 Google Trends 목록 상위 5개 항목입니다. 검색량 순위가 아니라 공식 화면의 관련성 정렬 순서이며 검색량 구간을 표시합니다. 자동 실시간 갱신은 아직 적용하지 않았습니다.</p><a href="https://trends.google.com/trending?geo=KR&hl=ko">Google Trends 원본</a></details></div>
-  </section>
-  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">영상에서 발견한 이야기</h2><a href="/trend/">더 보기 ↗</a></div>
-   <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
   <section class="mag-feed search-feed" aria-labelledby="search-feed"><div class="section-title"><h2 id="search-feed">지금 궁금한 트렌드</h2><a href="/trend/">더 보기 ↗</a></div><div class="mag-grid">{recent.map(s=><DiscoveryCard story={s}/>)}</div></section>
   <section class="mag-feed buying-feed" aria-labelledby="guides-title"><div class="section-title"><h2 id="guides-title">살까 말까, 구매 전에</h2><a href="/life/">구매 가이드 ↗</a></div><div class="mag-grid evergreen-grid">{evergreen.map(s=><DiscoveryCard story={s}/>)}</div></section>
