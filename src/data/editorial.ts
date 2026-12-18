@@ -1,7 +1,7 @@
 export const ubeStory = {
   href: "/trend/food/ube-taro/",
-  title: "우베란? 타로와 다른 점, 필리핀에서 먹는 법",
-  summary: "카페에서 본 보라색 우베는 무엇일까? 우베·타로·자색고구마를 구별하고, 우베 할라야를 어떻게 먹는지 살펴봤습니다.",
+  title: "보라색 우베, 타로와 뭐가 다를까?",
+  summary: "우베는 타로나 자색고구마와 다른 보라색 얌이다. 세 재료를 구분하는 법과 필리핀에서 우베를 먹는 방법을 정리했다.",
   date: "2026-12-18",
   image: "/images/editorial/ube-ice.webp",
   small: "/images/editorial/ube-ice-small.webp",
@@ -18,8 +18,8 @@ export const ubeStory = {
 
 export const meringueStory = {
   href: "/trend/food/meringue-roll/",
-  title: "머랭롤은 왜 눅눅해질까? 굽기·크림·보관에서 확인할 3가지",
-  summary: "머랭롤이 눅눅해졌다면 굽기, 식히기, 크림을 올린 시점을 나눠 보세요. 레시피마다 다른 준비·보관법을 비교했습니다.",
+  title: "머랭롤이 눅눅해졌다면, 크림 넣기 전부터 살펴보자",
+  summary: "머랭롤이 굽고 나서부터 끈적했는지, 크림을 넣고 눅눅해졌는지부터 보자. 굽기와 식히기, 크림을 넣는 시점을 나눠 살폈다.",
   date: "2026-12-18",
   image: "/images/editorial/meringue-roll.svg",
   alt: "머랭롤 단면에서 바깥 머랭과 안쪽 크림을 구분한 일러스트",

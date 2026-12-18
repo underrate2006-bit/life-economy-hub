@@ -18,19 +18,19 @@ const heat = [
  {s:"에너지", v:"-0.6%", c:"#e08a7a"},{s:"자동차", v:"-1.2%", c:"#c94f3d", big:true},
 ];
 const gauges = [
- {label:"물가 압력", pct:62, note:"둔화 중이나 목표 위"},
- {label:"금리 부담", pct:74, note:"고금리 장기화 구간"},
- {label:"고용 열기", pct:48, note:"완만한 냉각"},
- {label:"소비 심리", pct:55, note:"중립 부근"},
+ {label:"물가 압력", pct:62, note:"상승률은 둔화했지만 목표치를 웃돎"},
+ {label:"금리 부담", pct:74, note:"높은 금리가 이어짐"},
+ {label:"고용 상황", pct:48, note:"고용 증가세가 둔해짐"},
+ {label:"소비 심리", pct:55, note:"중립에 가까움"},
 ];
 ---
-<Layout title="공시·지표 — 마켓 펄스" description="지수·금리·물가·공시를 한 화면에서 읽는 법. 매수·매도 권유 없이 공식 지표 중심으로 정리합니다." category="공시·지표">
+<Layout title="공시와 경제지표 읽는 법" description="주가지수·금리·물가가 무엇을 뜻하는지, 기업 공시를 어디서 확인하는지 알려드립니다." category="공시·지표">
 <section class="term">
  <div class="term-head">
-  <p class="kicker">MARKET PULSE · GLOBAL MARKET</p>
-  <h2 class="term-title">오늘의 글로벌 금융시장,<br/>한눈에 보기</h2>
-  <p class="term-sub">숫자를 읽기 전에 흐름부터. 지수·금리·변동성을 한 화면에 놓고, 궁금한 항목은 아래 가이드에서 깊게 확인하세요.</p>
-  <p class="ex-note">※ 아래 수치는 실제 시세가 아닌 디자인 예시입니다. 실시간 시세는 재배포하지 않으며, 실제 값은 공식 출처에서 확인하세요.</p>
+  <p class="kicker">시세 화면 예시</p>
+  <h2 class="term-title">시장 화면에서 보는 숫자</h2>
+  <p class="term-sub">지수, 금리, 변동성이 화면에 어떻게 표시되는지 예시로 보여드립니다. 각 수치의 뜻은 아래 글에서 확인할 수 있습니다.</p>
+  <p class="ex-note">아래 지수와 등락률은 모두 예시입니다. 실제 시세나 오늘의 시장 상황이 아닙니다.</p>
  </div>
 
  <div class="idx-grid">
@@ -45,7 +45,7 @@ const gauges = [
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h3>MARKET TREND</h3><span>예시 차트 · 장중 흐름</span></div>
+  <div class="panel-head"><h3>시간대별 지수 변화</h3><span>예시 차트 · 장중 흐름</span></div>
   <svg class="trend" viewBox="0 0 640 220" preserveAspectRatio="none" role="img" aria-label="예시 장중 흐름 차트">
    <defs><linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6a8" stop-opacity=".35"/><stop offset="1" stop-color="#2ee6a8" stop-opacity="0"/></linearGradient></defs>
    {[40,90,140,190].map(y=>(<line x1="0" y1={y} x2="640" y2={y} stroke="#22304a" stroke-width="1"/>))}
@@ -58,14 +58,14 @@ const gauges = [
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h3>TODAY'S SECTOR HEATMAP</h3><span>예시 · 섹터 등락</span></div>
+  <div class="panel-head"><h3>업종별 등락률</h3><span>예시 수치</span></div>
   <div class="heat">
    {heat.map(h=>(<div class={h.big?"cell big":"cell"} style={`background:${h.c}`}><b>{h.s}</b><span>{h.v}</span></div>))}
   </div>
  </div>
 
  <div class="panel">
-  <div class="panel-head"><h3>경제지표 게이지</h3><span>공식 지표 해석 틀 · 예시</span></div>
+  <div class="panel-head"><h3>경제지표 읽기</h3><span>예시 화면</span></div>
   {gauges.map(g=>(
    <div class="gauge-row">
     <div class="gauge-top"><b>{g.label}</b><span>{g.note}</span></div>
@@ -76,18 +76,18 @@ const gauges = [
  </div>
 
  <div class="brief">
-  <p class="kicker dark">TODAY'S BRIEFING</p>
-  <h3>오늘 시장에서 달라진 것 3가지, 이렇게 읽으세요</h3>
+  <p class="kicker dark">뉴스 읽는 법</p>
+  <h3>시장 뉴스를 읽을 때 볼 세 가지</h3>
   <ol>
-   <li><b>지수보다 금리 먼저</b> — 국채금리 방향이 성장주·대출금리·환율에 먼저 닿습니다.</li>
-   <li><b>물가·고용은 발표일 확인</b> — CPI·고용 발표 전후 변동성이 커지니 일정부터 체크하세요.</li>
+   <li><b>지수보다 금리 먼저</b> — 국채금리가 오르는지 내리는지 보면 주가, 대출금리, 환율의 움직임을 함께 살피는 데 도움이 됩니다.</li>
+   <li><b>물가·고용은 발표일 확인</b> — 소비자물가나 고용 지표를 다룬 기사라면 먼저 발표 날짜와 집계 기간을 확인하세요.</li>
    <li><b>공시는 원문으로</b> — 실적·배당·주요사항은 요약 기사보다 DART 원문이 기준입니다.</li>
   </ol>
-  <p class="note">사실과 해석을 분리해 읽는 연습이 핵심입니다. 이 페이지는 정보 제공 목적이며 매수·매도 권유가 아닙니다.</p>
+  <p class="note">발표된 수치와 그 수치에 대한 해석은 구분해서 보세요. 이 글은 매수·매도 권유가 아닙니다.</p>
  </div>
 </section>
 
-<h2>지표·공시 가이드</h2>
+<h2>지표와 공시를 읽는 글</h2>
 <div class="grid">
 {list.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
 </div>

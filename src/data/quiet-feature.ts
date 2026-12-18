@@ -1,6 +1,6 @@
 export const quietFeature = {
-  title: "온라인 성당 인피스에서 촛불 켜기: 문 밖엔 크리스마스 마을",
-  description: "휴대폰으로 여는 온라인 성당 인피스. 가입 없이 촛불을 켜는 법과 성당 밖 크리스마스 마을에서 할 수 있는 일을 소개해요.",
+  title: "온라인 성당 ‘인피스’, 휴대폰으로 촛불 켜는 법",
+  description: "인피스는 가입 없이 촛불을 켤 수 있는 온라인 성당이다. 촛불을 켜는 순서와 성당 밖 크리스마스 마을에서 할 수 있는 일을 정리했다.",
   date: "2026-12-18",
   href: "/trend/tech/sansa-inpeace/",
   image: "/images/editorial/inpeace-nave.webp",

@@ -4,40 +4,40 @@ import { posts } from "../data/posts";
 import { categories } from "../data/trends";
 const list = posts.filter(p => p.cat === "소비 비교");
 const intents = [
-  { en: "Buying Guide", ko: "구매형", q: "“○○ 추천”, “가격대별 ○○”, “○○ 구매 가이드”", desc: "사기 직전 검색에 답하는 글. 후보를 가격대별로 나누고, 누구에게 맞는지와 구매 전 체크 항목을 먼저 제시합니다.", slot: "카테고리별 구매 가이드 — 준비 중", href: "/posts/value-comparison-guide/" },
-  { en: "Comparison", ko: "비교형", q: "“A vs B”, “○○ 비교”, “○○ 장단점”", desc: "같은 조건으로 놓고 총비용·핵심 사양·보증을 비교합니다. 비싼 쪽이 유리한 경우와 싼 쪽으로 충분한 경우를 나눠 결론을 냅니다.", slot: "제품·브랜드 비교표 — 준비 중", href: "/posts/value-comparison-guide/" },
-  { en: "Trend", ko: "트렌드형", q: "“요즘 유행하는 ○○”, “2026 ○○ 트렌드”", desc: "새로 뜨는 취향과 소비문화를 발견해 정리합니다. 트렌드 랭킹에서 반응이 확인된 주제를 구매·비교 콘텐츠로 확장합니다.", slot: "", href: "/trend/" },
-  { en: "How-To", ko: "정보형", q: "“○○ 보는 법”, “○○ 관리법”", desc: "성분·사양·조건을 읽는 법처럼 오래 검색되는 실용 정보. 생활·세금 가이드와 같은 축으로 꾸준히 쌓습니다.", slot: "", href: "/life/" },
-  { en: "Ranking", ko: "랭킹형", q: "“이번 주 인기 ○○ TOP 10”", desc: "주간 TOP 10과 순위 변동으로 재방문을 만드는 대표 콘텐츠. 자체 선정 기준을 공개하고 예시 데이터는 예시로 표시합니다.", slot: "", href: "/trend/" },
+  { en: "구매", ko: "사기 전에 볼 것", q: "“○○ 추천”, “가격대별 ○○”, “○○ 구매 가이드”", desc: "예산을 정한 다음, 가격대마다 어떤 기능을 쓸 수 있는지 확인합니다.", slot: "카테고리별 구매 가이드 — 준비 중", href: "/posts/value-comparison-guide/" },
+  { en: "비교", ko: "두 제품을 비교하는 법", q: "“A vs B”, “○○ 비교”, “○○ 장단점”", desc: "배송비까지 더한 금액과 주요 기능, 보증 기간을 같은 조건에서 비교합니다.", slot: "제품·브랜드 비교표 — 준비 중", href: "/posts/value-comparison-guide/" },
+  { en: "트렌드", ko: "요즘 눈에 띄는 것", q: "“요즘 유행하는 ○○”, “2026 ○○ 트렌드”", desc: "영상에서 본 제품의 이름, 실제 판매처, 가격을 확인합니다.", slot: "", href: "/trend/" },
+  { en: "사용법", ko: "사양·관리법 읽기", q: "“○○ 보는 법”, “○○ 관리법”", desc: "성분표나 제품 설명에서 구매 전에 확인할 항목을 짚습니다.", slot: "", href: "/life/" },
+  { en: "검색", ko: "검색량이 늘어난 상품", q: "“이번 주 인기 ○○ TOP 10”", desc: "검색량 상승 사례는 지그재그가 발표한 날짜와 함께 확인할 수 있습니다.", slot: "", href: "/#signal-title" },
 ];
 ---
-<Layout title="소비 비교" description="가격이 아닌 총비용과 사용 목적 기준으로 비교합니다. 구매형·비교형·트렌드형 콘텐츠를 검색 의도별로 정리하는 picklog 소비 비교 허브입니다." category="소비 비교">
-<p class="lead">유행하는 것을 발견하는 데서 끝내지 않고, 실제로 살 가치가 있는지까지 판단합니다. 가격이 아닌 총비용과 사용 목적 기준으로 비교합니다.</p>
-<p class="example-note">※ 아직 제휴 링크는 없습니다. 애드센스 승인 전까지 구매 링크 자리는 비워두고, 승인 후에도 링크 근처에 제휴 고지를 명시합니다. 직접 사용하지 않은 제품은 사용 후기처럼 쓰지 않습니다.</p>
+<Layout title="구매하기 전에 비교할 것" description="배송비, 필요한 부속품, 유지비까지 넣어 비교하는 법과 구매 전에 확인할 항목을 정리했습니다." category="소비 비교">
+<p class="lead">상품 가격이 같아도 배송비나 소모품 값을 더하면 실제로 내는 돈이 달라집니다. 가격표 밖의 비용과 내게 필요한 기능을 함께 살펴보세요.</p>
+<p class="example-note">이 페이지에는 제휴 링크가 없습니다. 직접 써 보지 않은 상품을 사용 후기처럼 소개하지 않습니다.</p>
 
-<h2><span class="en">Search Intent</span>검색 의도별 콘텐츠 구조</h2>
+<h2>무엇이 궁금한가요?</h2>
 {intents.map((t) => (
 <div class="card">
 <span class="badge">{t.en}</span>
-<p><a href={t.href}>{t.ko} 콘텐츠</a></p>
-<p>대표 검색어: {t.q}</p>
+<p><a href={t.href}>{t.ko}</a></p>
+<p>검색어 예시: {t.q}</p>
 <p>{t.desc}</p>
-{t.slot && <p class="meta">{t.slot} (실제 가격·스펙 확인 후 발행)</p>}
+{t.slot && <p class="meta">{t.slot} (가격과 사양 확인 중)</p>}
 </div>
 ))}
 
-<h2><span class="en">Comparison Guides</span>비교 가이드</h2>
+<h2>비교 기준부터 읽기</h2>
 <div class="grid">
 {list.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
 </div>
 
-<h2><span class="en">By Category</span>카테고리에서 발견하기</h2>
-<p>비교할 후보는 트렌드 랭킹에서 먼저 발견합니다. 카테고리별 TOP 5와 순위 변동을 확인하세요.</p>
+<h2>분야별로 읽기</h2>
+<p>관심 있는 분야를 선택해 관련 기사를 볼 수 있습니다.</p>
 <div class="grid">
-{categories.map((c) => (<div class="card"><span class="badge">{c.en}</span><p><a href={`/trend/${c.slug}/`}>{c.ko} 트렌드 TOP 5</a></p><p>{c.desc}</p></div>))}
+{categories.map((c) => (<div class="card"><span class="badge">{c.ko}</span><p><a href={`/trend/${c.slug}/`}>{c.ko} 기사</a></p><p>{c.desc}</p></div>))}
 </div>
 
-<h2><span class="en">How We Compare</span>비교 원칙</h2>
+<h2>픽로그가 비교하는 기준</h2>
 <div class="note"><ul>
 <li>가격은 확인일과 출처를 표시하고, 배송비·필수 액세서리·유지비까지 포함한 총비용으로 비교합니다.</li>
 <li>확인되지 않은 판매량·인기도·검색량 수치를 만들지 않습니다.</li>

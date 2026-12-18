@@ -1,13 +1,15 @@
 ---
 import { posts } from "../data/posts";
-const { title, description = "지금 뜨는 것, 사람들이 소비하는 것, 다음에 뜰 것을 고르는 트렌드 큐레이션", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
-const siteName = "picklog";
+const { title, description = "영상에서 본 음식과 물건, 가볼 곳을 소개하는 픽로그입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
+const siteName = "PICKLOG";
 const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
 const ogImage = new URL(ogImagePath, origin).href;
 const isArticle = Boolean(date);
 const ogType = isArticle ? "article" : "website";
 const catUrl: Record<string,string> = { "생활·세금 툴": "/life/", "소비 비교": "/compare/", "공시·지표": "/market/", "Trend": "/trend/" };
+const displayCategory:Record<string,string> = { "생활·세금 툴":"생활·세금", "소비 비교":"구매 전 비교", "Trend":"트렌드" };
+const categoryLabel = (key:string) => (displayCategory[key] ?? (key.startsWith("Trend") ? key.replace(/^Trend ?[·:]? ?/,"") : key));
 const parentUrl = catUrl[category] || (category.startsWith("Trend") ? "/trend/" : "");
 const related = isArticle ? posts.filter((x) => x.cat === category && x.href !== Astro.url.pathname).slice(0, 4) : [];
 const org = { "@type": "Organization", "name": siteName, "url": origin + "/" };
@@ -18,7 +20,7 @@ jsonLd.push(isArticle
   : { "@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "inLanguage": "ko-KR", "url": canonical, "isPartOf": { "@type": "WebSite", "name": siteName, "url": origin + "/" } });
 if (!bare && category) {
   const items: any[] = [{ "@type": "ListItem", "position": 1, "name": "홈", "item": origin + "/" }];
-  if (parentUrl && parentUrl !== Astro.url.pathname) items.push({ "@type": "ListItem", "position": 2, "name": category, "item": origin + parentUrl });
+  if (parentUrl && parentUrl !== Astro.url.pathname) items.push({ "@type": "ListItem", "position": 2, "name": categoryLabel(category), "item": origin + parentUrl });
   items.push({ "@type": "ListItem", "position": items.length + 1, "name": title, "item": canonical });
   jsonLd.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items });
 }
@@ -211,24 +213,24 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 </head>
 <body class:list={[{ editorial: story || bare }]}>
 <header><div class="wrap"><a class="logo" href="/">pick<span>log</span>.</a>
-<nav aria-label="주 메뉴"><a href="/trend/">트렌드</a><a href="/life/">생활·세금</a><a href="/compare/">소비 비교</a><a href="/about/">소개</a></nav></div></header>
+<nav aria-label="주 메뉴"><a href="/trend/">트렌드</a><a href="/life/">생활·세금</a><a href="/compare/">구매 전 비교</a><a href="/about/">소개</a></nav></div></header>
 <main class="wrap">
-{!bare && category && <nav aria-label="breadcrumb"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{category}</a> : category}</p></nav>}
-{!bare && category && <span class="badge">{category}</span>}
+{!bare && category && <nav aria-label="현재 위치"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{categoryLabel(category)}</a> : categoryLabel(category)}</p></nav>}
+{!bare && category && <span class="badge">{categoryLabel(category)}</span>}
 {!bare && <h1>{title}</h1>}
-{!bare && date && <p class="meta">{date} · picklog 편집팀</p>}
+{!bare && date && <p class="meta">{date} · PICKLOG 편집부</p>}
 <slot />
 {related.length > 0 && (
 <section aria-label="관련 글">
-<h2><span class="en">Related</span>함께 보면 좋은 글</h2>
+<h2>관련 글</h2>
 <div class="grid">
-{related.map((r) => (<div class="card"><span class="badge">{r.cat}</span><p><a href={r.href}>{r.title}</a></p><p>{r.desc}</p></div>))}
+{related.map((r) => (<div class="card"><span class="badge">{categoryLabel(r.cat)}</span><p><a href={r.href}>{r.title}</a></p><p>{r.desc}</p></div>))}
 </div>
 </section>
 )}
 </main>
 <footer><div class="wrap">
-<a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">투자 면책 고지</a>
-<p>PICKLOG는 문화·공간·음식·스타일과 인터넷에서 보이는 트렌드를 출처와 함께 소개합니다. 생활·세금·투자 글은 일반 정보이며 개별 자문이 아닙니다.</p>
+<a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">투자 안내</a>
+<p>픽로그는 영상에서 본 음식과 물건, 가볼 곳을 소개합니다. 생활·세금·투자 글은 일반 정보이며 개인별 상담이나 자문을 대신하지 않습니다.</p>
 </div></footer>
 </body></html>

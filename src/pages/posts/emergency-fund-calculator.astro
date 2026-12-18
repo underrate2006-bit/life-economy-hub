@@ -1,15 +1,15 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 ---
-<Layout title="비상금 목표 계산기" description="월 생활비와 목표 개월 수를 넣으면 비상금 목표액과 매달 모을 금액을 계산합니다." category="생활·세금 툴" date="2026-12-18">
-<p class="lead">비상금은 금액보다 '몇 개월 버틸 수 있는가'로 정하는 게 맞습니다. 월 필수 생활비를 기준으로 계산해 보세요.</p>
-<h2>계산기</h2>
-<label>월 필수 생활비 (원)<input id="living" type="number" inputmode="numeric" placeholder="예: 1500000"></label>
-<label>목표 개월 수<input id="months" type="number" inputmode="numeric" placeholder="예: 6"></label>
-<label>이미 모은 금액 (원)<input id="saved" type="number" inputmode="numeric" placeholder="예: 2000000"></label>
-<label>목표 기간 (개월)<input id="period" type="number" inputmode="numeric" placeholder="예: 12"></label>
+<Layout title="비상금 계산기: 생활비 몇 달 치를 모아야 할까?" description="월 생활비와 생활비 몇 달 치를 모을까요?를 넣으면 비상금 목표액과 매달 모을 금액을 계산합니다." category="생활·세금 툴" date="2026-12-18">
+<p class="lead">한 달에 꼭 쓰는 돈부터 적어 보세요. 그 금액을 기준으로 목표 비상금과 매달 더 모을 금액을 계산할 수 있습니다.</p>
+<h2>목표 금액과 월 저축액 계산</h2>
+<label>한 달 필수 생활비(원)<input id="living" type="number" inputmode="numeric" placeholder="예: 1500000"></label>
+<label>생활비 몇 달 치를 모을까요?<input id="months" type="number" inputmode="numeric" placeholder="예: 6"></label>
+<label>지금까지 모은 돈(원)<input id="saved" type="number" inputmode="numeric" placeholder="예: 2000000"></label>
+<label>목표까지 남은 기간(개월)<input id="period" type="number" inputmode="numeric" placeholder="예: 12"></label>
 <button id="calc" type="button">계산하기</button>
-<p id="result" class="note" aria-live="polite">금액을 입력하고 계산하기를 누르세요.</p>
+<p id="result" class="note" aria-live="polite">금액을 입력한 뒤 ‘계산하기’를 누르세요.</p>
 <script>
 document.getElementById('calc').addEventListener('click', () => {
   const v = id => Number(document.getElementById(id).value) || 0;
@@ -20,13 +20,13 @@ document.getElementById('calc').addEventListener('click', () => {
   document.getElementById('result').textContent = '목표액 ' + fmt(goal) + ' · 남은 금액 ' + fmt(remain) + (monthly ? ' · 매달 ' + fmt(monthly) + ' 모으면 달성' : '');
 });
 </script>
-<h2>몇 개월이 적당한가</h2>
+<h2>몇 달 치를 모을까요?</h2>
 <table><tr><th>상황</th><th>기준</th></tr>
 <tr><td>고정 수입, 부양가족 없음</td><td>3개월부터</td></tr>
 <tr><td>수입 변동 큼, 자영업·일용직</td><td>6개월 이상 권장</td></tr>
 <tr><td>부양가족 있음, 대출 상환 중</td><td>6~12개월</td></tr></table>
 <p>필수 생활비는 주거·식비·통신·보험·대출 상환처럼 끊을 수 없는 지출만 넣으세요. 여행·외식 같은 선택 지출까지 넣으면 목표가 과해져 시작이 늦어집니다.</p>
-<h2>보관 원칙</h2>
+<h2>필요할 때 꺼낼 수 있는 곳에 두세요</h2>
 <ul><li>수익보다 즉시 꺼낼 수 있는지가 먼저입니다</li>
 <li>생활비 통장과 분리해 눈에 안 띄게 두세요</li>
 <li>쓰고 나면 다음 목표는 다시 채우는 것입니다</li></ul>
@@ -34,5 +34,5 @@ document.getElementById('calc').addEventListener('click', () => {
 <h2>자주 묻는 질문</h2>
 <details><summary>비상금을 투자에 넣어도 되나요?</summary><p>비상금은 필요할 때 바로 꺼내는 돈이라 원금 변동이 있는 곳은 피하는 게 원칙입니다.</p></details>
 <details><summary>목표가 너무 커서 시작이 안 돼요</summary><p>먼저 1개월치를 목표로 잡으세요. 작은 목표 달성 후 늘리는 편이 지속됩니다.</p></details>
-<p class="note">본 글은 일반 정보 제공 목적입니다. 제도·수치는 바뀔 수 있으니 공식 자료로 최종 확인하세요.</p>
+<p class="note">일반 안내입니다. 제도와 수치는 달라질 수 있으니 최신 공식 안내를 확인하세요.</p>
 </Layout>

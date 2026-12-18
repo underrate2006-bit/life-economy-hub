@@ -3,9 +3,9 @@ import Layout from "../layouts/Layout.astro";
 import { posts } from "../data/posts";
 const list = posts.filter(p => p.cat === "생활·세금 툴");
 ---
-<Layout title="생활·세금 툴" description="생활비·세금·지원금을 체크리스트와 계산기로 정리합니다." category="생활·세금 툴">
-<p class="lead">생활비·세금·지원금을 체크리스트와 계산기로 정리합니다.</p>
+<Layout title="생활비와 세금" description="고정비를 계산하고 연말정산이나 지원금 신청 전에 챙길 일을 확인하세요." category="생활·세금 툴">
+<p class="lead">고정비를 계산하고 연말정산이나 지원금 신청 전에 챙길 일을 확인하세요.</p>
 <div class="grid">
-{list.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
+{list.map(p=>(<div class="card"><span class="badge">생활·세금</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
 </div>
 </Layout>

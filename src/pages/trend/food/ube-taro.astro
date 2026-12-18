@@ -2,37 +2,37 @@
 import Layout from "../../../layouts/Layout.astro";
 import { ubeStory as s } from "../../../data/editorial";
 ---
-<Layout story noindex title={s.title} description={s.summary} category="Trend · Food" date={s.date} ogImagePath={s.image}>
+<Layout story noindex title={s.title} description={s.summary} category="먹거리" date={s.date} ogImagePath={s.image}>
   <article class="read">
-  <p class="meta">편집 검토 중인 글입니다. 현재 검색 추세를 검증하기 전에는 최신 트렌드로 분류하지 않습니다.</p>
-    <p class="lead intro"><strong>우베는 필리핀 디저트에 오래 쓰인 보라색 얌</strong>입니다. 타로(토란)나 자색고구마와 같은 재료가 아니에요. 보라색 음료에서 처음 봤다면, 필리핀에서는 우베를 익혀 으깬 잼 형태의 <em>할라야</em>로도 즐긴다는 것부터 알면 됩니다. <a href={s.dti}>필리핀 표준국</a> · <a href={s.fnri}>필리핀 식품성분표</a></p>
+  <p class="meta">편집 검토 중인 글입니다.</p>
+    <p class="lead intro"><strong>우베는 필리핀에서 디저트에 즐겨 쓰는 보라색 얌</strong>이다. 색이 비슷해도 타로(토란)나 자색고구마와는 다르다. 필리핀에서는 익힌 우베를 으깨 잼처럼 만든 <em>우베 할라야</em>도 즐겨 먹는다. <a href={s.dti}>필리핀 표준국</a> · <a href={s.fnri}>필리핀 식품성분표</a></p>
     <figure class="story-shot">
       <img src={s.image} srcset={`${s.small} 540w, ${s.image} 1180w`} sizes="(min-width: 820px) 760px, calc(100vw - 40px)" width="1180" height="885" alt={s.alt} fetchpriority="high"/>
       <figcaption>필리핀의 우베 아이스크림 · <a href={s.photo}>Obsidian Soul / Wikimedia Commons</a> · <a href={s.license}>CC0</a></figcaption>
     </figure>
-    <nav class="in-article" aria-label="이 글에서"><a href="#difference">타로와 차이</a><a href="#discovery">검색이 늘어난 이유</a><a href="#try">처음 맛보는 법</a></nav>
+    <nav class="in-article" aria-label="이 글에서"><a href="#difference">타로와 어떻게 다를까</a><a href="#discovery">국내 검색에 등장한 때</a><a href="#try">처음 먹어 본다면</a></nav>
     <section id="difference">
-      <h2>우베·타로·자색고구마, 색으로 구분하지 마세요</h2>
+      <h2>우베는 얌, 타로는 토란</h2>
       <dl class="compare-text">
-        <div><dt>우베</dt><dd>자색 얌. 필리핀에서 으깨 잼으로 만드는 할라야나 아이스크림에 써요.</dd></div>
-        <div><dt>타로</dt><dd>토란. 우베와는 다른 식물이에요. 메뉴판에 타로라고 쓰여 있다면 같은 재료로 보면 안 돼요.</dd></div>
-        <div><dt>자색고구마</dt><dd>속이 보라색인 고구마예요. 색은 비슷할 수 있지만 이름 그대로 고구마지 얌이나 토란은 아니에요.</dd></div>
+        <div><dt>우베</dt><dd>보라색 얌. 필리핀에서는 할라야나 아이스크림을 만드는 데 쓴다.</dd></div>
+        <div><dt>타로</dt><dd>토란. 메뉴판에 ‘타로’라고 적혀 있다면 우베와 다른 재료를 가리킨다.</dd></div>
+        <div><dt>자색고구마</dt><dd>속이 보라색인 고구마다. 우베와 빛깔은 비슷해도 얌이나 토란이 아니다.</dd></div>
       </dl>
-      <p>카페 메뉴라면 ‘색이 진하냐’보다 <strong>할라야나 우베 퓌레를 쓰는지, 우베 향 분말을 쓰는지</strong>를 물어보는 게 더 정확합니다. 같은 우베 라떼라도 우유·향료·커피 조합은 메뉴마다 다르니 원재료와 샷 유무를 따로 확인하세요. <a href={s.kotra}>KOTRA의 재료·쓰임 비교</a></p>
+      <p>카페에서 주문한다면 색부터 볼 필요는 없다. <strong>할라야나 으깬 우베를 넣는지, 우베 향을 낸 가루를 쓰는지</strong> 물어보자. 같은 이름의 라떼라도 커피 샷이 들어가는지는 매장마다 다르다. <a href={s.kotra}>KOTRA의 재료·쓰임 비교</a></p>
     </section>
     <section id="discovery">
-      <h2>보라색 라떼가 만들기 전부터 있던 맛</h2>
-      <p>구글코리아는 2026년 디저트 검색에서 연초 두쫀쿠, 3월 버터떡에 이어 4월 우베에 대한 관심이 커졌다고 정리했습니다. 이건 <strong>올해 관심이 늘어난 흐름</strong>이지, 오늘 가장 많이 팔리는 디저트나 현재 인기 순위를 뜻하진 않아요. <a href={s.google}>구글코리아 2026 올해의 검색어</a></p>
-      <p>필리핀에서는 이미 할라야나 할로할로 같은 디저트에 쓰이던 익숙한 맛이었죠. 보라색 사진이 재료를 처음 보게 했다면, 정작 더 재밌는 건 한 잼이 빙수와 아이스크림, 다시 카페 음료로 옮겨가는 방식입니다. <a href={s.phil}>필리핀 하원 정책연구기관의 우베 자료</a> · <a href={s.kotra}>KOTRA 필리핀 현지 자료</a></p>
+      <h2>라떼로 알려지기 전에는 어떻게 먹었을까</h2>
+      <p>구글코리아에 따르면 2026년 초에는 두바이 쫀득 쿠키, 3월에는 버터떡, 4월에는 우베에 대한 검색 관심이 커졌다. <strong>검색에서 관심이 늘어난 시점</strong>을 보여 주는 자료이지, 지금의 판매 순위는 아니다. <a href={s.google}>구글코리아 2026 올해의 검색어</a></p>
+      <p>필리핀에서는 우베를 잼처럼 으깬 할라야로 먹거나, 얼음과 여러 재료를 섞는 디저트인 할로할로에 넣는다. 카페 음료에서 처음 봤다면 같은 재료를 할라야나 아이스크림으로 맛보는 것도 좋다. <a href={s.phil}>필리핀 하원 정책연구기관의 우베 자료</a> · <a href={s.kotra}>KOTRA 필리핀 현지 자료</a></p>
     </section>
     <section id="try">
-      <h2>처음이라면 라떼보다 할라야부터</h2>
+      <h2>우베가 처음이라면 할라야부터</h2>
       <div class="try-grid">
         <figure class="story-shot"><img src="/images/editorial/ube-halaya.webp" width="820" height="615" loading="lazy" alt="으깬 보라색 얌으로 만든 우베 할라야"/><figcaption>우베 할라야 · <a href={s.secondPhoto}>Obsidian Soul / Wikimedia Commons</a> · <a href={s.license}>CC0</a></figcaption></figure>
-        <div><p>재료 자체가 궁금하다면 우베 할라야를 먼저 한 입 맛보고, 음료가 궁금하다면 그다음에 라떼를 비교해 보세요. 할라야에는 우유와 당이 들어가는 경우가 있어 생재료의 맛과 같진 않지만, 커피와 섞인 음료보다 우베가 어떤 역할을 하는지 알아차리기 쉬운 순서예요. 안전이나 알레르기가 중요하면 매장에 원재료를 확인하세요.</p><p>사진만 보고 따라 하는 대신, <strong>같은 ‘우베’가 잼에서는 어떤 질감이고 아이스크림에서는 어떻게 달라지는지</strong> 비교해 보면 이 유행을 조금 다르게 읽을 수 있습니다.</p></div>
+        <div><p>우베 향과 식감이 궁금하다면 라떼보다 할라야가 좋은 출발점이다. 할라야에도 우유나 설탕이 들어갈 수 있지만, 커피를 섞은 음료보다 우베 맛을 느끼기 쉽다. 알레르기가 있다면 우유를 비롯한 원재료를 먼저 확인하자.</p><p>할라야가 너무 되직하게 느껴진다면 아이스크림으로 먹어 보는 것도 좋다. 라떼를 고를 때는 커피가 들어가는지부터 확인하자.</p></div>
       </div>
     </section>
-    <p class="next"><a href="/trend/">트렌드 기사 목록으로</a></p>
+    <p class="next"><a href="/trend/">다른 기사 보기</a></p>
   </article>
 </Layout>
 <style>
