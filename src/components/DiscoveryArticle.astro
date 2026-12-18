@@ -5,6 +5,9 @@ import { stories, type Story } from "../data/discovery";
 interface Props { story:Story }
 const { story:s } = Astro.props;
 const sources = [...new Map([...(s.videoUrl?[{label:"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
+const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com"]);
+const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
+const officialSources=sources.filter(l=>officialHosts.has(new URL(l.href).hostname)&&l.href!==directAction?.href).slice(0,2);
 const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===s.field)-Number(a.field===s.field)).slice(0,3);
 ---
 <DiscoverLayout title={s.title} description={s.summary} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex}>
@@ -18,10 +21,11 @@ const related = stories.filter(x=>x.slug!==s.slug).sort((a,b)=>Number(b.field===
   <div class="article-copy">
 
    {s.sections.map((part,i)=><section id={`part-${i+1}`}><h2>{part.heading}</h2>{part.paragraphs.map(p=><p>{p}</p>)}{part.image && <figure class="article-art section-art"><img src={part.image.src} alt={part.image.alt} width="1000" height="670" loading="lazy" decoding="async" /><figcaption>{part.image.caption}{part.image.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>}{part.table && <div class="info-table-wrap" tabindex="0" aria-label={part.heading}><table class="info-table"><thead><tr>{part.table.headers.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{part.table.rows.map(row=><tr>{row.map((cell,i)=>i===0?<th scope="row">{cell}</th>:<td>{cell}</td>)}</tr>)}</tbody></table></div>}</section>)}
-   {s.prices && <section id="where"><h2>가격과 판매처</h2><div class="price-grid">{s.prices.map(p=><div class="price-card"><a href={p.href}>{p.seller} ↗</a><b>{p.price}</b><p>{p.product}<br/>{p.unit}<br/>{p.status}</p></div>)}</div><p class="fine">가격과 품절 여부는 기사 작성일 기준 판매 페이지에서 확인했습니다. 쿠폰과 배송지에 따라 결제 금액이나 재고가 달라질 수 있습니다. 판매처 링크는 제휴 링크가 아닙니다.</p></section>}
+   {s.prices && <section id="where"><h2>가격과 판매처</h2><div class="price-grid">{s.prices.map(p=><div class="price-card"><span class="seller-label">{p.seller}</span><b>{p.price}</b><p>{p.product}<br/>{p.unit}<br/>{p.status}</p></div>)}</div><p class="fine">가격과 품절 여부는 기사 작성일 기준 판매 페이지에서 확인했습니다. 쿠폰과 배송지에 따라 결제 금액이나 재고가 달라질 수 있습니다. 판매 가격과 재고는 달라질 수 있습니다.</p></section>}
+   {directAction && <p class="official-action"><a href={directAction.href}>{directAction.label} ↗</a></p>}
    <aside class="close">{s.close}</aside>
 
-   <details class="sources"><summary>출처와 확인 범위</summary><p>{s.evidence}</p><ul>{sources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul></details>
+   <details class="sources"><summary>출처와 확인 범위</summary><p>{s.evidence}</p>{officialSources.length>0 && <ul>{officialSources.map(l=><li><a href={l.href}>{l.label} ↗</a></li>)}</ul>}<p class="source-description">참고 자료: {sources.map(l=>l.label).filter((v,i,ar)=>ar.indexOf(v)===i).join(" · ")}</p></details>
   </div>
  </main>
  <section class="wrap next" aria-labelledby="next-title"><div class="section-title"><h2 id="next-title">관련 글</h2><a href="/trend/">기사 전체 보기 ↗</a></div><div class="rail">{related.map(x=><DiscoveryCard story={x} small />)}</div></section>
