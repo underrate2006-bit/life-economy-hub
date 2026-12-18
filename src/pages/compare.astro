@@ -1,47 +1,22 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { posts } from "../data/posts";
-import { categories } from "../data/trends";
-const list = posts.filter(p => p.cat === "소비 비교");
-const intents = [
-  { en: "Buying Guide", ko: "구매형", q: "“○○ 추천”, “가격대별 ○○”, “○○ 구매 가이드”", desc: "사기 직전 검색에 답하는 글. 후보를 가격대별로 나누고, 누구에게 맞는지와 구매 전 체크 항목을 먼저 제시합니다.", slot: "카테고리별 구매 가이드 — 준비 중", href: "/posts/value-comparison-guide/" },
-  { en: "Comparison", ko: "비교형", q: "“A vs B”, “○○ 비교”, “○○ 장단점”", desc: "같은 조건으로 놓고 총비용·핵심 사양·보증을 비교합니다. 비싼 쪽이 유리한 경우와 싼 쪽으로 충분한 경우를 나눠 결론을 냅니다.", slot: "제품·브랜드 비교표 — 준비 중", href: "/posts/value-comparison-guide/" },
-  { en: "Trend", ko: "트렌드형", q: "“요즘 유행하는 ○○”, “2026 ○○ 트렌드”", desc: "새로 뜨는 취향과 소비문화를 발견해 정리합니다. 트렌드 랭킹에서 반응이 확인된 주제를 구매·비교 콘텐츠로 확장합니다.", slot: "", href: "/trend/" },
-  { en: "How-To", ko: "정보형", q: "“○○ 보는 법”, “○○ 관리법”", desc: "성분·사양·조건을 읽는 법처럼 오래 검색되는 실용 정보. 생활·세금 가이드와 같은 축으로 꾸준히 쌓습니다.", slot: "", href: "/life/" },
-  { en: "Ranking", ko: "랭킹형", q: "“이번 주 인기 ○○ TOP 10”", desc: "주간 TOP 10과 순위 변동으로 재방문을 만드는 대표 콘텐츠. 자체 선정 기준을 공개하고 예시 데이터는 예시로 표시합니다.", slot: "", href: "/trend/" },
+const tools = [
+  { href: "/posts/value-comparison-guide/", name: "가성비 비교 기준", question: "가격이 싼 쪽이 끝까지 더 쌀까?", answer: "배송비와 필수 액세서리, 소모품까지 더한 뒤 보증 조건을 비교하세요. 오래 쓰거나 소모품을 자주 바꾼다면 초기 가격만으로는 판단하기 어렵습니다." },
+  { href: "/posts/rent-vs-jeonse-checklist/", name: "전세·월세 비교 체크리스트", question: "보증금이 큰 계약과 월세가 높은 계약, 어느 쪽이 유리할까?", answer: "월세뿐 아니라 대출 이자와 보증금으로 묶이는 돈의 기회비용을 함께 봐야 합니다. 같은 거주 기간을 놓고 비교하세요." },
+  { href: "/posts/fixed-cost-calculator/", name: "월 고정비 계산기", question: "지금 요금제나 구독을 바꾸면 1년에 얼마를 아낄까?", answer: "통신·구독·보험료의 월 차이를 연간 금액으로 바꿔 비교할 수 있습니다." },
 ];
 ---
-<Layout title="소비 비교" description="가격이 아닌 총비용과 사용 목적 기준으로 비교합니다. 구매형·비교형·트렌드형 콘텐츠를 검색 의도별로 정리하는 picklog 소비 비교 허브입니다." category="소비 비교">
-<p class="lead">유행하는 것을 발견하는 데서 끝내지 않고, 실제로 살 가치가 있는지까지 판단합니다. 가격이 아닌 총비용과 사용 목적 기준으로 비교합니다.</p>
-<p class="example-note">※ 아직 제휴 링크는 없습니다. 애드센스 승인 전까지 구매 링크 자리는 비워두고, 승인 후에도 링크 근처에 제휴 고지를 명시합니다. 직접 사용하지 않은 제품은 사용 후기처럼 쓰지 않습니다.</p>
-
-<h2><span class="en">Search Intent</span>검색 의도별 콘텐츠 구조</h2>
-{intents.map((t) => (
-<div class="card">
-<span class="badge">{t.en}</span>
-<p><a href={t.href}>{t.ko} 콘텐츠</a></p>
-<p>대표 검색어: {t.q}</p>
-<p>{t.desc}</p>
-{t.slot && <p class="meta">{t.slot} (실제 가격·스펙 확인 후 발행)</p>}
-</div>
-))}
-
-<h2><span class="en">Comparison Guides</span>비교 가이드</h2>
-<div class="grid">
-{list.map(p=>(<div class="card"><span class="badge">{p.cat}</span><p><a href={p.href}>{p.title}</a></p><p>{p.desc}</p></div>))}
-</div>
-
-<h2><span class="en">By Category</span>카테고리에서 발견하기</h2>
-<p>비교할 후보는 트렌드 랭킹에서 먼저 발견합니다. 카테고리별 TOP 5와 순위 변동을 확인하세요.</p>
-<div class="grid">
-{categories.map((c) => (<div class="card"><span class="badge">{c.en}</span><p><a href={`/trend/${c.slug}/`}>{c.ko} 트렌드 TOP 5</a></p><p>{c.desc}</p></div>))}
-</div>
-
-<h2><span class="en">How We Compare</span>비교 원칙</h2>
-<div class="note"><ul>
-<li>가격은 확인일과 출처를 표시하고, 배송비·필수 액세서리·유지비까지 포함한 총비용으로 비교합니다.</li>
-<li>확인되지 않은 판매량·인기도·검색량 수치를 만들지 않습니다.</li>
-<li>협찬·제휴가 있으면 글 상단과 링크 근처에 광고임을 표시합니다.</li>
-<li>결론은 “누구에게 맞는가”로 나눕니다. 모두에게 같은 추천은 하지 않습니다.</li>
-</ul></div>
+<Layout story title="소비 비교" description="구매 전에 총비용과 사용 목적을 비교하고, 전세·월세와 반복 지출의 차이를 확인할 수 있는 PICKLOG 가이드입니다." category="소비 비교">
+  <p class="lead">살 때 내는 금액과 쓰는 동안 드는 비용은 다릅니다. 지금 고민에 맞는 가이드나 계산기부터 골라 보세요.</p>
+  <section class="compare-guides" aria-label="비교 가이드와 계산기">
+    {tools.map(guide => <article class="compare-guide">
+      <h2><a href={guide.href}>{guide.name}</a></h2>
+      <p class="compare-question">{guide.question}</p>
+      <p>{guide.answer}</p>
+    </article>)}
+  </section>
+  <p><a href="/life/">생활·세금 도구 더 보기</a></p>
 </Layout>
+<style>
+.compare-guides{display:grid;gap:14px;margin:24px 0 30px}.compare-guide{padding:clamp(16px,3vw,27px);border:1px solid #e3e5ef;border-radius:14px;background:#f9f9ff}.compare-guide h2{margin:0 0 8px;font-size:clamp(20px,4vw,28px);word-break:keep-all}.compare-guide a{color:#2737c7;text-underline-offset:3px}.compare-guide p{margin:7px 0 0}.compare-question{font-weight:750;word-break:keep-all}
+</style>
