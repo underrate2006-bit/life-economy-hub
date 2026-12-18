@@ -16,6 +16,8 @@ const siteName = "picklog";
 <meta property="og:site_name" content={siteName} />
 <meta property="og:url" content={Astro.url.href} />
 <meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
 <meta name="robots" content="index,follow" />
 <script type="application/ld+json" set:html={JSON.stringify({"@context":"https://schema.org","@type":"Article","headline":title,"description":description,"inLanguage":"ko-KR","publisher":{"@type":"Organization","name":siteName}})} />
 <link rel="canonical" href={Astro.url.href} />
