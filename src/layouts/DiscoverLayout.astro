@@ -1,0 +1,49 @@
+---
+import "../styles/sns-discover.css";
+import { kanchoHopang as k } from "../data/kancho-hopang";
+const { title, description, article = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
+const image = new URL(k.image, canonical).href;
+const schema = article ? {
+  "@context": "https://schema.org", "@type": "Article", headline: title,
+  description, image, datePublished: k.date, mainEntityOfPage: canonical,
+  author: { "@type": "Organization", name: "PICKLOG", url: new URL("/", canonical).href },
+  publisher: { "@type": "Organization", name: "PICKLOG" }, inLanguage: "ko-KR"
+} : {
+  "@context": "https://schema.org", "@type": "WebSite", name: "PICKLOG",
+  description, url: canonical, inLanguage: "ko-KR"
+};
+---
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff9ee">
+  <title>{title} | PICKLOG</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="alternate" type="application/rss+xml" title="PICKLOG RSS" href="/rss.xml">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="PICKLOG">
+  <meta property="og:type" content={article ? "article" : "website"}>
+  <meta property="og:image" content={image}>
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <header class="mast"><div class="wrap top">
+    <a class="logo" aria-label="픽로그 홈" href="/">PICKLOG<b>.</b></a>
+    <nav aria-label="주 메뉴"><a href="/#discover">발견</a><a href={k.href + "#where"}>구매처</a></nav>
+  </div></header>
+  <slot />
+  <footer class="footer"><div class="wrap">
+    <nav aria-label="하단 링크"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">면책</a></nav>
+    <p>이 글의 상품 링크는 제휴 링크가 아닙니다.</p>
+  </div></footer>
+</body>
+</html>

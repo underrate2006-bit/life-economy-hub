@@ -1,118 +1,26 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import { culinaryFeature as c } from "../data/culinary-feature";
-import "../styles/pop-edition.css";
-const winterSauna = "https://hangang.seoul.go.kr/www/eventMng/detail.do?evntSn=497&mid=538&srchType=list";
-const saunaReel = "https://www.instagram.com/reel/Df3oopphW-w/";
-const season = "https://news.seoul.go.kr/culture/archives/535603";
-const officialInstagram = "https://www.instagram.com/seoulwinterfestival/";
-const photos = {
-  village: { image: "/images/editorial/han.webp", alt: "뚝섬 한강공원의 밤과 강 건너 불빛", label: "뚝섬 야경 자료 사진 · 사우나 현장 아님", source: "https://commons.wikimedia.org/wiki/File:Han_river_park_night_view.jpg", credit: "Liziyuan0216", license: "https://creativecommons.org/licenses/by-sa/4.0/" },
-  facade: { image: "/images/editorial/street.webp", alt: "불이 켜진 서울 야간 거리를 지나는 사람", label: "서울 거리 자료 사진 · DDP 공연 아님", source: "https://unsplash.com/photos/person-walking-past-shop-in-seoul-r9xMKtz1Ha0", credit: "Vincent Yap / Unsplash", license: "https://unsplash.com/license" },
-  river: { image: "/images/editorial/lantern.webp", alt: "청계천을 밝힌 서울빛초롱축제의 등불", label: "2012년 서울빛초롱축제 자료 사진", source: "https://commons.wikimedia.org/wiki/File:Seoul_Lantern_Festival_2012.jpg", credit: "Bohyunlee", license: "https://creativecommons.org/licenses/by-sa/3.0/" },
-};
-const scenes = [
-  { num: "01", style: "village", area: "뚝섬", tag: "쉼", title: "한강에서 사우나를 하는 밤", event: "한강 나이트 사우나", lens: "한강에서 더 많이 구경하는 대신 잠깐 멈춰 쉬는 프로그램입니다. 참가 가능 여부와 운영 회차는 공식 안내에서 확인하세요.", source: winterSauna, social: saunaReel },
-  { num: "02", style: "facade", area: "동대문", tag: "움직이는 빛", title: "건물이 스크린이 되는 순간", event: "서울라이트 DDP 겨울", lens: "건물 전체를 한 컷에 담는 대신 한 지점에 멈춰 보세요. 같은 표면이 몇 초 사이 전혀 다른 풍경이 되는 게 포인트입니다.", source: "https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=452", social: "https://www.instagram.com/seoullight_ddp/" },
-  { num: "03", style: "river", area: "청계천", tag: "걷는 빛", title: "사진 한 장보다 남는 산책", event: "서울빛초롱축제", lens: "빛 조형물만 가까이 찍으면 비슷해져요. 물 위 반사와 지나가는 사람을 함께 보면, 조형물 전시가 아니라 한 장면의 이야기로 보입니다.", source: "https://sto.or.kr/press/16891_/16891", social: officialInstagram },
-] as const;
+import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 ---
-<Layout bare ogImagePath="/images/editorial/pop-umbrellas.webp" title="트렌드 큐레이션" description="인터넷 문화와 일상의 새로운 장면을 원본과 함께 읽는 PICKLOG 트렌드 큐레이션.">
-  <div class="curator">
-    <div class="pop-edition">
-      <div class="pop-top"><span>트렌드 큐레이션</span><a href="/trend/">기사 전체 보기</a></div>
-      <section class="pop-hero" aria-labelledby="cover-title">
-        <div class="pop-intro">
-          <p class="pop-kicker">시즌 가이드</p>
-          <h1 id="cover-title">연말 서울,<br/>밤에 갈 만한 곳</h1>
-          <p>청계천에서는 등불을 따라 걷고, 동대문에서는 DDP 외벽을 채우는 빛을 봐요. 뚝섬에는 한강을 보며 즐기는 사우나도 있습니다.</p>
-          <a class="pop-button" href="#discover">서울 겨울밤 가이드 보기</a>
-        </div>
-        <figure class="pop-story-art">
-          <a href="#discover" aria-label="서울 겨울밤 가이드"><img src="/images/editorial/pop-umbrellas.webp" alt="알록달록한 서울 상점 앞 우산을 쓴 사람들" width="1060" height="731" fetchpriority="high"></a>
-          <figcaption>서울 거리 자료 사진 · <a href="https://commons.wikimedia.org/wiki/File:Umbrellas_outside_a_colorful_shop_in_Seoul_(55621713301).jpg">Sergiy Galyonkin</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · 크기 조정</figcaption>
-        </figure>
-      </section>
-      <div class="pop-rail">
-        <article class="pop-rail-note"><div><p>새 글 · 예능</p><h2><a href={c.href}>{c.title}</a></h2><p>{c.deck}</p></div><figure><a href={c.href} aria-label={c.title}><img src={c.image} alt={c.alt} width="1060" height="596" loading="lazy"></a></figure></article>
-        <div class="pop-rail-links"><p>더 읽기</p><a href="/trend/">트렌드 기사 목록</a><a href="/life/">생활·세금 도구</a></div>
-      </div>
-    </div>
-    <section class="editorial-spread" id="discover" aria-labelledby="discover-title">
-      <div class="section-head">
-        <div><p class="eyebrow">연말 특집 · 서울</p><h2 id="discover-title">청계천·동대문·뚝섬, 어디로 갈까?</h2></div>
-        <p>예약 없이 볼 곳은 동대문과 청계천. 한강 사우나는 출발 전에 신청 안내를 확인하세요.</p>
-      </div>
-      <div class="scenes">
-        {scenes.map(scene => (
-          <article class="scene">
-            <figure class:list={["scene-visual", scene.style]}>
-              <img src={photos[scene.style].image} alt={photos[scene.style].alt} loading="lazy" decoding="async" />
-              <figcaption>{photos[scene.style].label} · <a href={photos[scene.style].source}>{photos[scene.style].credit}</a> · <a href={photos[scene.style].license}>라이선스</a> · 크기 및 표시 영역 조정</figcaption>
-            </figure>
-            <div class="scene-copy">
-              <p class="eyebrow">{scene.area} · {scene.tag}</p>
-              <h3>{scene.title}</h3>
-              <p class="event-name">{scene.event}</p>
-              <p>{scene.lens}</p>
-              <div class="source-links"><a href={scene.source}>주최 측 안내 ↗</a><a href={scene.social}>{scene.social === saunaReel ? "공식 릴스 ↗" : "공식 소셜 ↗"}</a>{scene.social === saunaReel && <a href="https://www.winterfestival.co.kr/event-news-view?idx=21">예약 결과 근거 ↗</a>}</div>
-            </div>
-          </article>
-        ))}
-      </div>
-      <p class="evidence">출처: <a href={season}>서울시 공식 행사 안내</a>와 각 주최 측의 공개 정보. 운영 시간·예약은 방문 전 원문에서 확인하세요.</p>
-    </section>
-
-    <p class="utility"><a href="/trend/">트렌드 기사 모아보기 ↗</a><a href="/life/">생활·세금 도구 ↗</a><a href="/compare/">소비 비교 ↗</a></p>
-  </div>
-
-  <style>
-    :global(body:has(.curator)),:global(html:has(.curator)){background:#fff!important}
-    :global(body:has(.curator) header){background:#fff;border-bottom:1px solid #ececec}
-    :global(body:has(.curator) .logo span){color:#17191c}
-    :global(body:has(.curator) header nav a){font-weight:650;font-size:12px;color:#404349}
-    .curator{--c-ink:#151719;--c-muted:#53585f;--c-line:#e5e7e9;--c-accent:#204bbe;color:var(--c-ink);padding:0 0 66px}
-    .edition{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 0 12px;font-size:12px;font-weight:700;color:var(--c-muted)}
-    .edition time{font-variant-numeric:tabular-nums;font-weight:550}
-    .cover{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:0 0 46px}
-    .cover-art{margin:0;min-width:0}
-    .cover-photo{position:relative;background:#202630;aspect-ratio:4 / 3;border-radius:12px;overflow:hidden}
-    .cover-photo img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 57%}
-    .cover-art figcaption,.scene-visual figcaption{font-size:11px;line-height:1.5;margin-top:6px;color:var(--c-muted);overflow-wrap:anywhere}
-    .cover-copy{display:flex;flex-direction:column;justify-content:center;padding:9px 0 0;min-width:0}
-    .eyebrow{font-size:12px;font-weight:760;letter-spacing:.01em;margin:0 0 10px;color:var(--c-muted)}
-    .cover-copy .eyebrow{color:var(--c-accent)}
-    .cover h1{margin:0;font-size:clamp(34px,8.7vw,57px);font-weight:820;line-height:1.09;letter-spacing:-.063em;word-break:keep-all}
-    .cover-copy>p:not(.eyebrow){max-width:335px;color:var(--c-muted);font-size:15px;line-height:1.65;margin:13px 0 16px;word-break:keep-all}
-    .curator a{color:inherit;text-underline-offset:3px}
-    .cover .cover-cta{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;color:var(--c-accent);padding:4px 0;font-weight:800;font-size:14px;text-decoration:none;border-bottom:1px solid currentColor}
-    .cover-cta span{font-size:16px}
-    .curator a:focus-visible{outline:2px solid var(--c-accent);outline-offset:4px}
-    .latest-story{margin:0 0 28px;border-block:1px solid var(--c-line);padding:15px 0}
-    .latest-story>a{display:grid;grid-template-columns:clamp(84px,19vw,165px) minmax(0,1fr) auto;gap:clamp(9px,2.7vw,25px);align-items:center;text-decoration:none}
-    .latest-story img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:9px}
-    .curator .latest-story h2{font-size:clamp(18px,3.5vw,28px);line-height:1.2}
-    .latest-story p{margin:4px 0;color:var(--c-muted);font-size:12px}
-    .latest-story span{font-size:18px;color:var(--c-accent);padding:0 4px}
-    .editorial-spread{scroll-margin-top:60px;border-top:1px solid var(--c-line);padding:23px 0 24px}
-    .section-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:23px}
-    .curator h2{font-size:clamp(28px,5vw,46px);font-weight:830;letter-spacing:-.06em;line-height:1.08;margin:0;word-break:keep-all}
-    .section-head>p{font-size:14px;color:var(--c-muted);max-width:295px;margin:0}
-    .scenes{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
-    .scene{min-width:0;border-bottom:1px solid var(--c-line);display:flex;flex-direction:column}
-    .scene-visual{margin:0;display:flex;min-width:0;flex-direction:column}
-    .scene-visual img{display:block;width:100%;height:auto;object-fit:cover;object-position:center;aspect-ratio:5/3;border-radius:10px;background:#23262a}
-    .scene-visual.facade img{aspect-ratio:2.05}
-    .scene-visual.river img{aspect-ratio:1.65}
-    .scene-copy{padding:13px 0 15px;flex:1;display:flex;flex-direction:column}
-    .scene-copy h3{margin:0;font-size:clamp(24px,3vw,34px);font-weight:820;line-height:1.16;letter-spacing:-.06em;word-break:keep-all}
-    .scene-copy p{line-height:1.65;font-size:14px}.scene-copy .event-name{font-size:12px;color:var(--c-muted);margin:5px 0 0;font-weight:700}
-    .source-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;font-weight:700}
-    .evidence,.utility{font-size:13px;color:var(--c-muted);line-height:1.55;margin:18px 0 0}
-    .desk{background:#f6f7f8;padding:clamp(17px,4vw,33px);margin:16px 0;display:grid;gap:6px;border-radius:12px}
-    .desk .eyebrow,.desk p{margin:0}.curator .desk h2{font-size:clamp(22px,3.5vw,34px);margin-bottom:9px}.desk p{font-size:14px;max-width:60ch}
-    .utility{display:flex;gap:15px;flex-wrap:wrap}
-    @media(min-width:740px){.scenes{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:26px 32px;align-items:start}.scene:first-child{grid-row:span 2}.scene:first-child .scene-visual img{aspect-ratio:1.02}.scene:nth-child(2){margin-top:22px}.desk{grid-template-columns:135px 1fr}}
-    @media(min-width:900px){.cover{grid-template-columns:minmax(0,1.58fr) minmax(0,1fr);align-items:center;gap:clamp(25px,3.7vw,57px);margin-bottom:57px}.cover-photo{aspect-ratio:1.22}.cover-copy{padding:0 0 20px}.cover h1{font-size:clamp(42px,4.4vw,62px)}}
-  </style>
-</Layout>
+<DiscoverLayout title="영상에서 본 것, 이름부터" description="릴스와 쇼츠에서 본 것의 이름, 가격, 파는 곳. 영상 밖에서 발견하는 다음 트렌드, PICKLOG.">
+<main class="wrap" id="main">
+<section class="mastcopy">
+<p class="eyebrow">겨울 간식</p>
+<h1>영상에서 본 그 간식</h1></section>
+<article class="cover">
+<figure><a href="/trend/food/kancho-hopang/" class="photo-link" aria-label="칸쵸 초코호빵 기사 열기"><img src="/images/editorial/winter-bun.webp" alt="반으로 가른 초코 커스터드 호빵 자료 사진. 칸쵸 제품 사진이 아니다." width="728" height="559" fetchpriority="high"></a><span class="tag">초코호빵 자료 사진</span><figcaption>자료 사진, 칸쵸 제품 아님 · <a href="https://commons.wikimedia.org/wiki/File:Chocolate_custard_hoppang.jpg">꿀팁걸</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+<div class="cover-copy">
+<p class="eyebrow">쇼츠에서 본 것 · 12월 18일 확인</p>
+<h2>이름 찍힌 호빵,<br>칸쵸 초코호빵 맞아요?</h2>
+<p>쇼츠 속 이름 찍힌 호빵은 칸쵸 초코나 옥수수예요. 단팥·피자와는 포장에서 구분할 수 있어요.</p><a class="solid" href="/trend/food/kancho-hopang/">제품 이름과 파는 곳 보기</a></div></article>
+<section class="discovery" id="discover" aria-labelledby="nexttitle">
+<h2 id="nexttitle">이어서 발견</h2>
+<div class="next-grid">
+<article class="tile">
+<p class="eyebrow">같은 이름 찾기</p>
+<h3><a href="/trend/food/kancho-hopang/#flavors">초코 말고 옥수수에도 이름이 있을까?</a></h3>
+<p>이름이 찍힌 맛과 기존 호빵을 포장에서 구분하는 법.</p></article>
+<article class="tile">
+<p class="eyebrow">다른 겨울 간식</p>
+<h3><a href="https://www.etoday.co.kr/news/view/2660235">성심당 딸기시루, 작은 사이즈는 언제 나올까?</a></h3>
+<p>12월 21일 막내, 23일 2.3kg. 2.3kg 제품은 케익부띠끄 본점 한정.</p></article></div><p class="more"><a href="/trend/">전체 발견 글 보기</a></p></section></main>
+</DiscoverLayout>
