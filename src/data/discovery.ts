@@ -1,3 +1,4 @@
+import campus from './discover/campus.json';
 import toast from './discover/toast.json';
 import vacuum from './discover/vacuum.json';
 import towel from './discover/towel.json';
@@ -24,11 +25,11 @@ type Section = { checklist?:string[]; image?:{src:string;alt:string;caption:stri
 export type Story = {
  evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; date:string; read:string; image:string; alt:string;
- caption:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean;
+ caption:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean; videoLabel?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [toast,kancho,cake,extra,lantern,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [toast,campus,kancho,cake,extra,lantern,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));

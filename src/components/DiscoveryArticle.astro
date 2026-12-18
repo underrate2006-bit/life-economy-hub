@@ -4,10 +4,10 @@ import DiscoveryCard from "./DiscoveryCard.astro";
 import { stories, topics, type Story } from "../data/discovery";
 interface Props { story:Story }
 const { story:s } = Astro.props;
-const sources = [...new Map([...(s.videoUrl?[{label:"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
+const sources = [...new Map([...(s.videoUrl?[{label:s.videoLabel??"원본 영상",href:s.videoUrl}]:[]),...s.sources,...s.sections.flatMap(p=>p.links??[])].map(l=>[l.href,l])).values()];
 const officialHosts = new Set(["partnerlounge.kakaostyle.com","sungsimdang.co.kr","www.seoul284.org","seoul284.org","www.kcdf.or.kr","www.gentlemonster.com","www.samsung.com","about.netflix.com","inpeace.online","sansatemple.com","bps.dti.gov.ph","i.fnri.dost.gov.ph","dream.kotra.or.kr","blog.google","m.lottesweetmall.com","news.seoul.go.kr","sto.or.kr","www.sto.or.kr","daiso.co.kr","www.korea.kr","ai4all.go.kr","bis.pohang.go.kr","trend.smithlab.co.kr","www.armstextile.com","www.kca.go.kr"]);
 const directAction = s.slug==="gentle-monster-ai-glasses-demo" ? {label:"공식 체험 예약 확인",href:"https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"} : s.slug==="seoul284-christmas-market" ? {label:"공식 행사 안내 확인",href:"https://www.seoul284.org/program/view/category/320/state/5/menu/332?idx=381&searchField=all&searchText=&thisPage=1"} : undefined;
-const editorialReferenceHosts:Record<string,string[]> = {"isaac-toast-lee-soon-chae-game":["isaac-toast.co.kr","game.donga.com","www.chosun.com","www.youtube.com"],"seven-eleven-hello-kitty-tiramisu":["www.instagram.com","www.yna.co.kr"],"winter-leg-warmer-styling":["www.cosmopolitan.co.kr"]};
+const editorialReferenceHosts:Record<string,string[]> = {"korea-university-campus-dating-show-anam":["www.youtube.com","www.careet.net","kurve.gg"],"isaac-toast-lee-soon-chae-game":["isaac-toast.co.kr","game.donga.com","www.chosun.com","www.youtube.com"],"seven-eleven-hello-kitty-tiramisu":["www.instagram.com","www.yna.co.kr"],"winter-leg-warmer-styling":["www.cosmopolitan.co.kr"]};
 const officialSources=sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||editorialReferenceHosts[s.slug]?.includes(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,s.videoFeature?5:3);
 const nextPick=stories.find(x=>x.slug===s.nextPick?.slug);
 const highlight=(paragraph:string)=>{
@@ -26,7 +26,7 @@ const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.n
   <p class="lede">{highlight(s.summary).map(t=>t.strong?<strong>{t.text}</strong>:t.text)}</p>
   <dl class="facts">{s.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
   <figure class="article-art"><img src={s.image} alt={s.alt} width="1000" height="670" fetchpriority="high" /><figcaption>{s.caption}{s.credits?.map(c=><> · <a href={c.href}>{c.label}</a></>)}</figcaption></figure>
-  {s.videoFeature && s.videoUrl && <p class="official-action"><a href={s.videoUrl}>원본 영상 보기 ↗</a></p>}
+  {s.videoFeature && s.videoUrl && <p class="official-action"><a href={s.videoUrl}>{s.videoLabel??"원본 영상 보기"} ↗</a></p>}
   {s.noindex && <p class="review-status">편집 검토 중인 글입니다.</p>}
   <div class="article-copy">
    <details class="article-toc"><summary>궁금한 내용 바로 보기</summary><ol>{s.sections.map((p,i)=><li><a href={`#part-${i+1}`}>{p.heading}</a></li>)}</ol></details>
