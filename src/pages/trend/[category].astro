@@ -1,17 +1,18 @@
 ---
-import Layout from "../../layouts/Layout.astro";
-import { culinaryFeature as c } from "../../data/culinary-feature";
-import { quietFeature as f } from "../../data/quiet-feature";
+import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
+import DiscoveryCard from "../../components/DiscoveryCard.astro";
+import { stories, fields } from "../../data/discovery";
 export function getStaticPaths() {
-  const cats={beauty:"뷰티",fashion:"패션",living:"생활",food:"음식",tech:"테크",experience:"공간·체험"} as const;
-  return Object.entries(cats).map(([slug,name]) => ({params:{category:slug},props:{slug,name}}));
+ const cats={beauty:"뷰티",fashion:"스타일",living:"생활",food:"먹거리",tech:"테크",experience:"가볼 곳"};
+ return Object.entries(cats).map(([slug,name])=>({params:{category:slug},props:{slug,name}}));
 }
-const { slug, name } = Astro.props;
-const hasStory = slug === "experience" || slug === "tech" || slug === "food";
+const { slug,name } = Astro.props;
+const results=stories.filter(s=>s.field===slug);
 ---
-<Layout story title={`${name} 트렌드 읽기`} description={`PICKLOG의 ${name} 트렌드 기사와 특집을 모았습니다.`} noindex={!hasStory}>
-    {slug === "tech" && <section><h2><a href={f.href}>{f.title}</a></h2><p>{f.description}</p></section>}
-  {slug === "food" && <section><h2><a href={c.href}>{c.title}</a></h2><p>{c.deck}</p></section>}
-  {!hasStory && <p>아직 이 분야에서 검증을 마친 글은 없습니다.</p>}
-  <p><a href="/trend/">트렌드 기사 전체 보기</a></p>
-</Layout>
+<DiscoverLayout title={`${name} 트렌드`} description={`PICKLOG가 확인한 ${name} 글과 가이드`} active={slug} image={results[0]?.image}>
+ {!results.length && <meta name="robots" slot="head" content="noindex,follow" />}
+ <main class="wrap archive" id="main"><p class="bread"><a href="/trend/">전체 발견 글</a></p><h1>{name}<span>.</span></h1>
+ {results.length ? <div class="rail">{results.map(s=><DiscoveryCard story={s}/>)}</div> :
+  <section class="archive-group"><h2>지금 읽을 수 있는 글</h2><nav class="field-nav" aria-label="다른 분야">{fields.map(f=><a href={`/trend/#${f.id}`}>{f.label} ↗</a>)}</nav></section>}
+ </main>
+</DiscoverLayout>

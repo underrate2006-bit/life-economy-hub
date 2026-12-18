@@ -1,0 +1,93 @@
+{
+  "slug": "gentle-monster-ai-glasses-demo",
+  "href": "/trend/read/gentle-monster-ai-glasses-demo/",
+  "field": "tech",
+  "category": "테크",
+  "kicker": "안경 체험",
+  "title": "젠틀몬스터 AI 안경 체험: 성수와 하남에서 뭐가 다를까?",
+  "short": "AI 안경, 성수랑 하남 체험이 왜 다를까?",
+  "summary": "직접 써보고 싶다면 매장 이름보다 체험 유형을 먼저 보자. 성수 하우스 노웨어는 여러 공간을 이동하는 몰입형, 스타필드 하남은 태블릿으로 주요 기능을 살펴보는 디지털 체험이다.",
+  "date": "2026-12-18",
+  "read": "4분 읽기",
+  "image": "/images/editorial/smart-glasses-editorial.svg",
+  "alt": "안경과 태블릿 화면을 결합한 설명용 그림",
+  "caption": "PICKLOG 일러스트. 실제 제품이나 매장 사진이 아니다.",
+  "facts": [
+    {
+      "label": "국내 공식 시작가",
+      "value": "클리어 렌즈 기준 65만 원"
+    },
+    {
+      "label": "체험 유형",
+      "value": "성수 몰입형 · 하남 디지털형"
+    }
+  ],
+  "sections": [
+    {
+      "heading": "성수는 걸어보고, 하남은 화면으로 기능을 본다",
+      "paragraphs": [
+        "성동구 뚝섬로 433 하우스 노웨어에서는 안내를 받으며 일상 속 사용 상황을 여러 공간에서 둘러본다. 하남시 미사대로 750 스타필드 하남 1층은 직원 안내에 따라 태블릿에 구현한 시나리오로 기능을 살핀다. 내 스마트폰을 연결해 볼 수 있는지는 두 곳 모두 예약 안내가 보장하지 않는다."
+      ],
+      "links": [
+        {
+          "label": "젠틀몬스터 국내 체험 예약",
+          "href": "https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"
+        }
+      ]
+    },
+    {
+      "heading": "체험을 잡아도 재고는 따로 확인한다",
+      "paragraphs": [
+        "공식 안내에서는 당일 빈 시간이 있을 때 예약 없이도 체험할 수 있다고 한다. 다만 체험 예약과 원하는 모델의 재고는 다르다. 국내 공식 시작가는 클리어 렌즈 기준 65만 원으로, 렌즈나 색상에 따라 가격이 바뀐다."
+      ],
+      "links": [
+        {
+          "label": "젠틀몬스터 공식 제품·호환 목록",
+          "href": "https://www.gentlemonster.com/kr/ko/intelligent-eyewear/overview"
+        }
+      ]
+    },
+    {
+      "heading": "안경 쓰기 전에 폰부터 확인한다",
+      "paragraphs": [
+        "공식 호환표에는 One UI 9.0 이상을 지원하는 일부 갤럭시 계열, 픽셀 7 시리즈 이상, 아이폰 13 이상(메모리 6GB 이상) 등이 안내돼 있다. 기종 이름만 보고 판단하지 말고 내 모델과 운영체제를 호환표에서 함께 확인하자. 촬영이나 번역이 목적이라면 체험 중 필요한 기능 하나를 직접 질문하는 편이 낫다."
+      ],
+      "links": [
+        {
+          "label": "젠틀몬스터 공식 제품·호환 목록",
+          "href": "https://www.gentlemonster.com/kr/ko/intelligent-eyewear/overview"
+        },
+        {
+          "label": "삼성 국내 출시 발표",
+          "href": "https://www.samsung.com/sec/business/insights/news/news_261116_02/"
+        }
+      ]
+    }
+  ],
+  "evidence": "삼성의 공식 영상과 독립 제작자의 사용 영상을 각각 확인했다. 독립 영상에는 제휴 표기가 있어 성능 검증 근거로 쓰지 않았다. 국내 검색량·판매량과 매장별 체험 잔여 인원은 확인되지 않았다.",
+  "sources": [
+    {
+      "label": "젠틀몬스터 국내 체험 예약",
+      "href": "https://www.gentlemonster.com/kr/ko/intelligent-eyewear/book-a-demo"
+    },
+    {
+      "label": "젠틀몬스터 공식 제품·호환 목록",
+      "href": "https://www.gentlemonster.com/kr/ko/intelligent-eyewear/overview"
+    },
+    {
+      "label": "삼성 국내 출시 발표",
+      "href": "https://www.samsung.com/sec/business/insights/news/news_261116_02/"
+    },
+    {
+      "label": "삼성 유튜브 제품 영상",
+      "href": "https://www.youtube.com/watch?v=hfxDbhBuBLA"
+    },
+    {
+      "label": "GregglesTV 사용 영상(제휴 표기)",
+      "href": "https://www.youtube.com/watch?v=F2SdxG1A76A"
+    }
+  ],
+  "close": "성수냐 하남이냐보다 중요한 건 내 휴대폰에 연결되는지, 내가 실제로 쓸 기능을 체험할 수 있는지다.",
+  "video": "hfxDbhBuBLA",
+  "videoUrl": "https://www.youtube.com/watch?v=hfxDbhBuBLA"
+}

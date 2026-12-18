@@ -1,26 +1,21 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
+import DiscoveryCard from "../components/DiscoveryCard.astro";
+import { stories, trendReport as t } from "../data/discovery";
+const [lead,...others]=stories;
 ---
-<DiscoverLayout title="영상에서 본 것, 이름부터" description="릴스와 쇼츠에서 본 것의 이름, 가격, 파는 곳. 영상 밖에서 발견하는 다음 트렌드, PICKLOG.">
-<main class="wrap" id="main">
-<section class="mastcopy">
-<p class="eyebrow">겨울 간식</p>
-<h1>영상에서 본 그 간식</h1></section>
-<article class="cover">
-<figure><a href="/trend/food/kancho-hopang/" class="photo-link" aria-label="칸쵸 초코호빵 기사 열기"><img src="/images/editorial/winter-bun.webp" alt="반으로 가른 초코 커스터드 호빵 자료 사진. 칸쵸 제품 사진이 아니다." width="728" height="559" fetchpriority="high"></a><span class="tag">초코호빵 자료 사진</span><figcaption>자료 사진, 칸쵸 제품 아님 · <a href="https://commons.wikimedia.org/wiki/File:Chocolate_custard_hoppang.jpg">꿀팁걸</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
-<div class="cover-copy">
-<p class="eyebrow">쇼츠에서 본 것 · 12월 18일 확인</p>
-<h2>이름 찍힌 호빵,<br>칸쵸 초코호빵 맞아요?</h2>
-<p>쇼츠 속 이름 찍힌 호빵은 칸쵸 초코나 옥수수예요. 단팥·피자와는 포장에서 구분할 수 있어요.</p><a class="solid" href="/trend/food/kancho-hopang/">제품 이름과 파는 곳 보기</a></div></article>
-<section class="discovery" id="discover" aria-labelledby="nexttitle">
-<h2 id="nexttitle">이어서 발견</h2>
-<div class="next-grid">
-<article class="tile">
-<p class="eyebrow">같은 이름 찾기</p>
-<h3><a href="/trend/food/kancho-hopang/#flavors">초코 말고 옥수수에도 이름이 있을까?</a></h3>
-<p>이름이 찍힌 맛과 기존 호빵을 포장에서 구분하는 법.</p></article>
-<article class="tile">
-<p class="eyebrow">다른 겨울 간식</p>
-<h3><a href="https://www.etoday.co.kr/news/view/2660235">성심당 딸기시루, 작은 사이즈는 언제 나올까?</a></h3>
-<p>12월 21일 막내, 23일 2.3kg. 2.3kg 제품은 케익부띠끄 본점 한정.</p></article></div><p class="more"><a href="/trend/">전체 발견 글 보기</a></p></section></main>
+<DiscoverLayout title="트렌드 큐레이션" description="요즘 피드에 자꾸 뜨는 것. 먹거리, 스타일, 가볼 곳을 확인하고 다음 트렌드를 발견하는 PICKLOG." image={lead.image} imageAlt={lead.alt}>
+ <main id="main" class="wrap home">
+  <section class="home-intro" aria-label="픽로그 소개">
+   <div><p class="eyebrow edition">THE DISCOVERY EDIT <span>01</span></p><h1>트렌드<br/>큐레이션<span>.</span></h1><p class="intro-deck">피드에서 스쳐 간 것, 알고 보면 더 재밌어요.</p></div>
+   <a href="/trend/" class="all-pill"><span>전체 글 둘러보기</span><b aria-hidden="true">↗</b></a>
+  </section>
+  <section class="signal" aria-labelledby="signal-title">
+   <div class="signal-top"><div><h2 id="signal-title">이번 주 검색 신호</h2><p>지그재그 상품 검색량 상승률 · 공개된 4개 예시 내 순서</p></div><a href={t.source}><time datetime={t.date}>12.15 발표</time> · 출처 ↗</a></div>
+   <ol>{t.rows.map(row=><li><b>{row.label}</b><span>+{row.value}%</span></li>)}</ol>
+  </section>
+  <section id="discover" aria-labelledby="feed" class="feed"><div class="section-title"><h2 id="feed">이번 주 발견</h2><a href="/trend/">분야별 탐색 ↗</a></div>
+   <div class="home-grid"><DiscoveryCard story={lead} lead /><div class="home-side">{others.map(s=><DiscoveryCard story={s} small />)}</div></div>
+  </section>
+ </main>
 </DiscoverLayout>

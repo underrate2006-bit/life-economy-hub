@@ -1,0 +1,7 @@
+---
+import DiscoveryArticle from "../../../components/DiscoveryArticle.astro";
+import { stories } from "../../../data/discovery";
+export function getStaticPaths() { return stories.filter(s=>s.href.startsWith('/trend/read/')).map(story=>({params:{slug:story.slug},props:{story}})); }
+const { story } = Astro.props;
+---
+<DiscoveryArticle story={story} />
