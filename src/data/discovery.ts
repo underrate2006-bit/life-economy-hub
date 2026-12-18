@@ -18,8 +18,8 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [fashion,cake,extra,kancho,city,culinary,inpeace];
-export const allStories:Story[] = [...stories,ube,meringue];
+export const stories:Story[] = [fashion,cake,extra,kancho,city];
+export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
 export const trendReport = {
