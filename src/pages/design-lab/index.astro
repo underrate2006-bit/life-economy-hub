@@ -6,7 +6,7 @@ const city = [
 ];
 const cover=city[1];
 const official="https://news.seoul.go.kr/culture/archives/535603";
-const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{id:"b",name:"나이트 스크린",desc:"몰입형 풀커버"},{id:"c",name:"인덱스",desc:"빠르게 훑는 정보형"}];
+const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{id:"b",name:"나이트 스크린",desc:"몰입형 풀커버"},{id:"c",name:"인덱스",desc:"빠르게 훑는 정보형"},{id:"d",name:"인덱스 나이트",desc:"인덱스 팔레트와 나이트 배열"}];
 ---
 <!doctype html>
 <html lang="ko">
@@ -25,7 +25,7 @@ const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{
     </div>
   </header>
   <main>
-    {dirs.map((dir,i)=><section class={`panel theme-${dir.id}`} role="tabpanel" id={`panel-${dir.id}`} aria-labelledby={`tab-${dir.id}`} tabindex="0" hidden={i!==0}>
+    {dirs.map((dir,i)=><section class={`panel theme-${dir.id}${dir.id==="d"?" theme-b":""}`} role="tabpanel" id={`panel-${dir.id}`} aria-labelledby={`tab-${dir.id}`} tabindex="0" hidden={i!==0}>
       <div class="site-nav"><span class="logo">PICKLOG<span>.</span></span><div><a href={`#feature-${dir.id}`}>이번 호</a><a href={`#list-${dir.id}`}>세 장소</a><a class="nav-source" href={official}>공식 일정</a></div></div>
       <div class="feature" id={`feature-${dir.id}`}>
         <div class="feature-copy">
@@ -75,6 +75,20 @@ const dirs=[{id:"a",name:"에디터스 픽",desc:"여백과 비대칭 사진"},{
     @media(min-width:690px){.entries{grid-template-columns:repeat(3,minmax(0,1fr))}.theme-a .feature{grid-template-columns:minmax(0,.95fr) minmax(0,1.22fr);gap:clamp(18px,4vw,64px);padding-block:36px 55px}.theme-a .feature-photo{grid-row:auto}.theme-a .feature-photo img{aspect-ratio:1.12}.theme-a .entries{grid-template-columns:minmax(0,1.44fr) minmax(0,1fr);align-items:start}.theme-a .entries article:first-child{grid-row:span 2}.theme-a .entries article:first-child img{aspect-ratio:1.05}.theme-a .entries article:not(:first-child) img{aspect-ratio:2}.theme-b .feature{min-height:590px}.theme-c .feature{grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr)}.theme-c .quick{grid-column:1/-1;grid-template-columns:1fr 1fr 1fr 1fr;align-items:center}.theme-c .quick a{border-top:0;border-left:1px solid var(--line)}.theme-c .quick small{display:block;width:auto}.theme-c .entries{grid-template-columns:1fr}.theme-c .entries article{grid-template-columns:160px 1fr}.theme-c .entries article img{aspect-ratio:2/1}}
     @media(max-width:620px){.switch-inner{align-items:flex-start;flex-direction:column;gap:6px}.tabs{width:100%}.tabs button{flex:1;text-align:center;padding-inline:5px}.switch-title small{font-size:11px}.site-nav>div{gap:10px;font-size:13px}.site-nav{min-height:52px}.theme-b .feature:after{background:linear-gradient(0deg,#11151a 5%,#101820dd 30%,#0e141d32 90%)}.theme-c .entries figcaption{line-height:1.23}}
     @media(max-width:360px){.tabs button{font-size:12px}.switch-title{gap:7px}.switch-title small{font-size:10px}.site-nav>div{gap:8px}.site-nav .nav-source{display:none}}
+
+    .theme-d{--base:#f4f6ff;--ink:#202142;--soft:#4d536f;--line:#cfd4ef;--mark:#4233b1;--wash:#e5e3ff}
+    .theme-d .site-nav{border-bottom:1px solid var(--line)}
+    .theme-d .feature-photo img{object-position:50% 50%}
+    .theme-d .feature:after{background:linear-gradient(90deg,#f4f6ff 0%,#f4f6fff5 20%,#f4f6ffdc 36%,#f4f6ff45 61%,#f4f6ff00 83%),linear-gradient(0deg,#f4f6ff 0%,#f4f6ff00 19%);}
+    .theme-d .feature-photo figcaption{background:#f4f6fff5;color:#202142;border:1px solid #e5e3ff}
+    .theme-d .feature h1{text-wrap:balance}
+    .theme-d .tag span{color:var(--soft)}
+    .theme-d .cta{background:#4233b1;color:#fff}
+    .theme-d .entries article{background:#f9f9ff;border-color:#cfd4ef}
+    .theme-d .entries article img{aspect-ratio:16/9}
+    @media(max-width:690px){.theme-d .feature:after{background:linear-gradient(0deg,#f4f6ff 0%,#f4f6ff 15%,#f4f6fff2 40%,#f4f6ff88 59%,#f4f6ff00 84%)}.theme-d .feature-photo img{object-position:50% 37%}}
+    @media(max-width:620px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{min-width:0;white-space:normal;word-break:keep-all;line-height:1.12}.tabs button span{margin-right:3px}}
+
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </body>
