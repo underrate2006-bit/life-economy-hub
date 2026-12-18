@@ -3,7 +3,7 @@ import { live, webArchive, collectorStatus, stale, when, volumeLabel, searchDeta
 const title = "TREND CHART";
 ---
 <section class="trend-panel" aria-labelledby="chart-label">
-  <header class="chart-head"><h2 id="chart-label">{title}</h2><span class:list={["chart-tag",{stale}]}> {stale ? "갱신 지연" : "일간 스냅샷"} </span></header>
+  <header class="chart-head"><h2 id="chart-label">{title}</h2><span class:list={["chart-tag",{stale}]} data-trend-status="badge" data-collected={live.collectedAt} data-failed={String(!collectorStatus.ok)}>{stale ? "갱신 지연" : "수집 스냅샷"}</span></header>
   <p class="chart-meta"><a href={live.webSource}>자료: Google Trends</a> · {live.region} · {live.orderLabel} · <time datetime={live.collectedAt}>{when(live.collectedAt)} KST</time></p>
   <div role="tablist" aria-label="트렌드 차트 유형">
     <button type="button" id="search-tab" role="tab" aria-controls="search-panel" aria-selected="true">급상승 검색어</button>
@@ -28,6 +28,7 @@ const title = "TREND CHART";
   </section>
 </section>
 <script>
+  import "../scripts/trend-freshness.mjs";
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>(".trend-panel [role=tab]"));
   function choose(next: HTMLButtonElement) {
     for (const t of tabs) {

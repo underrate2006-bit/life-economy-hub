@@ -7,7 +7,7 @@ import { live, webArchive, collectorStatus, stale, when, volumeLabel, searchDeta
   <section aria-labelledby="latest">
     <h2 id="latest">최근 RSS {live.entries.length}개</h2>
     <p>{live.region} · {live.orderLabel} · {live.periodLabel} · <time datetime={live.collectedAt}>{when(live.collectedAt)} KST 수집</time>.</p>
-    {stale && <p role="status">갱신 지연. 마지막 정상 수집 항목을 표시합니다. 최근 확인: {when(collectorStatus.checkedAt)} KST.</p>}
+    <p role="status" data-trend-status="indicator" data-collected={live.collectedAt} data-failed={String(!collectorStatus.ok)} hidden={!stale}>갱신 지연. 마지막 정상 수집 항목을 표시합니다. 최근 확인: {when(collectorStatus.checkedAt)} KST.</p>
     <p>검색량은 Google이 제공한 구간이며, 대한민국 전체 검색어 순위나 달력상 전일 집계가 아닙니다. 순위 변동은 비교 기준을 검증하기 전까지 표시하지 않습니다.</p>
     <ol>{live.entries.map(row=><li><a href={searchDetail(row.term)}>{row.term}</a><span>{volumeLabel(row.volume)}</span></li>)}</ol>
   </section>
@@ -18,6 +18,7 @@ import { live, webArchive, collectorStatus, stale, when, volumeLabel, searchDeta
     <ol>{webArchive.entries.map(row=><li><a href={searchDetail(row.term)}>{row.term}</a><span>{volumeLabel(row.volume)}</span></li>)}</ol>
   </section>
 </Layout>
+<script>import "../../scripts/trend-freshness.mjs";</script>
 <style>
 ol{max-width:700px;padding-left:24px;margin:12px 0 24px}
 li{padding:8px 0;border-bottom:1px solid #ddd7d0}
