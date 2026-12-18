@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="596" viewBox="0 0 1060 596">
+<title>네 사람이 차리는 한 식탁</title>
+<path fill="#f6efdc" d="M0 0h1060v596H0z"/><path fill="#22201e" d="M0 0h530v596H0z"/>
+<path fill="#ff715a" d="M0 40h1060v12H0z"/><path fill="#4562ee" d="M0 544h1060v12H0z"/>
+<g stroke-width="4"><circle cx="340" cy="164" r="91" fill="#f6efdc" stroke="#ff715a"/><circle cx="720" cy="164" r="91" fill="#fd815f" stroke="#22201e"/><circle cx="340" cy="431" r="91" fill="#dbe84e" stroke="#f6efdc"/><circle cx="720" cy="431" r="91" fill="#22201e" stroke="#4562ee"/></g>
+<g fill="none" stroke-width="3"><circle cx="340" cy="164" r="62" stroke="#22201e"/><circle cx="720" cy="164" r="62" stroke="#22201e"/><circle cx="340" cy="431" r="62" stroke="#22201e"/><circle cx="720" cy="431" r="62" stroke="#f6efdc"/></g>
+<path d="M309 177q33-75 59-6-21 42-59 6" fill="#4562ee"/><path d="M688 163q38-58 63 0-31 57-63 0" fill="#f6efdc"/><path d="M308 430q32-61 65 7-34 46-65-7" fill="#ff715a"/><path d="M686 432q20-59 65-19-12 60-65 19" fill="#dbe84e"/>
+</svg>
