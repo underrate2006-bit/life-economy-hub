@@ -8,7 +8,7 @@
   "kicker": "인터넷 문화",
   "title": "온라인 성당 인피스, 앱 설치 없이 무료로 촛불 켜기",
   "short": "온라인 성당 인피스, 앱 설치 없이 무료로 촛불 켜기",
-  "summary": "앱을 깔지 않고 휴대폰에서 성당에 들어가 촛불을 켤 수 있는 웹사이트가 있어요. 인피스에서는 음악이 흐르는 성당 화면에서 초를 직접 집어 촛대에 꽂을 수 있어요.",
+  "summary": "성당에 직접 가지 않고 휴대폰으로 잠깐 기도할 공간을 찾는다면 인피스라는 사이트가 있어요. 회원 가입이나 설치 없이 브라우저에서 열어 볼 수 있어요.",
   "image": "/images/editorial/inpeace-nave.webp",
   "alt": "인피스 운영자가 제공한 온라인 성당 내부 화면",
   "caption": "온라인 성당 인피스 화면입니다.",
@@ -18,16 +18,7 @@
       "href": "https://inpeace.online/press/"
     }
   ],
-  "facts": [
-    {
-      "label": "이용 방식",
-      "value": "휴대폰 브라우저"
-    },
-    {
-      "label": "비용",
-      "value": "무료 · 가입 불필요"
-    }
-  ],
+  "facts": [],
   "sections": [
     {
       "heading": "휴대폰으로 촛불을 켜 볼까요?",
@@ -69,7 +60,7 @@
       "href": "https://sansatemple.com/"
     }
   ],
-  "close": "인피스는 가입 없이 무료로 들어갈 수 있고, 온라인 절 산사는 12월 18일 확인 당시 아직 입장 준비 단계였어요.",
+  "close": "",
   "noindex": true,
   "nextPick": {
     "slug": "ai-for-all-korea-guide",

@@ -7,24 +7,22 @@ const {kind}=Astro.props;
   <h2>내 기기에 맞는 USB-C 케이블</h2>
   <p>휴대폰이나 노트북 설명서에 나온 최대 충전 전력(W)을 골라 주세요. 케이블을 어디에 쓸지도 선택하면 맞는 제품을 찾기 쉬워요.</p>
   <div class="decision-fields">
-   <label>기기가 받는 최대 충전 전력<select name="watts"><option value="25">25W</option><option value="45">45W</option><option value="60" selected>60W</option><option value="65">65W</option><option value="100">100W</option><option value="140">140W</option><option value="240">240W</option><option value="0">모름</option></select></label>
+   <label>기기가 받는 최대 충전 전력<select name="watts"><option value="25">25W</option><option value="45">45W</option><option value="60">60W</option><option value="65">65W</option><option value="100">100W</option><option value="140">140W</option><option value="240">240W</option><option value="0" selected>모름</option></select></label>
    <label>주로 쓰는 용도<select name="purpose"><option value="charge">충전만</option><option value="data">큰 파일 전송</option><option value="video">외장 모니터 연결</option></select></label>
   </div>
-  <div class="decision-result" aria-live="polite"><span>맞는 케이블</span><strong data-result>60W 인증 케이블</strong><p data-detail>기기와 충전기가 같은 충전 방식을 지원해야 해요.</p></div>
-  <p class="decision-note">USB-IF 인증 기준으로 안내해요. 실제 충전 속도는 기기와 충전기에 따라 달라요.</p>
+  <div class="decision-result" aria-live="polite"><span>맞는 케이블</span><strong data-result>기기의 충전 전력을 골라 주세요</strong><p data-detail></p></div>
  </> : <>
   <h2>우리 집 캡슐 세제값 계산기</h2>
   <p>세제 가격과 한 번 빨래할 때 필요한 알 수를 넣으면 얼마가 드는지 나와요.</p>
   <div class="decision-fields">
-   <label>총 결제 가격 (원)<input name="price" type="number" min="0" max="10000000" step="1" value="15000" inputmode="numeric"/></label>
-   <label>총 캡슐 수 (개)<input name="count" type="number" min="1" max="10000" step="1" value="30" inputmode="numeric"/></label>
-   <label>빨래 한 번에 넣는 알 수<input name="dose" type="number" min="1" max="100" step="1" value="1" inputmode="numeric"/></label>
-   <label>한 달 빨래 횟수<input name="loads" type="number" min="0" max="1000" step="1" value="12" inputmode="numeric"/></label>
+   <label>총 결제 가격 (원)<input name="price" type="number" min="0" max="10000000" step="1" value="" inputmode="numeric"/></label>
+   <label>총 캡슐 수 (개)<input name="count" type="number" min="1" max="10000" step="1" value="" inputmode="numeric"/></label>
+   <label>빨래 한 번에 넣는 알 수<input name="dose" type="number" min="1" max="100" step="1" value="" inputmode="numeric"/></label>
+   <label>한 달 빨래 횟수<input name="loads" type="number" min="0" max="1000" step="1" value="" inputmode="numeric"/></label>
   </div>
-  <div class="decision-result" aria-live="polite"><span>우리 집 세제값</span><strong data-result>1회 500원</strong><p data-detail>월 6,000원 · 연 72,000원</p></div>
-  <p class="decision-note">처음 나온 숫자는 계산 예시예요. 한 달 빨래 횟수와 세제 가격이 1년 동안 같다고 계산해요. 전기·수도요금은 빼고, 세제는 포장에 적힌 양만큼 쓰세요.</p>
+  <div class="decision-result" aria-live="polite"><span>우리 집 세제값</span><strong data-result>숫자를 넣으면 계산돼요</strong><p data-detail></p></div>
  </>}
- <noscript><p>자바스크립트를 활성화하면 선택값에 따라 결과가 바뀝니다. 아래 예시 표도 참고하세요.</p></noscript>
+ <noscript><p>자바스크립트를 켜면 입력한 값으로 계산할 수 있어요.</p></noscript>
 </decision-tool>
 <script>
  class DecisionTool extends HTMLElement {
@@ -43,7 +41,7 @@ const {kind}=Astro.props;
      const names=['price','count','dose','loads'];
      const inputs=names.map(n=>this.querySelector<HTMLInputElement>('[name="'+n+'"]'));
      if(inputs.some(input=>!input||input.value.trim()===''||!input.validity.valid)){
-      result.textContent='입력값을 확인하세요';detail.textContent='모든 칸에 범위에 맞는 숫자를 입력하세요.';return;
+      result.textContent='숫자를 넣으면 계산돼요';detail.textContent='모든 칸에 맞는 숫자를 입력해 주세요.';return;
      }
      const [price,count,dose,loads]=inputs.map(x=>Number(x!.value));
      if(count<1||dose>count){result.textContent='캡슐 수량을 확인하세요';detail.textContent='1회 사용 개수는 포장의 전체 개수 이하여야 해요.';return;}

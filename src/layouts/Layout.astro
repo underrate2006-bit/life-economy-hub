@@ -223,7 +223,7 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 {!bare && <h1>{title}</h1>}
 {!bare && date && <p class="meta">{date} · PICKLOG 편집부</p>}
 <slot />
-{outro && <aside class="article-verdict"><h2>픽로그의 결론</h2><p>{outro.conclusion}</p></aside>}
+{outro?.conclusion && <aside class="article-verdict"><h2>픽로그의 결론</h2><p>{outro.conclusion}</p></aside>}
 {related.length > 0 && (
 <section aria-label="관련 글">
 <h2>함께 읽으면 좋은 글</h2>
