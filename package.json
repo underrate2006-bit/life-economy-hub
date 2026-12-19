@@ -1,6 +1,14 @@
 {
   "name": "life-economy-hub",
   "type": "module",
-  "scripts": {"dev":"astro dev","build":"astro build","preview":"astro preview"},
-  "dependencies": {"astro":"^5.0.0","@astrojs/sitemap":"^3.2.1"}
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check:faq && astro build && node scripts/check-faq.mjs --rendered",
+    "preview": "astro preview",
+    "check:faq": "node scripts/check-faq.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.0.0",
+    "@astrojs/sitemap": "^3.2.1"
+  }
 }

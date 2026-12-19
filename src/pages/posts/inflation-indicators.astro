@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="소비자물가지수는 왜 체감 물가와 다를까?" description="소비자물가지수의 의미와 체감 물가가 다르게 느껴지는 이유를 정리합니다." category="공시·지표" date="2026-12-18">
@@ -17,8 +18,9 @@ import Layout from "../../layouts/Layout.astro";
 <ul><li>월급 인상률과 물가 상승률을 비교하세요.</li>
 <li>예금 금리에서 물가 상승률을 뺀 실질 금리를 확인하세요.</li>
 <li>계약 금액 조정 조항이 물가 연동인지 확인하세요.</li></ul>
-<h2>자주 묻는 질문</h2>
-<details><summary>물가 상승률이 낮아지면 가격이 내리나요?</summary><p>아닙니다. 오르는 속도가 느려지는 것이고, 가격 수준 자체는 높은 상태로 남습니다.</p></details>
-<details><summary>근원물가는 왜 보나요?</summary><p>일시적 변동을 빼고 물가의 추세를 보기 위해서입니다.</p></details>
+<Faq items={[
+  {"question": "물가 상승률이 낮아지면 가격이 내리나요?", "answer": "아니에요. 오르는 속도가 느려질 뿐, 가격 수준 자체는 높은 상태로 남아요."},
+  {"question": "근원물가는 왜 보나요?", "answer": "일시적 변동을 빼고 물가의 추세를 보기 위해서예요."}
+]}/>
 <p class="note">물가 지표는 발표 시점과 품목 구성이 중요해요. 최신 공식 통계와 본인의 지출을 구분해서 보세요. 투자 권유는 아닙니다.</p>
 </Layout>

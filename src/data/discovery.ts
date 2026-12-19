@@ -27,7 +27,7 @@ import ube from './discover/ube.json';
 import meringue from './discover/meringue.json';
 
 type Link = { label:string; href:string };
-type Section = { checklist?:string[]; image?:{src:string;alt:string;caption:string;credits?:Link[]}; heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
+type Section = { faq?:{question:string;answer:string}[]; checklist?:string[]; image?:{src:string;alt:string;caption:string;credits?:Link[]}; heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
 export type Story = {
  decisionTool?:'usb-c'|'laundry-cost'; evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; metaDescription:string; date:string; read:string; image:string; alt:string;

@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="배당 공시 읽는 법: 배당금과 지급일 확인" description="배당 결정 공시에서 확인할 기준일·배당금·지급일과 주의점을 정리합니다." category="공시·지표" date="2026-12-18">
@@ -19,8 +20,9 @@ import Layout from "../../layouts/Layout.astro";
 <ol><li>DART에서 '현금ㆍ현물배당결정' 공시를 검색하세요.</li>
 <li>기준일과 지급일을 확인하세요.</li>
 <li>전년 배당과 비교하세요.</li></ol>
-<h2>자주 묻는 질문</h2>
-<details><summary>배당 기준일에 사면 받나요?</summary><p>기준일 주주명부에 있어야 하므로, 결제 구조를 감안해 그 전에 매수해야 합니다.</p></details>
-<details><summary>배당금은 어디로 들어오나요?</summary><p>보통 증권 계좌로 입금됩니다. 지급일은 공시에 표시됩니다.</p></details>
+<Faq items={[
+  {"question": "배당 기준일에 사면 받나요?", "answer": "기준일 주주명부에 있어야 해요. 결제 구조를 감안해 그 전에 매수해야 해요."},
+  {"question": "배당금은 어디로 들어오나요?", "answer": "보통 증권 계좌로 입금돼요. 지급일은 공시에 표시돼요."}
+]}/>
 <p class="note">배당액과 지급 일정은 정정공시에서 바뀔 수 있어요. DART의 최신 공시를 확인하세요. 투자 권유는 아닙니다.</p>
 </Layout>

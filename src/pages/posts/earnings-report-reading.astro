@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="실적 발표 읽는 법: 매출·영업이익·순이익의 차이" description="매출·영업이익·순이익의 차이와 실적에서 먼저 확인할 숫자를 정리합니다." category="공시·지표" date="2026-12-18">
@@ -18,8 +19,9 @@ import Layout from "../../layouts/Layout.astro";
 <ul><li>적자 폭 축소를 '실적 개선'으로만 읽는 것</li>
 <li>자산 매각 이익으로 순이익이 뛴 경우</li>
 <li>계절성이 큰 업종의 전 분기 비교</li></ul>
-<h2>자주 묻는 질문</h2>
-<details><summary>영업이익률이란?</summary><p>매출 대비 영업이익 비율로, 본업의 수익성을 보여줍니다.</p></details>
-<details><summary>실적이 좋은데 주가가 떨어지는 이유는?</summary><p>시장 기대치보다 낮거나, 다음 분기 전망이 나쁠 때 그런 일이 생깁니다.</p></details>
+<Faq items={[
+  {"question": "영업이익률이란?", "answer": "매출 대비 영업이익 비율로, 본업의 수익성을 보여줘요."},
+  {"question": "실적이 좋은데 주가가 떨어지는 이유는?", "answer": "시장 기대치보다 낮거나 다음 분기 전망이 나쁠 때 그런 일이 생겨요."}
+]}/>
 <p class="note">실적 수치는 기업 공시의 기간과 회계 기준에 맞춰 읽으세요. 정보 확인용이며 매수·매도 권유가 아닙니다.</p>
 </Layout>

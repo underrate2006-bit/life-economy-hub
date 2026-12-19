@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="기준금리·시장금리·대출금리의 차이" description="기준금리와 시장금리의 차이, 금리가 생활에 미치는 경로를 정리합니다." category="공시·지표" date="2026-12-18">
@@ -17,8 +18,9 @@ import Layout from "../../layouts/Layout.astro";
 <ul><li>'동결'도 결정입니다 — 시장 예상과 다르면 영향이 큼</li>
 <li>결정 자체보다 향후 방향 언급이 중요할 때가 많음</li>
 <li>미국 금리 결정이 한국에 미치는 경로도 함께 보도됨</li></ul>
-<h2>자주 묻는 질문</h2>
-<details><summary>기준금리가 오르면 대출 이자가 바로 오르나요?</summary><p>변동금리 대출은 지표 반영 시점에 따라 시차를 두고 오릅니다.</p></details>
-<details><summary>금리 인상이 물가와 무슨 관계인가요?</summary><p>금리를 올리면 돈 빌리는 비용이 늘어 소비·투자가 줄고, 물가 압력이 낮아지는 경로가 일반적입니다.</p></details>
+<Faq items={[
+  {"question": "기준금리가 오르면 대출 이자가 바로 오르나요?", "answer": "변동금리 대출은 지표 반영 시점에 따라 시차를 두고 오를 수 있어요."},
+  {"question": "금리 인상이 물가와 무슨 관계인가요?", "answer": "금리를 올리면 돈 빌리는 비용이 늘어요. 소비와 투자가 줄고 물가 압력이 낮아지는 경로가 일반적이에요."}
+]}/>
 <p class="note">개별 대출의 적용 금리와 변경일은 계약에 따라 달라요. 금융회사와 한국은행의 최신 안내를 확인하세요. 투자 권유는 아닙니다.</p>
 </Layout>

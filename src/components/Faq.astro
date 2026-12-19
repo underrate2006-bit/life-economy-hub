@@ -1,0 +1,99 @@
+---
+import { assertFaqItems } from "../lib/faq.mjs";
+
+interface Props {
+  id?: string;
+  heading?: string;
+  items: { question: string; answer: string }[];
+}
+const { id = "faq", heading = "자주 묻는 질문", items } = Astro.props;
+assertFaqItems(items, Astro.url.pathname + "#" + id);
+---
+<section id={id} class="picklog-faq" aria-labelledby={id + "-heading"}>
+  <h2 id={id + "-heading"}>{heading}</h2>
+  <dl class="picklog-faq-list">
+    {items.map(({question, answer}) => (
+      <div class="picklog-faq-item">
+        <dt class="picklog-faq-question"><span aria-hidden="true">Q.</span><strong>{question}</strong></dt>
+        <dd class="picklog-faq-answer"><span class="picklog-faq-answer-label" aria-hidden="true">A.</span><p>{answer}</p></dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<style>
+  .picklog-faq {
+    --faq-surface: #faf8ff;
+    --faq-border: #dfd6ef;
+    --faq-question: #5a30b4;
+    --faq-answer: #282337;
+    --faq-label: #645873;
+    min-width: 0;
+  }
+  .picklog-faq-list {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0 0;
+    padding: 0;
+  }
+  .picklog-faq-item {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--faq-border);
+    border-radius: 12px;
+    background: var(--faq-surface);
+  }
+  .picklog-faq-question {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    margin: 0;
+    color: var(--faq-question);
+    font-size: 1.08rem;
+    line-height: 1.5;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .picklog-faq-question strong {color: inherit; font-weight: 800;}
+  .picklog-faq-answer {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 8px;
+    margin: 12px 0 0;
+    color: var(--faq-answer);
+    font-size: 1rem;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+  .picklog-faq-answer-label {color: var(--faq-label); font-weight: 700;}
+  .picklog-faq-answer p {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    white-space: pre-line;
+    font-weight: 400;
+  }
+  @media (max-width: 600px) {
+    .picklog-faq-list {gap: 12px;}
+    .picklog-faq-item {padding: 14px 15px;}
+    .picklog-faq-question {font-size: 1.05rem;}
+  }
+  @media (prefers-color-scheme: dark) {
+    .picklog-faq {
+      --faq-surface: #241f2c;
+      --faq-border: #514760;
+      --faq-question: #d7bcff;
+      --faq-answer: #f0eaf7;
+      --faq-label: #c7b4df;
+    }
+  }
+  @media (forced-colors: active) {
+    .picklog-faq-item {border-color: CanvasText;}
+    .picklog-faq-question {color: LinkText;}
+    .picklog-faq-answer, .picklog-faq-answer-label {color: CanvasText;}
+  }
+</style>

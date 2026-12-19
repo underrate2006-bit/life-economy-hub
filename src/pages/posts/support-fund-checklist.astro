@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="내가 받을 수 있는 정부지원금 찾는 법" description="복지로·정부24에서 받을 수 있는 지원금을 빠뜨리지 않고 조회하는 순서입니다." category="생활·세금 툴" date="2026-12-18">
@@ -19,8 +20,9 @@ import Layout from "../../layouts/Layout.astro";
 <li>보완 요청 문자·알림을 확인하세요.</li>
 <li>지급 방식과 시기를 확인하세요.</li></ul>
 <p class="note">지원금 안내를 사칭한 문자·링크가 많습니다. 신청은 공식 사이트에서 직접 접속해 진행하세요.</p>
-<h2>자주 묻는 질문</h2>
-<details><summary>소득이 있으면 지원금을 못 받나요?</summary><p>사업마다 기준이 다릅니다. 소득이 있어도 신청할 수 있는 사업이 있으니 공고에서 요건을 확인하세요.</p></details>
-<details><summary>신청 기간을 놓쳤어요</summary><p>다음 회차 공고를 확인하고, 지자체 수시 사업도 함께 살펴보세요.</p></details>
+<Faq items={[
+  {"question": "소득이 있으면 지원금을 못 받나요?", "answer": "사업마다 기준이 달라요. 소득이 있어도 신청할 수 있는 사업이 있으니 공고에서 요건을 확인하세요."},
+  {"question": "신청 기간을 놓쳤다면 어떻게 하나요?", "answer": "다음 회차 공고를 확인하고, 지자체 수시 사업도 함께 살펴보세요."}
+]}/>
 <p class="note">지원 대상과 신청 기한은 사업마다 달라요. 신청 전 해당 사업의 최신 공식 공고를 확인하세요.</p>
 </Layout>

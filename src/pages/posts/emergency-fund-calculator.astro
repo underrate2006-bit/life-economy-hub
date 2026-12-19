@@ -1,4 +1,5 @@
 ---
+import Faq from "../../components/Faq.astro";
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="비상금 계산기: 생활비 몇 달 치를 모아야 할까?" description="월 필수 생활비와 목표 개월 수, 현재 모은 돈을 입력하면 비상금 목표액과 월 저축액을 계산합니다." category="생활·세금 툴" date="2026-12-18">
@@ -31,8 +32,9 @@ document.getElementById('calc').addEventListener('click', () => {
 <li>생활비 통장과 분리해 관리하세요.</li>
 <li>쓰고 나면 다시 채울 계획을 세우세요.</li></ul>
 <p>입력값은 브라우저 안에서만 계산되며 서버로 전송되지 않습니다.</p>
-<h2>자주 묻는 질문</h2>
-<details><summary>비상금을 투자에 넣어도 되나요?</summary><p>비상금은 필요할 때 바로 꺼내는 돈이라 원금 변동이 있는 곳은 피하는 게 원칙입니다.</p></details>
-<details><summary>목표가 너무 커서 시작이 안 돼요</summary><p>먼저 1개월치를 목표로 잡으세요. 작은 목표 달성 후 늘리는 편이 지속됩니다.</p></details>
+<Faq items={[
+  {"question": "비상금을 투자에 넣어도 되나요?", "answer": "비상금은 필요할 때 바로 꺼내는 돈이에요. 원금 변동이 있는 곳은 피하는 게 원칙이에요."},
+  {"question": "목표액이 너무 크면 어떻게 시작하나요?", "answer": "먼저 1개월치를 목표로 잡으세요. 작은 목표를 달성한 후 늘려야 꾸준히 이어가기 쉬워요."}
+]}/>
 <p class="note">계산 결과는 입력한 생활비와 기간에 따른 예시입니다. 실제 목표액은 소득 변동과 부채 상황에 맞춰 조정하세요.</p>
 </Layout>
