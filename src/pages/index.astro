@@ -1,7 +1,7 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../components/DiscoveryCard.astro";
-import { videoDiscoveries, searchDiscoveries, fields, editorialSignals as signals, googleSnapshot } from "../data/discovery";
+import { videoDiscoveries, searchDiscoveries, fields, editorialSignals as signals, googleSnapshot, consumerTrendMeta, googleTrendMeta } from "../data/discovery";
 const [lead,...rest]=videoDiscoveries;
 const evergreen=searchDiscoveries.filter(s=>s.evergreen);
 const recent=searchDiscoveries.filter(s=>!s.evergreen);
@@ -16,12 +16,12 @@ const recent=searchDiscoveries.filter(s=>!s.evergreen);
    <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
   <section class="daily-chart" aria-labelledby="signal-title">
-    <div class="chart-heading"><div><h2 id="signal-title">검색 트렌드</h2><p class="chart-context">12월 18일 스냅샷 · 실시간 집계 아님</p></div></div>
+    <div class="chart-heading"><div><h2 id="signal-title">검색 트렌드</h2><p class="chart-context">일일 스냅샷 · 실시간 집계 아님</p></div></div>
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-consumer" checked />
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-google" />
     <div class="chart-tabs"><label for="chart-consumer">소비 트렌드</label><label for="chart-google">구글 급상승</label></div>
-    <div class="chart-panel consumer-panel"><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부 선정 항목입니다. 순위는 각 플랫폼·분야에서의 순위이며 합산하지 않습니다. 네이버 쇼핑은 12.11~17, 구글은 최근 7일, 다이소몰은 2026 연말 결산입니다.</p><a href="https://trend.smithlab.co.kr/day/2026-12-18/">12.18 검색·쇼핑 집계</a> · <a href="https://daiso.co.kr/brand/daiso_news/128129?btype=product&search=2026">다이소 공식 결산</a></details></div>
-    <div class="chart-panel google-panel"><p class="chart-context">Google Trends 대한민국 · 최근 24시간 · 관련성 순서</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>12월 18일 확인한 Google Trends 목록 상위 5개 항목입니다. 검색량 순위가 아니라 공식 화면의 관련성 정렬 순서이며 검색량 구간을 표시합니다. 자동 실시간 갱신은 아직 적용하지 않았습니다.</p><a href="https://trends.google.com/trending?geo=KR&hl=ko">Google Trends 원본</a></details></div>
+    <div class="chart-panel consumer-panel"><p class="chart-context">{consumerTrendMeta.status} · 최종 데이터 {consumerTrendMeta.lastSuccess} · 확인 {consumerTrendMeta.checkedAt}</p><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부가 고른 항목이며 종합 순위가 아니에요. 검색어 순위는 각 네이버 쇼핑 분야 내 순위로, 판매량·검색 횟수는 아니에요. 스미스랩 수치는 네이버 쇼핑인사이트를 재집계한 공개 자료이며, SNS 자료는 관심 신호로만 확인했어요.</p>{signals.map(r=><p><b>{r.label}</b> · <a href={r.sourceHref}>{r.sourceLabel}</a> · <a href={r.signalHref}>{r.signalLabel}</a></p>)}</details></div>
+    <div class="chart-panel google-panel"><p class="chart-context">{googleTrendMeta.status} · 최종 데이터 {googleTrendMeta.lastSuccess} · 확인 {googleTrendMeta.checkedAt}</p><p class="chart-context">Google Trends {googleTrendMeta.period} · {googleTrendMeta.order}</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>Google Trends 공식 화면의 관련성 정렬 첫 5개 항목이에요. 숫자는 검색량 구간(회)이며 정확한 검색량이나 전체 검색 순위가 아니에요. 최근 24시간은 달력상 전일 집계와 달라요.</p><a href={googleTrendMeta.sourceHref}>Google Trends 원본</a> · <a href="https://support.google.com/trends/answer/3076011">공식 집계 안내</a></details></div>
   </section>
   <section class="mag-feed buying-feed" aria-labelledby="guides-title"><div class="section-title"><h2 id="guides-title">살까 말까, 구매 전에</h2><a href="/trend/#topic-smart-shopping">비교 기사 전체 ↗</a></div><div class="mag-grid evergreen-grid">{evergreen.map(s=><DiscoveryCard story={s}/>)}</div></section>
   <section class="mag-feed search-feed" aria-labelledby="search-feed"><div class="section-title"><h2 id="search-feed">지금 궁금한 트렌드</h2><a href="/trend/">더 보기 ↗</a></div><div class="mag-grid">{recent.map(s=><DiscoveryCard story={s}/>)}</div></section>
