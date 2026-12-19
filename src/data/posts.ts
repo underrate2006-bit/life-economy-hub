@@ -1,8 +1,8 @@
 export const posts = [
  {href:"/posts/appliance-electricity-calculator/",cat:"생활·세금 툴",title:"가전 전력 사용량 계산기: 한 달에 몇 kWh 쓸까?",desc:"제품의 소비전력과 사용 시간을 입력하면 한 달 전력 사용량과 가정한 단가 기준 예상 비용을 계산합니다."},
- {href:"/posts/year-end-tax-checklist/",cat:"생활·세금 툴",title:"연말정산 준비: 홈택스 자료와 따로 챙길 영수증",desc:"홈택스에서 연말정산 간소화 자료를 받은 뒤 빠진 항목이 없는지 보세요. 간소화에서 확인할 수 없는 증빙은 따로 준비해 회사 제출 기한을 맞추면 됩니다."},
+ {href:"/posts/year-end-tax-checklist/",cat:"생활·세금 툴",title:"연말정산 준비물: 홈택스 간소화 자료와 따로 챙길 영수증",desc:"연말정산 준비물부터 홈택스 간소화 자료, 빠진 안경·렌즈·기부금·월세 증빙, 회사 제출 기한을 확인하세요."},
  {href:"/posts/fixed-cost-calculator/",cat:"생활·세금 툴",title:"월 고정비 계산기: 매달 얼마가 나갈까?",desc:"통신비, 구독료, 보험료처럼 달마다 나가는 돈을 더해 보세요. 매달 줄일 금액을 넣으면 1년 절약액도 나와요."},
- {href:"/posts/emergency-fund-calculator/",cat:"생활·세금 툴",title:"비상금 계산기: 생활비 몇 달 치를 모아야 할까?",desc:"한 달에 꼭 쓰는 돈부터 적어 보세요. 목표 비상금과 매달 모아야 할 금액을 바로 계산해 보세요."},
+ {href:"/posts/emergency-fund-calculator/",cat:"생활·세금 툴",title:"비상금 계산기: 생활비 몇 달 치를 모아야 할까?",desc:"월 필수 생활비와 목표 개월 수, 현재 모은 돈을 입력하면 비상금 목표액과 월 저축액을 계산합니다."},
  {href:"/posts/subscription-audit-checklist/",cat:"생활·세금 툴",title:"안 쓰는 구독 찾는 법: 자동결제부터 해지까지",desc:"카드 내역에서 기억나지 않는 결제가 보인다면 최근 석 달 치부터 모아 보세요. 앱 구독은 앱스토어나 플레이스토어의 구독 메뉴에서 보세요."},
  {href:"/posts/utility-bill-checklist/",cat:"생활·세금 툴",title:"공과금이 올랐다면: 전기·가스·수도·통신비 점검",desc:"고지서 금액이 늘었나요? 지난달보다 많이 썼는지, 단가가 올랐는지부터 보세요. 검침 간격이 길어도 사용량이 늘어 보일 수 있습니다."},
  {href:"/posts/rent-vs-jeonse-checklist/",cat:"생활·세금 툴",title:"전세와 월세, 한 달 비용으로 비교하는 법",desc:"월세가 없다고 해서 전세의 한 달 비용이 0원인 건 아닙니다. 보증금을 빌렸다면 대출 이자도 월세와 같은 기준으로 놓고 비교하세요."},

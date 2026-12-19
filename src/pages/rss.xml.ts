@@ -8,7 +8,7 @@ const esc = (s: string) =>
 
 export function GET({ site }: { site?: URL }) {
   const origin = site ? site.origin : "https://life-economy-hub.underrate.workers.dev";
-  const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.summary,cat:s.category,date:s.date})), ...posts]
+  const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.metaDescription,cat:s.category,date:s.date})), ...posts]
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
