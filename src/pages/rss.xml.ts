@@ -7,7 +7,7 @@ const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 export function GET({ site }: { site?: URL }) {
-  const origin = site ? site.origin : "https://life-economy-hub.underrate.workers.dev";
+  const origin = site ? site.origin : "https://picklognote.com";
   const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.metaDescription,cat:s.category,date:s.date})), ...posts]
     .map(
       (p) => `    <item>

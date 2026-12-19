@@ -1,7 +1,7 @@
 # PICKLOG 방문 통계 운영
 ## 설치 및 활성화
 현재 사이트는 Astro 정적 빌드 + Cloudflare Workers 정적 자산 방식입니다. Cloudflare 대시보드에서 life-economy-hub 워커의 **빌드 환경 변수**(런타임 변수가 아님)를 설정한 뒤 다시 빌드/배포합니다.
-- `PUBLIC_CF_WEB_ANALYTICS_TOKEN`: Cloudflare Web Analytics → Add a site, hostname `life-economy-hub.underrate.workers.dev` 선택 → Manage site의 **수동 설치용** 공개 beacon token. 자동 삽입을 동시에 켜지 않음.
+- `PUBLIC_CF_WEB_ANALYTICS_TOKEN`: Cloudflare Web Analytics → Add a site, hostname `picklognote.com` 선택 → Manage site의 **수동 설치용** 공개 beacon token. 자동 삽입을 동시에 켜지 않음.
 - `PUBLIC_GA_MEASUREMENT_ID`: Google Analytics 4 → 관리 → 데이터 스트림 → 웹 스트림에 표시된 공개 G- ID. 보고 시간대는 대한민국.
 - 값이 없거나 형식이 맞지 않으면 해당 도구를 로드하지 않습니다. 개발 및 다른 호스트에서도 측정하지 않습니다. API 키, 비밀번호, 계정 토큰(관리 API 인증용)은 넣지 마세요.
 - Cloudflare Web Analytics는 방문 수(Visits)와 페이지 조회수 등 익명 지표를 제공합니다. 방문 횟수와 실제 고유 인원은 다릅니다.
