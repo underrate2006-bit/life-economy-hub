@@ -1,6 +1,6 @@
 export const articleOutros: Record<string, {conclusion:string; related:string[]}> = {
   "/posts/year-end-tax-checklist/": {
-    "conclusion": "홈택스 자료를 내려받았다고 끝난 게 아닙니다. 빠진 증빙과 가족 공제 요건을 확인한 뒤 회사 제출 기한을 달력에 표시하세요.",
+    "conclusion": "간소화 자료를 제출하기 전에 홈택스에서 빠진 영수증과 가족 공제 요건을 살펴야 해요. 회사마다 자료를 받는 마감일도 다를 수 있어요.",
     "related": [
       "/posts/salary-deductions-guide/",
       "/posts/support-fund-checklist/",
@@ -8,7 +8,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/fixed-cost-calculator/": {
-    "conclusion": "월 고정비를 계산했다면 가장 먼저 쓰지 않는 구독료를 찾아보세요. 월 1만 원만 줄여도 1년이면 12만 원입니다.",
+    "conclusion": "매달 나가는 구독료 1만 원만 줄여도 1년이면 12만 원이에요. 자주 쓰지 않는 서비스부터 정리하면 부담도 덜하죠.",
     "related": [
       "/posts/subscription-audit-checklist/",
       "/posts/utility-bill-checklist/",
@@ -16,7 +16,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/emergency-fund-calculator/": {
-    "conclusion": "목표액이 막막하다면 오늘은 한 달에 꼭 쓰는 금액부터 적어 보세요. 현재 모은 돈과의 차이를 확인하면 계획이 숫자로 보입니다.",
+    "conclusion": "비상금 목표가 크더라도 현재 모은 돈을 빼면 앞으로 얼마가 부족한지 알 수 있어요. 한 달에 모을 수 있는 돈과 비교해 계획을 잡으면 됩니다.",
     "related": [
       "/posts/fixed-cost-calculator/",
       "/posts/subscription-audit-checklist/",
@@ -24,7 +24,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/subscription-audit-checklist/": {
-    "conclusion": "카드값을 줄이고 싶다면 최근 3개월 결제 내역에서 사용하지 않은 구독부터 찾으세요. 해지하기 전 가족이 쓰는 계정인지만 확인하면 됩니다.",
+    "conclusion": "최근 3개월 카드 명세서에 같은 이름이 반복된다면 구독인지 살펴볼 만해요. 가족이 함께 쓰는 계정이라면 해지 전에 이용 여부도 확인해야 해요.",
     "related": [
       "/posts/fixed-cost-calculator/",
       "/posts/utility-bill-checklist/",
@@ -32,7 +32,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/utility-bill-checklist/": {
-    "conclusion": "고지서가 올랐다면 무조건 덜 쓰려고 하기 전에 검침 기간과 사용량을 지난달과 비교하세요. 이유가 보이면 줄일 항목도 찾기 쉬워집니다.",
+    "conclusion": "기온 때문에 사용량이 늘어난 건지, 단가가 오른 건지에 따라 줄일 방법도 달라요. 검침 기간과 사용량은 보통 고지서에 함께 나와요.",
     "related": [
       "/posts/appliance-electricity-calculator/",
       "/posts/fixed-cost-calculator/",
@@ -40,7 +40,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/rent-vs-jeonse-checklist/": {
-    "conclusion": "월세와 전세를 비용만으로 비교하기 전에 총 보증금과 대출 이자, 보증금 반환 위험을 함께 확인하세요. 계약서 서명 전 공식 안내와 전문가 상담으로 조건을 확인하는 게 중요합니다.",
+    "conclusion": "대출 이자 외에도 보증금을 안전하게 돌려받을 수 있는지가 중요해요. 개별 계약은 서명 전에 공식 안내와 법률 상담으로 권리관계를 확인하는 게 안전해요.",
     "related": [
       "/posts/fixed-cost-calculator/",
       "/posts/emergency-fund-calculator/",
@@ -48,7 +48,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/support-fund-checklist/": {
-    "conclusion": "받을 수 있는 지원금이 있는지 알고 싶다면 공식 조회 서비스부터 확인하세요. 신청 가능한 항목을 찾았다면 접수 기간과 제출 서류를 따로 적어 두세요.",
+    "conclusion": "신청할 수 있는 지원금을 찾았더라도 접수 기간과 제출 서류가 사업마다 달라요. 해당 사업 공고에 나온 실제 신청 기한을 따르세요.",
     "related": [
       "/posts/year-end-tax-checklist/",
       "/posts/salary-deductions-guide/",
@@ -56,7 +56,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/salary-deductions-guide/": {
-    "conclusion": "지난달과 실수령액이 다르다면 두 급여명세서를 나란히 두고 바뀐 공제 항목을 찾으세요. 이유가 명확하지 않으면 회사에 확인할 항목을 구체적으로 질문할 수 있습니다.",
+    "conclusion": "지난달 급여명세서와 이번 달 것을 나란히 보면 어떤 항목에서 금액이 바뀌었는지 알 수 있어요. 이해되지 않는 공제 항목은 급여 담당자에게 그 항목의 이름을 말하고 물어보면 돼요.",
     "related": [
       "/posts/year-end-tax-checklist/",
       "/posts/fixed-cost-calculator/",
@@ -64,7 +64,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/us-market-indicators/": {
-    "conclusion": "지수 하나만 보면 시장이 움직인 이유를 놓치기 쉽습니다. 지수, 금리, 주요 발표의 날짜를 맞춘 뒤 같은 시점의 데이터를 비교해 보세요.",
+    "conclusion": "지수와 국채금리, 주요 경제 발표는 같은 날의 자료로 비교해야 시장 흐름을 해석하기 쉬워요.",
     "related": [
       "/posts/interest-rate-indicators/",
       "/posts/inflation-indicators/",
@@ -72,7 +72,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/disclosure-check-guide/": {
-    "conclusion": "공시 제목보다 원문과 정정 여부가 먼저입니다. 금액, 일정, 조건을 표시해 두면 요약 기사와 실제 공시를 구분하기 쉬워집니다.",
+    "conclusion": "공시는 정정본이 올라오면 기존 내용과 달라질 수 있어요. 요약 기사보다 최신 원문의 금액과 일정, 계약 조건이 더 정확한 단서예요.",
     "related": [
       "/posts/dart-disclosure-types/",
       "/posts/earnings-report-reading/",
@@ -80,7 +80,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/dart-disclosure-types/": {
-    "conclusion": "공시에서 ‘검토’와 ‘결정’은 같은 뜻이 아닙니다. 어떤 유형의 보고서인지 먼저 확인하고 본문에서 실제 확정 내용을 찾으세요.",
+    "conclusion": "공시에서 ‘검토 중’과 ‘결정’은 서로 다른 뜻이에요. 실제 결정이 확정됐는지는 보고서 본문에서 알 수 있어요.",
     "related": [
       "/posts/disclosure-check-guide/",
       "/posts/earnings-report-reading/",
@@ -88,7 +88,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/earnings-report-reading/": {
-    "conclusion": "매출이 늘었다는 뉴스만으로 기업의 실적을 이해했다고 볼 수 없습니다. 영업이익과 순이익도 같은 기간으로 나란히 놓고 확인해 보세요.",
+    "conclusion": "매출은 늘어도 본업에서 비용이 많이 들거나 이자 부담이 커지면 이익은 줄 수 있어요. 세 가지 금액을 같은 기간으로 놓고 보면 그 차이가 드러나요.",
     "related": [
       "/posts/disclosure-check-guide/",
       "/posts/dart-disclosure-types/",
@@ -96,7 +96,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/dividend-disclosure-guide/": {
-    "conclusion": "배당 공시를 보면 금액만 보지 말고 배당 기준일과 지급 예정일을 따로 적으세요. 두 날짜가 다른 역할을 한다는 점부터 기억하면 됩니다.",
+    "conclusion": "배당 기준일과 실제 돈이 들어오는 지급 예정일은 달라요. 지급 일정과 금액은 정정공시로 바뀔 수도 있어요.",
     "related": [
       "/posts/disclosure-check-guide/",
       "/posts/dart-disclosure-types/",
@@ -104,7 +104,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/interest-rate-indicators/": {
-    "conclusion": "금리 뉴스를 생활비와 연결해 보고 싶다면 내 금융 계약의 금리 변경일과 적용 지표를 확인하세요. 기준금리 뉴스가 내 계약에 곧바로 반영되는 것은 아닙니다.",
+    "conclusion": "기준금리가 움직여도 내 대출 이자는 계약의 금리 변경일에 맞춰 달라질 수 있어요. 고정금리인지 변동금리인지도 중요한 차이예요.",
     "related": [
       "/posts/inflation-indicators/",
       "/posts/us-market-indicators/",
@@ -112,7 +112,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/inflation-indicators/": {
-    "conclusion": "물가상승률이 낮아졌다고 장바구니 가격이 내려간 것은 아닙니다. 발표 지표의 기준 기간과 직접 지출한 금액을 구분해 보세요.",
+    "conclusion": "물가 상승률이 낮아졌다는 말은 가격이 내렸다는 뜻이 아니에요. 가격이 오르는 속도가 느려졌을 수도 있어요.",
     "related": [
       "/posts/interest-rate-indicators/",
       "/posts/utility-bill-checklist/",
@@ -120,7 +120,7 @@ export const articleOutros: Record<string, {conclusion:string; related:string[]}
     ]
   },
   "/posts/value-comparison-guide/": {
-    "conclusion": "가격이 싼 제품을 찾았다면 거기서 끝내지 마세요. 배송비와 소모품 비용을 더한 뒤 자주 쓰는 기능까지 비교해 보세요.",
+    "conclusion": "할인으로 아낀 구매 비용보다 앞으로 몇 년 동안 쓸 소모품 비용이 더 클 수도 있어요. 같은 기능을 하는 제품이라면 그 차이부터 비교하기 좋아요.",
     "related": [
       "/posts/appliance-electricity-calculator/",
       "/posts/fixed-cost-calculator/",
