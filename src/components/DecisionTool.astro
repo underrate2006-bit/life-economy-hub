@@ -1,0 +1,75 @@
+---
+interface Props { kind: 'usb-c' | 'laundry-cost' }
+const {kind}=Astro.props;
+---
+<decision-tool data-kind={kind} class="decision-tool">
+ {kind === 'usb-c' ? <>
+  <h2>내 기기에 맞는 USB-C 케이블</h2>
+  <p>기기 설명서의 필요 전력과 연결 용도를 선택하세요.</p>
+  <div class="decision-fields">
+   <label>기기 요구 전력<select name="watts"><option value="25">25W</option><option value="45">45W</option><option value="60" selected>60W</option><option value="65">65W</option><option value="100">100W</option><option value="140">140W</option><option value="240">240W</option><option value="0">모름</option></select></label>
+   <label>주로 쓰는 용도<select name="purpose"><option value="charge">충전만</option><option value="data">큰 파일 전송</option><option value="video">외장 모니터 연결</option></select></label>
+  </div>
+  <div class="decision-result" aria-live="polite"><span>먼저 확인할 사양</span><strong data-result>60W 인증 케이블</strong><p data-detail>기기와 충전기가 같은 충전 규격을 지원하는지 확인하세요.</p></div>
+  <p class="decision-note">USB-IF 인증 기준을 참고한 선택 도구예요. 실제 충전 속도나 기기 호환을 보장하지 않아요.</p>
+ </> : <>
+  <h2>우리 집 캡슐 세제값 계산기</h2>
+  <p>제품 포장에 적힌 권장 사용량과 실제 결제 가격을 넣으세요.</p>
+  <div class="decision-fields">
+   <label>총 결제 가격 (원)<input name="price" type="number" min="0" max="10000000" step="1" value="15000" inputmode="numeric"/></label>
+   <label>총 캡슐 수 (개)<input name="count" type="number" min="1" max="10000" step="1" value="30" inputmode="numeric"/></label>
+   <label>1회 권장 사용량 (개)<input name="dose" type="number" min="1" max="100" step="1" value="1" inputmode="numeric"/></label>
+   <label>월 세탁 횟수 (회)<input name="loads" type="number" min="0" max="1000" step="1" value="12" inputmode="numeric"/></label>
+  </div>
+  <div class="decision-result" aria-live="polite"><span>예상 세제 비용</span><strong data-result>1회 500원</strong><p data-detail>월 6,000원 · 연 72,000원</p></div>
+  <p class="decision-note">초기 입력값은 예시입니다. 세탁 횟수와 가격이 12개월간 같다고 가정하며 전기·수도요금은 제외해요. 권장 사용량을 임의로 바꾸지 마세요.</p>
+ </>}
+ <noscript><p>자바스크립트를 활성화하면 선택값에 따라 결과가 바뀝니다. 아래 예시 표도 참고하세요.</p></noscript>
+</decision-tool>
+<script>
+ class DecisionTool extends HTMLElement {
+  connectedCallback() {
+   const result=this.querySelector<HTMLElement>('[data-result]');
+   const detail=this.querySelector<HTMLElement>('[data-detail]');
+   if(!result||!detail)return;
+   const fmt=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+   const update=()=>{
+    if(this.dataset.kind==='usb-c'){
+     const watts=Number(this.querySelector<HTMLSelectElement>('[name="watts"]')?.value);
+     const purpose=this.querySelector<HTMLSelectElement>('[name="purpose"]')?.value;
+     result.textContent=watts===0?'기기 설명서의 필요 전력부터 확인':watts<=60?'60W 인증 케이블':watts<=100?'240W 인증 또는 호환 100W':'240W 인증 · USB PD EPR 호환';
+     detail.textContent=(watts===0?'충전 규격과 요구 전력을 먼저 확인하세요.': '기기와 충전기의 출력·충전 규격이 일치해야 해요.')+(purpose==='data'?' 큰 파일은 양쪽 기기와 케이블의 데이터 전송 규격을 별도로 비교하세요.':purpose==='video'?' 기기 포트와 케이블, 모니터의 영상 출력·해상도 지원도 확인하세요.':'');
+    }else{
+     const names=['price','count','dose','loads'];
+     const inputs=names.map(n=>this.querySelector<HTMLInputElement>('[name="'+n+'"]'));
+     if(inputs.some(input=>!input||input.value.trim()===''||!input.validity.valid)){
+      result.textContent='입력값을 확인하세요';detail.textContent='모든 칸에 범위에 맞는 숫자를 입력하세요.';return;
+     }
+     const [price,count,dose,loads]=inputs.map(x=>Number(x!.value));
+     if(count<1||dose>count){result.textContent='캡슐 수량을 확인하세요';detail.textContent='1회 사용 개수는 포장의 전체 개수 이하여야 해요.';return;}
+     const per=price/count*dose, month=per*loads;
+     result.textContent='1회 '+fmt.format(per)+'원';
+     detail.textContent='월 '+fmt.format(month)+'원 · 연 '+fmt.format(month*12)+'원';
+    }
+   };
+   this.addEventListener('input',update);this.addEventListener('change',update);update();
+  }
+ }
+ if(!customElements.get('decision-tool'))customElements.define('decision-tool',DecisionTool);
+</script>
+<style>
+ decision-tool{display:block;margin:20px 0;padding:20px;border:1px solid #dfd5f0;border-radius:14px;background:#faf8fd;scroll-margin-top:20px}
+ decision-tool h2{font-size:22px;line-height:1.3;margin:0 0 8px;color:var(--ink)}
+ decision-tool p{font-size:14px;line-height:1.55;margin:6px 0;color:var(--muted)}
+ .decision-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+ label{display:flex;min-width:0;flex-direction:column;gap:6px;font-size:13px;font-weight:750;color:var(--ink)}
+ input,select{font:inherit;font-size:16px;width:100%;min-width:0;min-height:44px;border:1px solid #cfc5dd;border-radius:8px;padding:7px 9px;background:white;color:var(--ink)}
+ input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ .decision-result{border:1px solid #e4d9f3;border-radius:10px;background:#fff;padding:12px 14px}
+ .decision-result span{display:block;font-size:12px;color:var(--muted);font-weight:700}
+ .decision-result strong{display:block;font-size:clamp(20px,4vw,27px);color:var(--accent);font-weight:850;line-height:1.35;letter-spacing:-.035em;overflow-wrap:anywhere}
+ decision-tool .decision-result p{margin:7px 0 0;color:var(--ink)}
+ decision-tool .decision-note{font-size:12px;margin:10px 0 0}
+ @media(max-width:360px){.decision-fields{grid-template-columns:1fr}}
+ @media(max-width:600px){decision-tool{padding:14px}label{font-size:12px}}
+</style>

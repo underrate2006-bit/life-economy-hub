@@ -185,7 +185,8 @@
     "PD 보조배터리"
   ],
   "topics": [
-    "smart-shopping"
+    "smart-shopping",
+    "charging"
   ],
   "highlights": [
     "37Wh",
@@ -195,8 +196,8 @@
     "22,000원 더 비싸요"
   ],
   "nextPick": {
-    "slug": "cordless-vacuum-pa-vs-aw",
-    "reason": "가전 제품의 숫자 비교가 어렵다면 청소기 Pa와 AW 차이도 확인해 보세요."
+    "slug": "usb-c-cable-60w-240w",
+    "reason": "보조배터리의 최대 출력을 제대로 쓰려면 케이블의 W 표기도 맞아야 해요."
   },
   "evergreen": true,
   "accent": "10,000 vs 20,000mAh",

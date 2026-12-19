@@ -6,8 +6,9 @@ const [lead,...rest]=videoDiscoveries;
 const evergreen=searchDiscoveries.filter(s=>s.evergreen);
 const recent=searchDiscoveries.filter(s=>!s.evergreen);
 ---
-<DiscoverLayout title="오늘의 트렌드" description="SNS에서 스쳐 지나간 궁금증을 한 발 더 깊이. 화제의 영상, 문화, 먹거리, 패션, 신기한 기술을 발견하는 트렌드 매거진 PICKLOG." image={lead.image} imageAlt={lead.alt}>
+<DiscoverLayout title="SNS 소비 트렌드와 구매 가이드" description="SNS에서 스쳐 지나간 궁금증을 한 발 더 깊이. 화제의 영상, 문화, 먹거리, 패션, 신기한 기술을 발견하는 트렌드 매거진 PICKLOG." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home magazine-home">
+  <nav class="home-jump" aria-label="홈 주요 콘텐츠"><span>SNS에서 발견한 이야기, 구매 전에 필요한 답.</span><div><a href="#signal-title">검색 트렌드 ↓</a><a href="#guides-title">구매 전 비교 ↓</a></div></nav>
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">오늘의 추천 기사</h1><a href="/trend/">전체 기사 ↗</a></div>
    <DiscoveryCard story={lead} lead />
   </section>
@@ -15,16 +16,20 @@ const recent=searchDiscoveries.filter(s=>!s.evergreen);
    <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
   <section class="daily-chart" aria-labelledby="signal-title">
-    <div class="chart-heading"><div><h2 id="signal-title">검색 트렌드</h2><p class="chart-context">12월 18일 확인 · 분야별 관심 키워드</p></div></div>
+    <div class="chart-heading"><div><h2 id="signal-title">검색 트렌드</h2><p class="chart-context">12월 18일 스냅샷 · 실시간 집계 아님</p></div></div>
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-consumer" checked />
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-google" />
     <div class="chart-tabs"><label for="chart-consumer">소비 트렌드</label><label for="chart-google">구글 급상승</label></div>
     <div class="chart-panel consumer-panel"><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부 선정 항목입니다. 순위는 각 플랫폼·분야에서의 순위이며 합산하지 않습니다. 네이버 쇼핑은 12.11~17, 구글은 최근 7일, 다이소몰은 2026 연말 결산입니다.</p><a href="https://trend.smithlab.co.kr/day/2026-12-18/">12.18 검색·쇼핑 집계</a> · <a href="https://daiso.co.kr/brand/daiso_news/128129?btype=product&search=2026">다이소 공식 결산</a></details></div>
     <div class="chart-panel google-panel"><p class="chart-context">Google Trends 대한민국 · 최근 24시간 · 관련성 순서</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>12월 18일 확인한 Google Trends 목록 상위 5개 항목입니다. 검색량 순위가 아니라 공식 화면의 관련성 정렬 순서이며 검색량 구간을 표시합니다. 자동 실시간 갱신은 아직 적용하지 않았습니다.</p><a href="https://trends.google.com/trending?geo=KR&hl=ko">Google Trends 원본</a></details></div>
   </section>
+  <section class="mag-feed buying-feed" aria-labelledby="guides-title"><div class="section-title"><h2 id="guides-title">살까 말까, 구매 전에</h2><a href="/trend/#topic-smart-shopping">비교 기사 전체 ↗</a></div><div class="mag-grid evergreen-grid">{evergreen.map(s=><DiscoveryCard story={s}/>)}</div></section>
   <section class="mag-feed search-feed" aria-labelledby="search-feed"><div class="section-title"><h2 id="search-feed">지금 궁금한 트렌드</h2><a href="/trend/">더 보기 ↗</a></div><div class="mag-grid">{recent.map(s=><DiscoveryCard story={s}/>)}</div></section>
-  <section class="mag-feed buying-feed" aria-labelledby="guides-title"><div class="section-title"><h2 id="guides-title">살까 말까, 구매 전에</h2><a href="/life/">구매 가이드 ↗</a></div><div class="mag-grid evergreen-grid">{evergreen.map(s=><DiscoveryCard story={s}/>)}</div></section>
   <nav aria-label="분야별 기사" class="browse-fields"><h2>관심 있는 분야를 둘러보세요</h2><div>{fields.map(f=><a href={`/trend/#${f.id}`}>{f.label} <span>↗</span></a>)}</div></nav>
   <section class="utility-footer" aria-labelledby="utility-title"><div class="section-title"><h2 id="utility-title">생활 계산기</h2><a href="/life/">전체 도구 ↗</a></div><div class="utility-compact"><a href="/posts/appliance-electricity-calculator/"><strong>가전 전력 사용량</strong><span>kWh와 예상 비용 계산 ↗</span></a><a href="/posts/fixed-cost-calculator/"><strong>월 고정비</strong><span>매월 지출과 연간 절감액 ↗</span></a><a href="/posts/emergency-fund-calculator/"><strong>비상금</strong><span>생활비 기준 목표액 ↗</span></a></div></section>
  </main>
 </DiscoverLayout>
+
+<style>
+.home-jump{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:9px 0 10px;border-bottom:1px solid var(--line);color:var(--muted);font-size:14px}.home-jump div{display:flex;flex-wrap:wrap;gap:8px 16px}.home-jump a{color:var(--accent);font-weight:750;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.home-jump a:hover{text-decoration:underline}@media(max-width:600px){.home-jump{margin-bottom:12px;gap:0;line-height:1.45}.home-jump span{font-size:13px}.home-jump a{font-size:13px}}
+</style>

@@ -212,7 +212,8 @@
     "수건 10장 가격 비교"
   ],
   "topics": [
-    "smart-shopping"
+    "smart-shopping",
+    "laundry"
   ],
   "highlights": [
     "150g부터 보세요",
@@ -227,8 +228,8 @@
     "유연제는 피하세요"
   ],
   "nextPick": {
-    "slug": "cordless-vacuum-pa-vs-aw",
-    "reason": "청소기 광고의 30,000Pa, 숫자가 크면 정말 더 잘 빨아들일까요?"
+    "slug": "laundry-pod-cost-per-wash",
+    "reason": "수건 빨래가 잦다면 평소 세탁량 기준으로 1회 세제값도 계산해 보세요."
   },
   "evergreen": true,
   "accent": "150g vs 200g",
