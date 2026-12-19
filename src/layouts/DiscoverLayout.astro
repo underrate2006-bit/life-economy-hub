@@ -25,7 +25,7 @@ const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"
  <meta name="color-scheme" content="only light" />
  <style is:inline>html{color-scheme:only light;background-color:#fff;color:#201b2d}body{color-scheme:only light}</style>
  {noindex && <meta name="robots" content="noindex,follow" />}
- <title>{title} | PICKLOG</title>
+ <title>{date ? title : `${title} | PICKLOG`}</title>
  <meta name="description" content={description} />
  <link rel="canonical" href={canonical} />
  <link rel="alternate" type="application/rss+xml" title="PICKLOG RSS" href="/rss.xml" />

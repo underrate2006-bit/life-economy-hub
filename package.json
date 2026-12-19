@@ -3,9 +3,10 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run check:faq && astro build && node scripts/check-faq.mjs --rendered",
+    "build": "npm run check:titles && npm run check:faq && astro build && node scripts/check-faq.mjs --rendered && node scripts/check-titles.mjs --rendered",
     "preview": "astro preview",
-    "check:faq": "node scripts/check-faq.mjs"
+    "check:faq": "node scripts/check-faq.mjs",
+    "check:titles": "node scripts/check-titles.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0",

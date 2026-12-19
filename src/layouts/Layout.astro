@@ -36,7 +36,7 @@ if (!bare && category) {
 <meta name="color-scheme" content="light only" />
 <meta name="theme-color" content="#faf7f0" />
 <meta name="supported-color-schemes" content="light" />
-<title>{title} | {siteName}</title>
+<title>{isArticle ? title : `${title} | ${siteName}`}</title>
 <meta name="description" content={description} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
