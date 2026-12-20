@@ -1,3 +1,4 @@
+import telemedicine from './discover/telemedicine-2026-rules.json';
 import cpiRevision from './discover/cpi-2025-revision.json';
 import amiHannam from './discover/ami-hannam-hot-chocolate.json';
 import undirtyDrytic from './discover/undirty-drytic-dada-pink.json';
@@ -39,7 +40,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
@@ -100,6 +101,7 @@ export const googleSnapshot = [
 export const topics = [
  {id:'viral-video',label:'화제의 영상'},
  {id:'smart-shopping',label:'구매 전 확인'},
+ {id:'living-system',label:'생활 제도'},
  {id:'charging',label:'충전 기기와 케이블'},
  {id:'laundry',label:'세탁과 건조'},
  {id:'winter-food',label:'겨울 먹거리'},
