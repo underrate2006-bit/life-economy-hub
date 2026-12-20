@@ -57,19 +57,19 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
- checkedAt:'2026.12.20 08:06 KST',
- lastSuccess:'2026.12.20 08:06 KST',
+ checkedAt:'2026.12.21 08:00 KST',
+ lastSuccess:'2026.12.21 08:00 KST',
  status:'갱신 완료',
 };
 export const editorialSignals = [
- {label:'경량패딩',source:'네이버 데이터랩 · 패션의류 · 12.18 일간 · 12.20 확인',metric:'검색어 1위',href:'https://datalab.naver.com/',sourceHref:'https://datalab.naver.com/',sourceLabel:'네이버 데이터랩 일간 순위(12.18)',signalHref:'https://www.youtube.com/watch?v=URSWKhtdqK0',signalLabel:'12.9 공개 유튜브 유통업계 보도'},
- {label:'가습기',source:'네이버 쇼핑인사이트(스미스랩 집계) · 디지털/가전 · 12.13~19 · 12.20 확인',metric:'검색어 1위',href:humidifier.href,sourceHref:'https://trend.smithlab.co.kr/shopping/',sourceLabel:'스미스랩 쇼핑인사이트 12.20 03:17 집계',signalHref:'https://momcalendar.com/g/%EA%B0%80%EC%8A%B5%EA%B8%B0.html',signalLabel:'12.19 확인 가능한 공개 SNS 공동구매 일정(맘캘린더)'},
- {label:'과메기',source:'네이버 쇼핑인사이트(스미스랩 집계) · 식품 · 12.13~19 · 12.20 확인',metric:'검색어 1위',href:gwamegi.href,sourceHref:'https://trend.smithlab.co.kr/shopping/',sourceLabel:'스미스랩 쇼핑인사이트 12.20 03:17 집계',signalHref:'https://allsnsrank.com/youtube/video/LX5FHAAHnms',signalLabel:'12.19 공개 과메기 먹방 영상 기록(올SNS랭크)'},
- {label:'AI 안경',source:'네이버 쇼핑인사이트(스미스랩 집계) · 디지털/가전 · 12.13~19 · 12.20 확인',metric:'검색어 4위',href:extra.href,sourceHref:'https://trend.smithlab.co.kr/shopping/',sourceLabel:'스미스랩 쇼핑인사이트 12.20 03:17 집계',signalHref:'https://ranktube.co.kr/video/Ufw3i99Ve8M',signalLabel:'12.19 공개 유튜브 언박싱 통계 기록(랭크튜브)'},
+ {label:"경량패딩",source:"네이버 쇼핑인사이트 · 패션의류 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:"https://datalab.naver.com/",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.20~12.20 인기검색어",signalHref:"https://ranktube.co.kr/video/AVMPEtiJJHs",signalLabel:"랭크튜브 12.17 기록 · 경량패딩 숏폼 410,488회"},
+ {label:"가습기",source:"네이버 쇼핑인사이트 · 디지털/가전 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:humidifier.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 디지털/가전 11.20~12.20 인기검색어",signalHref:"https://momcalendar.com/g/%EA%B0%80%EC%8A%B5%EA%B8%B0.html",signalLabel:"맘캘린더 12.17 기록 · SNS 공구 일정(재고/실시간 아님)"},
+ {label:"과메기",source:"네이버 쇼핑인사이트 · 식품 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:gwamegi.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 식품 11.20~12.20 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/LX5FHAAHnms",signalLabel:"올SNS랭크 · 12.19 게시 먹방 162,655회(12.21 확인)"},
+ {label:"AI 안경",source:"네이버 쇼핑인사이트 · 디지털/가전 · 11.20~12.20 · 12.21 확인",metric:"검색어 3위",href:extra.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 디지털/가전 11.20~12.20 인기검색어",signalHref:"https://ranktube.co.kr/video/Ufw3i99Ve8M",signalLabel:"랭크튜브 12.20 기록 · 언박싱 약 2만 조회"},
 ];
 export const googleTrendMeta = {
- checkedAt:'2026.12.20 08:05 KST',
- lastSuccess:'2026.12.20 08:05 KST',
+ checkedAt:'2026.12.21 07:58 KST',
+ lastSuccess:'2026.12.21 07:58 KST',
  status:'갱신 완료',
  period:'대한민국 · 최근 24시간',
  order:'관련성 순서',
@@ -77,24 +77,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "리버풀 대 토트넘",
+    "label": "아스널 대 맨유",
     "metric": "2만+회"
   },
   {
-    "label": "이정재",
-    "metric": "1만+회"
+    "label": "셀타 비고 대 아틀레티코",
+    "metric": "2만+회"
   },
   {
-    "label": "공무원",
-    "metric": "1만+회"
+    "label": "송혜교",
+    "metric": "2만+회"
   },
   {
-    "label": "임영웅",
-    "metric": "1만+회"
-  },
-  {
-    "label": "중소기업",
+    "label": "이병태",
     "metric": "5천+회"
+  },
+  {
+    "label": "배당",
+    "metric": "1만+회"
   }
 ];
 
