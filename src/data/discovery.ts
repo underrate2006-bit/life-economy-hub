@@ -1,3 +1,6 @@
+import amiHannam from './discover/ami-hannam-hot-chocolate.json';
+import undirtyDrytic from './discover/undirty-drytic-dada-pink.json';
+import lightDownInner from './discover/light-down-inner.json';
 import usbCable from './discover/usb-c-cable.json';
 import laundryPod from './discover/laundry-pod-cost.json';
 import powerbank from './discover/powerbank.json';
@@ -35,7 +38,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
