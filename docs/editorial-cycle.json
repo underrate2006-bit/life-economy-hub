@@ -51,7 +51,7 @@
       "draft": "피클 검수 확정 커밋 759a536 원고에서 JSON 변환; 제목·메타·공식 숫자·조건 및 출처 유지, 중복 표시 금액은 표에 통합.",
       "factTonePolicyReview": "피클 실수정 및 사용자 발행 승인 확인; 공식 출처·가격·문체·문단·제휴 비노출 대조, 무상표 AI 이미지 사용.",
       "seo": "title/short 일치, 핵심 검색어 및 메타 80자 이하, 기존 공개 목록·RSS·canonical·sitemap 신규 경로 등록, 관련 글 지정.",
-      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 제작·육안 확인 완료. 실제 모바일 렌더링은 빌드 후 390px 및 360px에서 검수 예정; 통과 전 병합 금지.",
+      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 및 고지 확인. Cloudflare PR #31 프리뷰 8912ab9에서 실제 390/360px iframe 6개 검수 통과(본문 유효폭 375/345px, 가로 넘침·제목/본문 잘림 0, 표 너비 341/311px, 이미지 로드 1200px, 출처 펼침/목차 작동, 관련 글 각 3개, 제휴 0). FAQ는 원고에 있는 2편 각 2문답 확인, 경량패딩 원고 FAQ 없음.",
       "publishPlan": "PR #31 사용자 승인 범위에서 빌드/모바일 및 출처 최종 확인 후에만 main 병합; 라이브·sitemap·RSS 확인 후 성과 기록."
     },
     "src/data/discover/undirty-drytic-dada-pink.json": {
@@ -60,7 +60,7 @@
       "draft": "피클 검수 확정 커밋 759a536 원고에서 JSON 변환; 제목·메타·공식 숫자·조건 및 출처 유지, 중복 표시 금액은 표에 통합.",
       "factTonePolicyReview": "피클 실수정 및 사용자 발행 승인 확인; 공식 출처·가격·문체·문단·제휴 비노출 대조, 무상표 AI 이미지 사용.",
       "seo": "title/short 일치, 핵심 검색어 및 메타 80자 이하, 기존 공개 목록·RSS·canonical·sitemap 신규 경로 등록, 관련 글 지정.",
-      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 제작·육안 확인 완료. 실제 모바일 렌더링은 빌드 후 390px 및 360px에서 검수 예정; 통과 전 병합 금지.",
+      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 및 고지 확인. Cloudflare PR #31 프리뷰 8912ab9에서 실제 390/360px iframe 6개 검수 통과(본문 유효폭 375/345px, 가로 넘침·제목/본문 잘림 0, 표 너비 341/311px, 이미지 로드 1200px, 출처 펼침/목차 작동, 관련 글 각 3개, 제휴 0). FAQ는 원고에 있는 2편 각 2문답 확인, 경량패딩 원고 FAQ 없음.",
       "publishPlan": "PR #31 사용자 승인 범위에서 빌드/모바일 및 출처 최종 확인 후에만 main 병합; 라이브·sitemap·RSS 확인 후 성과 기록."
     },
     "src/data/discover/light-down-inner.json": {
@@ -69,7 +69,7 @@
       "draft": "피클 검수 확정 커밋 759a536 원고에서 JSON 변환; 제목·메타·공식 숫자·조건 및 출처 유지, 중복 표시 금액은 표에 통합.",
       "factTonePolicyReview": "피클 실수정 및 사용자 발행 승인 확인; 공식 출처·가격·문체·문단·제휴 비노출 대조, 무상표 AI 이미지 사용.",
       "seo": "title/short 일치, 핵심 검색어 및 메타 80자 이하, 기존 공개 목록·RSS·canonical·sitemap 신규 경로 등록, 관련 글 지정.",
-      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 제작·육안 확인 완료. 실제 모바일 렌더링은 빌드 후 390px 및 360px에서 검수 예정; 통과 전 병합 금지.",
+      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 및 고지 확인. Cloudflare PR #31 프리뷰 8912ab9에서 실제 390/360px iframe 6개 검수 통과(본문 유효폭 375/345px, 가로 넘침·제목/본문 잘림 0, 표 너비 341/311px, 이미지 로드 1200px, 출처 펼침/목차 작동, 관련 글 각 3개, 제휴 0). FAQ는 원고에 있는 2편 각 2문답 확인, 경량패딩 원고 FAQ 없음.",
       "publishPlan": "PR #31 사용자 승인 범위에서 빌드/모바일 및 출처 최종 확인 후에만 main 병합; 라이브·sitemap·RSS 확인 후 성과 기록."
     }
   },
