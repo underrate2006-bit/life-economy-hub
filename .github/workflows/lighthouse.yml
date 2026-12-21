@@ -1,0 +1,43 @@
+name: Lighthouse CI
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: lighthouse-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  lighthouse:
+    name: lighthouse
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build site
+        run: npm run build
+      - name: Install Lighthouse CI
+        run: npm install --no-save @lhci/cli@0.18.0
+      - name: Run Lighthouse CI
+        run: npx lhci autorun --config=./lighthouserc.json
+      - name: Write score summary
+        if: always()
+        run: node scripts/lighthouse-summary.mjs .lighthouseci
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: |
+            .lighthouseci
+            .lighthouseci-reports
+          if-no-files-found: ignore
+          retention-days: 14
