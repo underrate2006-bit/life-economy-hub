@@ -114,8 +114,8 @@
       "draft": "피클이 처음부터 직접 작성. 크기별 매장 표, 대전역점 미판매, 본점 줄 분리와 시루케익전문점, 23일 겹침과 200m 줄, 임신부 프리패스 변경, 1인 1개, 입고 시각 미공개, 구매대행 금지·보냉, 체크리스트, FAQ 7문답 순. 1~2문장 문단.",
       "factTonePolicyReview": "2026-12-21 기준 막내 43,000원·2.3kg 49,000원, 막내 3개 매장·2.3kg 본점만 확인. 공식 홈페이지 영업시간과 시루케익전문점 안내, 구매대행 NO 팝업 문구 확인. 200m·5시간 초과 대기와 1인 1개는 지난 시즌 보도로 구분하고 올해 공지 미기재 사실을 명시. 프리패스 12/22~1/3 본인만·하루 1회·롯데 미운영·DCC 일부 조건 대조. 해요체 통일, 제휴 링크·문구 0건.",
       "seo": "제목 31자(공백 포함) 앞 12자 핵심 검색어 '성심당 딸기시루 웨이팅' 배치, 뒤 '2.3kg은 본점뿐 줄이 다르다' 훅. short 일치, 메타 설명 75자, 키워드 5개, 주제 겨울 먹거리·연말 트렌드 연결, nextPick 기존 성심당 글, 목록·RSS·sitemap 자동 포함.",
-      "mobileVisualReview": "검수 예정 — Cloudflare 프리뷰 390/360px 실측 후 갱신.",
-      "publishPlan": "민병훈님 발행 승인('써서 올려')으로 PR 생성 후 main 병합·배포, picklognote.com 라이브 200 확인 예정."
+      "mobileVisualReview": "AI 연출 컷 1200×800 WebP·글자/로고 없음·고지 확인. Cloudflare Workers Builds SUCCESS(fe2feea) 프리뷰 https://feat-picklog-siru-waiting-life-economy-hub.underrate.workers.dev/trend/read/sungsimdang-strawberry-siru-waiting/ 에서 390/360px iframe 실측: 문서 client=scroll 375/345로 가로 넘침 0, 본문 유효폭 343/313px, 제목 2줄·리드 3줄, 본문 54문단 최대 3줄(390px 1줄 2·2줄 48·3줄 4 / 360px 1줄 1·2줄 39·3줄 14, 4줄 이상 0건), FAQ 7문답 최대 3줄, 체크리스트 6항목 최대 3줄(390px 전부 2줄), 표 341/311px 내부 스크롤 없음, 대표 이미지 1200×800 정상 로드, 출처 10건·#겨울먹거리 #연말트렌드 태그·nextPick 기존 성심당 글 카드·관련 기사 3개 표시, 제휴 링크·문구 0건.",
+      "publishPlan": "민병훈님 발행 승인('써서 올려')에 따라 PR #37 검증 후 main 병합 및 picklognote.com 라이브 배포."
     }
   },
   "note": "기존 기사 기준선(2026-12-19). 신규 글은 reviews에 구체적인 7단계 근거 필수. 이전 글의 모든 단계가 검증됐다는 뜻은 아님."
