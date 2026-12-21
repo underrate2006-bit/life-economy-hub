@@ -5,23 +5,57 @@ interface Props {
   id?: string;
   heading?: string;
   items: { question: string; answer: string }[];
+  // 앞에서부터 펼쳐서 바로 보여 줄 Q&A 수. 나머지는 "더 보기" 접기 안으로 넣는다.
+  visibleCount?: number;
 }
-const { id = "faq", heading = "자주 묻는 질문", items } = Astro.props;
+const { id = "faq", heading = "자주 묻는 질문", items, visibleCount } = Astro.props;
 assertFaqItems(items, Astro.url.pathname + "#" + id);
+const hasMore = typeof visibleCount === "number" && visibleCount > 0 && visibleCount < items.length;
+const openItems = hasMore ? items.slice(0, visibleCount) : items;
+const moreItems = hasMore ? items.slice(visibleCount) : [];
 ---
-<section id={id} class="picklog-faq" aria-labelledby={id + "-heading"}>
-  <h2 id={id + "-heading"}>{heading}</h2>
-  <dl class="picklog-faq-list">
-    {items.map(({question, answer}) => (
-      <div class="picklog-faq-item">
-        <dt class="picklog-faq-question"><span aria-hidden="true">Q.</span><strong>{question}</strong></dt>
-        <dd class="picklog-faq-answer"><span class="picklog-faq-answer-label" aria-hidden="true">A.</span><p>{answer}</p></dd>
-      </div>
-    ))}
-  </dl>
-</section>
+{hasMore ? (
+  <div class="picklog-faq-group">
+    <section id={id} class="picklog-faq" aria-labelledby={id + "-heading"}>
+      <h2 id={id + "-heading"}>{heading}</h2>
+      <dl class="picklog-faq-list">
+        {openItems.map(({question, answer}) => (
+          <div class="picklog-faq-item">
+            <dt class="picklog-faq-question"><span aria-hidden="true">Q.</span><strong>{question}</strong></dt>
+            <dd class="picklog-faq-answer"><span class="picklog-faq-answer-label" aria-hidden="true">A.</span><p>{answer}</p></dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+    <details class="faq-more">
+      <summary class="faq-more-toggle"><span class="faq-more-open">질문 {moreItems.length}개 더 보기</span><span class="faq-more-close">접기</span></summary>
+      <section id={id + "-more"} class="picklog-faq faq-more-list" aria-label={heading + " 더 보기"}>
+        <dl class="picklog-faq-list">
+          {moreItems.map(({question, answer}) => (
+            <div class="picklog-faq-item">
+              <dt class="picklog-faq-question"><span aria-hidden="true">Q.</span><strong>{question}</strong></dt>
+              <dd class="picklog-faq-answer"><span class="picklog-faq-answer-label" aria-hidden="true">A.</span><p>{answer}</p></dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </details>
+  </div>
+) : (
+  <section id={id} class="picklog-faq" aria-labelledby={id + "-heading"}>
+    <h2 id={id + "-heading"}>{heading}</h2>
+    <dl class="picklog-faq-list">
+      {items.map(({question, answer}) => (
+        <div class="picklog-faq-item">
+          <dt class="picklog-faq-question"><span aria-hidden="true">Q.</span><strong>{question}</strong></dt>
+          <dd class="picklog-faq-answer"><span class="picklog-faq-answer-label" aria-hidden="true">A.</span><p>{answer}</p></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}
 <style>
-  .picklog-faq {
+  .picklog-faq-group, .picklog-faq {
     --faq-surface: #faf8ff;
     --faq-border: #dfd6ef;
     --faq-question: #5a30b4;
@@ -77,13 +111,48 @@ assertFaqItems(items, Astro.url.pathname + "#" + id);
     white-space: pre-line;
     font-weight: 400;
   }
+  .faq-more {margin-top: 12px;}
+  .faq-more-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--faq-border);
+    border-radius: 12px;
+    background: var(--faq-surface);
+    color: var(--faq-question);
+    font-size: 1rem;
+    line-height: 1.45;
+    font-weight: 800;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq-more-toggle::-webkit-details-marker {display: none;}
+  .faq-more-toggle::after {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-bottom: 3px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform .2s;
+  }
+  .faq-more[open] .faq-more-toggle::after {transform: rotate(-135deg); margin-bottom: -3px;}
+  .faq-more[open] .faq-more-open {display: none;}
+  .faq-more:not([open]) .faq-more-close {display: none;}
+  .faq-more-list .picklog-faq-list {margin-top: 12px;}
   @media (max-width: 600px) {
     .picklog-faq-list {gap: 12px;}
     .picklog-faq-item {padding: 14px 15px;}
     .picklog-faq-question {font-size: 1.05rem;}
+    .faq-more-toggle {padding: 12px 15px; font-size: .98rem;}
   }
   @media (prefers-color-scheme: dark) {
-    .picklog-faq {
+    .picklog-faq-group, .picklog-faq {
       --faq-surface: #241f2c;
       --faq-border: #514760;
       --faq-question: #d7bcff;
@@ -95,5 +164,6 @@ assertFaqItems(items, Astro.url.pathname + "#" + id);
     .picklog-faq-item {border-color: CanvasText;}
     .picklog-faq-question {color: LinkText;}
     .picklog-faq-answer, .picklog-faq-answer-label {color: CanvasText;}
+    .faq-more-toggle {border-color: CanvasText; color: LinkText;}
   }
 </style>
