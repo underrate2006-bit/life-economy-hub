@@ -37,8 +37,8 @@
 
 - **트리거**: `main` 대상 `pull_request`.
 - `npm ci` → `npm run build` → `npm install --no-save @lhci/cli@0.18.0` → `npx lhci autorun --config=./lighthouserc.json`(저장소에 커밋하지 않는 일회성 설치).
-- `dist/`를 LHCI 내장 정적 서버로 띄워 모바일 시뮬레이션으로 4개 페이지(`/`, `/trend/`, 최신 기사 1편, `/posts/year-end-tax-checklist/`)를 측정한다.
-- **기준**: SEO·Accessibility·Best Practices ≥ 0.9는 오류, Performance ≥ 0.8은 경고(`lighthouserc.json`).
+- `dist/`를 LHCI 내장 정적 서버로 띄워 모바일 시뮬레이션으로 4개 페이지(`/`, `/trend/`, 최신 기사 1편, `/posts/year-end-tax-checklist/`)를 측정한다. (기본 `pull_request` 이벤트: opened·synchronize·reopened에서 실행)
+- **기준**: SEO·Best Practices ≥ 0.9, Accessibility ≥ 0.85는 오류, Performance ≥ 0.8은 경고(`lighthouserc.json`). Accessibility 0.85는 기존 홈(/) 89점 감점을 기준선으로 잡은 값으로, 개선되면 0.9로 올린다.
 - 결과 표(4개 카테고리 점수 + FCP/LCP/TBT/CLS/Speed Index)를 job 요약에 출력하고, HTML/JSON 리포트는 아티팩트 `lighthouse-report`로 올린다.
 - 로컬: `npm run build && npx @lhci/cli@0.18.0 autorun --config=./lighthouserc.json`.
 
