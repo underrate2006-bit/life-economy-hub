@@ -60,19 +60,19 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
- checkedAt:'2026.12.21 08:00 KST',
- lastSuccess:'2026.12.21 08:00 KST',
+ checkedAt:'2026.12.22 07:53 KST',
+ lastSuccess:'2026.12.22 07:53 KST',
  status:'갱신 완료',
 };
 export const editorialSignals = [
- {label:"경량패딩",source:"네이버 쇼핑인사이트 · 패션의류 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:"https://datalab.naver.com/",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.20~12.20 인기검색어",signalHref:"https://ranktube.co.kr/video/AVMPEtiJJHs",signalLabel:"랭크튜브 12.17 기록 · 경량패딩 숏폼 410,488회"},
- {label:"가습기",source:"네이버 쇼핑인사이트 · 디지털/가전 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:humidifier.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 디지털/가전 11.20~12.20 인기검색어",signalHref:"https://momcalendar.com/g/%EA%B0%80%EC%8A%B5%EA%B8%B0.html",signalLabel:"맘캘린더 12.17 기록 · SNS 공구 일정(재고/실시간 아님)"},
- {label:"과메기",source:"네이버 쇼핑인사이트 · 식품 · 11.20~12.20 · 12.21 확인",metric:"검색어 1위",href:gwamegi.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 식품 11.20~12.20 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/LX5FHAAHnms",signalLabel:"올SNS랭크 · 12.19 게시 먹방 162,655회(12.21 확인)"},
- {label:"AI 안경",source:"네이버 쇼핑인사이트 · 디지털/가전 · 11.20~12.20 · 12.21 확인",metric:"검색어 3위",href:extra.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 디지털/가전 11.20~12.20 인기검색어",signalHref:"https://ranktube.co.kr/video/Ufw3i99Ve8M",signalLabel:"랭크튜브 12.20 기록 · 언박싱 약 2만 조회"},
+ {label:"경량패딩",source:"네이버 쇼핑인사이트 · 패션의류 · 11.21~12.21 · 12.22 확인",metric:"검색어 1위",href:"https://datalab.naver.com/",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.21~12.21 인기검색어",signalHref:"https://ranktube.co.kr/video/MPIXkb0m1ds",signalLabel:"랭크튜브 · 12.21 누적 숏폼 조회 34,525회(12.22 확인)"},
+ {label:"퍼자켓",source:"네이버 쇼핑인사이트 · 패션의류 · 11.21~12.21 · 12.22 확인",metric:"검색어 3위",href:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.21~12.21 인기검색어",signalHref:"https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",signalLabel:"카카오스타일 · 12.17 지그재그 밍크퍼자켓 검색 증가(12.22 확인)"},
+ {label:"핸드크림",source:"네이버 쇼핑인사이트 · 화장품/미용 · 11.21~12.21 · 12.22 확인",metric:"검색어 2위",href:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 화장품/미용 11.21~12.21 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/hL8rH60V5Lo",signalLabel:"올SNS랭크 · 12.18 게시 협업 숏폼 1,097회(12.22 확인)"},
+ {label:"과메기",source:"네이버 쇼핑인사이트 · 식품 · 11.21~12.21 · 12.22 확인",metric:"검색어 1위",href:gwamegi.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 식품 11.21~12.21 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/2mmQgK4UFwI",signalLabel:"올SNS랭크 · 12.20 협찬 숏폼 누적 13,084회(12.22 확인)"},
 ];
 export const googleTrendMeta = {
- checkedAt:'2026.12.21 07:58 KST',
- lastSuccess:'2026.12.21 07:58 KST',
+ checkedAt:'2026.12.22 07:50 KST',
+ lastSuccess:'2026.12.22 07:50 KST',
  status:'갱신 완료',
  period:'대한민국 · 최근 24시간',
  order:'관련성 순서',
@@ -80,24 +80,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "아스널 대 맨유",
+    "label": "민생지원금",
+    "metric": "10만+회"
+  },
+  {
+    "label": "장동주",
     "metric": "2만+회"
   },
   {
-    "label": "셀타 비고 대 아틀레티코",
+    "label": "허경환",
     "metric": "2만+회"
   },
   {
-    "label": "송혜교",
+    "label": "손주",
     "metric": "2만+회"
   },
   {
-    "label": "이병태",
-    "metric": "5천+회"
-  },
-  {
-    "label": "배당",
-    "metric": "1만+회"
+    "label": "김소유",
+    "metric": "2만+회"
   }
 ];
 
