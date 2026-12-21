@@ -1,0 +1,45 @@
+name: IndexNow Submit
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changed: 직전 push에서 바뀐 /trend/·/posts/ 경로 · all: 라이브 sitemap-0.xml의 /trend/·/posts/ 전체"
+        type: choice
+        default: changed
+        options:
+          - changed
+          - all
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-main
+  cancel-in-progress: false
+
+jobs:
+  indexnow:
+    name: indexnow
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Submit URLs to IndexNow
+        env:
+          INDEXNOW_MODE: ${{ inputs.mode || 'changed' }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          KEY_WAIT_SECONDS: "120"
+        run: node scripts/indexnow.mjs

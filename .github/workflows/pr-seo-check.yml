@@ -1,0 +1,48 @@
+name: PR SEO Check
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: pr-seo-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  pr-seo-check:
+    name: pr-seo-check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build site
+        run: npm run build
+      - name: Collect changed files
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch --no-tags origin "refs/heads/${BASE_REF}:refs/remotes/origin/${BASE_REF}"
+          git diff --name-only "origin/${BASE_REF}...HEAD" > changed-files.txt
+          echo "Changed files: $(wc -l < changed-files.txt)"
+          head -100 changed-files.txt
+      - name: Run SEO & link check
+        run: node scripts/check-seo.mjs --changed-files changed-files.txt --json seo-report.json
+      - name: Upload SEO report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: seo-check-report
+          path: |
+            seo-report.json
+            changed-files.txt
+          if-no-files-found: ignore
+          retention-days: 14
