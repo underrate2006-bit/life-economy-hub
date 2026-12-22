@@ -62,44 +62,80 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
- checkedAt:'2026.12.22 07:53 KST',
- lastSuccess:'2026.12.22 07:53 KST',
- status:'갱신 완료',
+  "checkedAt": "2026.12.23 07:52 KST",
+  "lastSuccess": "2026.12.23 07:52 KST",
+  "status": "갱신 완료"
 };
 export const editorialSignals = [
- {label:"경량패딩",source:"네이버 쇼핑인사이트 · 패션의류 · 11.21~12.21 · 12.22 확인",metric:"검색어 1위",href:"https://datalab.naver.com/",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.21~12.21 인기검색어",signalHref:"https://ranktube.co.kr/video/MPIXkb0m1ds",signalLabel:"랭크튜브 · 12.21 누적 숏폼 조회 34,525회(12.22 확인)"},
- {label:"퍼자켓",source:"네이버 쇼핑인사이트 · 패션의류 · 11.21~12.21 · 12.22 확인",metric:"검색어 3위",href:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 패션의류 11.21~12.21 인기검색어",signalHref:"https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",signalLabel:"카카오스타일 · 12.17 지그재그 밍크퍼자켓 검색 증가(12.22 확인)"},
- {label:"핸드크림",source:"네이버 쇼핑인사이트 · 화장품/미용 · 11.21~12.21 · 12.22 확인",metric:"검색어 2위",href:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 화장품/미용 11.21~12.21 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/hL8rH60V5Lo",signalLabel:"올SNS랭크 · 12.18 게시 협업 숏폼 1,097회(12.22 확인)"},
- {label:"과메기",source:"네이버 쇼핑인사이트 · 식품 · 11.21~12.21 · 12.22 확인",metric:"검색어 1위",href:gwamegi.href,sourceHref:"https://datalab.naver.com/shoppingInsight/sCategory.naver",sourceLabel:"네이버 데이터랩 공식 · 식품 11.21~12.21 인기검색어",signalHref:"https://allsnsrank.com/youtube/video/2mmQgK4UFwI",signalLabel:"올SNS랭크 · 12.20 협찬 숏폼 누적 13,084회(12.22 확인)"},
+  {
+    "label": "딸기",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.22~12.22 · 12.23 확인",
+    "metric": "검색어 13위",
+    "href": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.22~12.22 인기검색어",
+    "signalHref": "https://www.shinsegaefood.com/company/pr/news_detail.sf?newsId=1516",
+    "signalLabel": "신세계푸드 12.21 발표 · 트레이더스 크리스마스 케이크 전체 3주 판매 6만 개 돌파, 딸기 케이크 관련 소비 신호(12.23 확인)"
+  },
+  {
+    "label": "어그부츠",
+    "source": "네이버 쇼핑인사이트 · 패션잡화 · 11.22~12.22 · 12.23 확인",
+    "metric": "검색어 5위",
+    "href": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 패션잡화 11.22~12.22 인기검색어",
+    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
+    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 슈즈 검색 상위권 및 어그부츠 신규 진입(12.23 확인)"
+  },
+  {
+    "label": "장갑",
+    "source": "무신사 · 패션잡화 · 12.18~20 vs 12.14~17 일평균 · 12.23 확인",
+    "metric": "판매량 +27%",
+    "href": "https://corp.musinsa.com/newsroom/press/detail/1803",
+    "sourceHref": "https://corp.musinsa.com/newsroom/press/detail/1803",
+    "sourceLabel": "무신사 공식 12.21 · 12.18~20 일평균 판매량/12.14~17 일평균 대비 27% 증가",
+    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
+    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 소품 검색 상위권(12.23 확인)"
+  },
+  {
+    "label": "머플러",
+    "source": "무신사 · 패션잡화 · 12.18~20 vs 12.14~17 일평균 · 12.23 확인",
+    "metric": "판매량 +16%",
+    "href": "https://corp.musinsa.com/newsroom/press/detail/1803",
+    "sourceHref": "https://corp.musinsa.com/newsroom/press/detail/1803",
+    "sourceLabel": "무신사 공식 12.21 · 목도리 포함 12.18~20 일평균 판매량/12.14~17 일평균 대비 16% 증가",
+    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
+    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 목도리 검색 상위권(12.23 확인)"
+  }
 ];
 export const googleTrendMeta = {
- checkedAt:'2026.12.22 07:50 KST',
- lastSuccess:'2026.12.22 07:50 KST',
- status:'갱신 완료',
- period:'대한민국 · 최근 24시간',
- order:'관련성 순서',
- sourceHref:'https://trends.google.com/trending?geo=KR&hl=ko',
+  "checkedAt": "2026.12.23 07:50 KST",
+  "lastSuccess": "2026.12.23 07:50 KST",
+  "status": "갱신 완료",
+  "period": "대한민국 · 최근 24시간",
+  "order": "관련성 순서",
+  "sourceHref": "https://trends.google.com/trending?geo=KR&hl=ko"
 };
 export const googleSnapshot = [
   {
-    "label": "민생지원금",
-    "metric": "10만+회"
+    "label": "에일리",
+    "metric": "20만+회"
   },
   {
-    "label": "장동주",
+    "label": "크리스마스",
+    "metric": "5만+회"
+  },
+  {
+    "label": "유품 정리",
     "metric": "2만+회"
   },
   {
-    "label": "허경환",
-    "metric": "2만+회"
+    "label": "웨이퍼",
+    "metric": "1만+회"
   },
   {
-    "label": "손주",
-    "metric": "2만+회"
-  },
-  {
-    "label": "김소유",
-    "metric": "2만+회"
+    "label": "박보검",
+    "metric": "1만+회"
   }
 ];
 
