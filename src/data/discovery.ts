@@ -64,30 +64,30 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.23 07:52 KST",
-  "lastSuccess": "2026.12.23 07:52 KST",
+  "checkedAt": "2026.12.24 07:55 KST",
+  "lastSuccess": "2026.12.24 07:55 KST",
   "status": "갱신 완료"
 };
 export const editorialSignals = [
   {
     "label": "딸기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.22~12.22 · 12.23 확인",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.23~12.23 · 12.24 확인",
     "metric": "검색어 13위",
-    "href": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
-    "sourceHref": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.22~12.22 인기검색어",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.23~12.23 인기검색어",
     "signalHref": "https://www.shinsegaefood.com/company/pr/news_detail.sf?newsId=1516",
-    "signalLabel": "신세계푸드 12.21 발표 · 트레이더스 크리스마스 케이크 전체 3주 판매 6만 개 돌파, 딸기 케이크 관련 소비 신호(12.23 확인)"
+    "signalLabel": "신세계푸드 12.21 발표 · 트레이더스 크리스마스 케이크 전체 3주 판매 6만 개 돌파, 딸기 케이크 관련 소비 신호(12.24 확인)"
   },
   {
     "label": "어그부츠",
-    "source": "네이버 쇼핑인사이트 · 패션잡화 · 11.22~12.22 · 12.23 확인",
+    "source": "네이버 쇼핑인사이트 · 패션잡화 · 11.23~12.23 · 12.24 확인",
     "metric": "검색어 5위",
-    "href": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
-    "sourceHref": "https://datalab.naver.com/shoppingInsight/sKeyword.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 패션잡화 11.22~12.22 인기검색어",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 패션잡화 11.23~12.23 인기검색어",
     "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
-    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 슈즈 검색 상위권 및 어그부츠 신규 진입(12.23 확인)"
+    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 슈즈 검색 상위권 및 어그부츠 신규 진입(12.24 확인)"
   },
   {
     "label": "장갑",
@@ -111,8 +111,8 @@ export const editorialSignals = [
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.23 07:50 KST",
-  "lastSuccess": "2026.12.23 07:50 KST",
+  "checkedAt": "2026.12.24 07:53 KST",
+  "lastSuccess": "2026.12.24 07:53 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -120,23 +120,23 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "에일리",
-    "metric": "20만+회"
-  },
-  {
-    "label": "크리스마스",
-    "metric": "5만+회"
-  },
-  {
-    "label": "유품 정리",
+    "label": "거창군",
     "metric": "2만+회"
   },
   {
-    "label": "웨이퍼",
+    "label": "히 샬리 송",
+    "metric": "2만+회"
+  },
+  {
+    "label": "이부진",
     "metric": "1만+회"
   },
   {
-    "label": "박보검",
+    "label": "통장",
+    "metric": "1만+회"
+  },
+  {
+    "label": "김주원",
     "metric": "1만+회"
   }
 ];
