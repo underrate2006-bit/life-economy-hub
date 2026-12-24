@@ -1,3 +1,4 @@
+import bosingakNewYearBell from './discover/bosingak-new-year-bell-2026.json';
 import lottoOnlinePayout from './discover/lotto-online-payout-2027.json';
 import emart33rdSale from './discover/emart-33rd-sale-2026.json';
 import daisoSheepSeries from './discover/daiso-2027-sheep-series.json';
@@ -43,13 +44,13 @@ import meringue from './discover/meringue.json';
 type Link = { label:string; href:string };
 type Section = { faq?:{question:string;answer:string}[]; checklist?:string[]; image?:{src:string;alt:string;caption:string;credits?:Link[]}; heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
 export type Story = {
- decisionTool?:'usb-c'|'laundry-cost'; evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
+ notice?:string; decisionTool?:'usb-c'|'laundry-cost'; evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; metaDescription:string; date:string; read:string; image:string; alt:string;
  caption:string; accent?:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; faqPlacement?:'top'; faqOpenCount?:number; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean; introVideoLink?:boolean; videoLabel?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [lottoOnlinePayout,emart33rdSale,daisoSheepSeries,tradersChristmasCake,jesusBirthdayCafe,emart24RoseMara,sungsimdangWaiting,seodoHo,wowShopPan,telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [bosingakNewYearBell,lottoOnlinePayout,emart33rdSale,daisoSheepSeries,tradersChristmasCake,jesusBirthdayCafe,emart24RoseMara,sungsimdangWaiting,seodoHo,wowShopPan,telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
