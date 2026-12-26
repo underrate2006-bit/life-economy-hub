@@ -68,55 +68,35 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.24 07:55 KST",
-  "lastSuccess": "2026.12.24 07:55 KST",
+  "checkedAt": "2026.12.27 07:56 KST",
+  "lastSuccess": "2026.12.27 07:56 KST",
   "status": "갱신 완료"
 };
 export const editorialSignals = [
   {
-    "label": "딸기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.23~12.23 · 12.24 확인",
-    "metric": "검색어 13위",
+    "label": "과메기",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.26~12.26 · 12.27 확인",
+    "metric": "검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.23~12.23 인기검색어",
-    "signalHref": "https://www.shinsegaefood.com/company/pr/news_detail.sf?newsId=1516",
-    "signalLabel": "신세계푸드 12.21 발표 · 트레이더스 크리스마스 케이크 전체 3주 판매 6만 개 돌파, 딸기 케이크 관련 소비 신호(12.24 확인)"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.26~12.26 인기검색어",
+    "signalHref": "https://www.youtube.com/watch?v=FxMHjUWfUGE",
+    "signalLabel": "MBN 뉴스 12.09 과메기 영상 · 공개 검색 결과에 19,604 조회 표시(12.27 확인, 영상 전체 조회수, 상품별 판매량 아님)"
   },
   {
-    "label": "어그부츠",
-    "source": "네이버 쇼핑인사이트 · 패션잡화 · 11.23~12.23 · 12.24 확인",
-    "metric": "검색어 5위",
+    "label": "칸쵸호빵",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.26~12.26 · 12.27 확인",
+    "metric": "검색어 20위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 패션잡화 11.23~12.23 인기검색어",
-    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
-    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 슈즈 검색 상위권 및 어그부츠 신규 진입(12.24 확인)"
-  },
-  {
-    "label": "장갑",
-    "source": "무신사 · 패션잡화 · 12.18~20 vs 12.14~17 일평균 · 12.23 확인",
-    "metric": "판매량 +27%",
-    "href": "https://corp.musinsa.com/newsroom/press/detail/1803",
-    "sourceHref": "https://corp.musinsa.com/newsroom/press/detail/1803",
-    "sourceLabel": "무신사 공식 12.21 · 12.18~20 일평균 판매량/12.14~17 일평균 대비 27% 증가",
-    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
-    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 방한 소품 검색 상위권(12.23 확인)"
-  },
-  {
-    "label": "머플러",
-    "source": "무신사 · 패션잡화 · 12.18~20 vs 12.14~17 일평균 · 12.23 확인",
-    "metric": "판매량 +16%",
-    "href": "https://corp.musinsa.com/newsroom/press/detail/1803",
-    "sourceHref": "https://corp.musinsa.com/newsroom/press/detail/1803",
-    "sourceLabel": "무신사 공식 12.21 · 목도리 포함 12.18~20 일평균 판매량/12.14~17 일평균 대비 16% 증가",
-    "signalHref": "https://partnerlounge.kakaostyle.com/advertisement/creative-guide/ad-keyword-26dec3",
-    "signalLabel": "카카오스타일 12.17 · 지그재그 12월 셋째 주 목도리 검색 상위권(12.23 확인)"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.26~12.26 인기검색어",
+    "signalHref": "https://www.youtube.com/watch?v=03TCiTmuk7w",
+    "signalLabel": "12.05 신상 먹거리 공개 영상 · 검색 결과 143,847 조회 표시(12.27 확인, 영상 전체 조회·상품별 반응 아님)"
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.24 07:53 KST",
-  "lastSuccess": "2026.12.24 07:53 KST",
+  "checkedAt": "2026.12.27 07:55 KST",
+  "lastSuccess": "2026.12.27 07:55 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -124,24 +104,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "거창군",
+    "label": "오은영",
+    "metric": "10만+회"
+  },
+  {
+    "label": "토트넘 대 본머스",
     "metric": "2만+회"
   },
   {
-    "label": "히 샬리 송",
-    "metric": "2만+회"
-  },
-  {
-    "label": "이부진",
+    "label": "손영권",
     "metric": "1만+회"
   },
   {
-    "label": "통장",
+    "label": "신동엽",
     "metric": "1만+회"
   },
   {
-    "label": "김주원",
-    "metric": "1만+회"
+    "label": "헐 시티 대 리버풀",
+    "metric": "5천+회"
   }
 ];
 
@@ -161,4 +141,3 @@ export const topics = [
 // Only articles with specific, documented short/video references occupy the primary discovery feed.
 export const videoDiscoveries:Story[] = [toast,campus,kancho,cake,extra,lantern];
 export const searchDiscoveries:Story[] = stories.filter(s=>!videoDiscoveries.includes(s));
-
