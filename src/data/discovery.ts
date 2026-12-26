@@ -1,3 +1,4 @@
+import oneulSugeoPriceArea from './discover/oneul-sugeo-price-area-2026.json';
 import bosingakNewYearBell from './discover/bosingak-new-year-bell-2026.json';
 import lottoOnlinePayout from './discover/lotto-online-payout-2027.json';
 import emart33rdSale from './discover/emart-33rd-sale-2026.json';
@@ -50,7 +51,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [bosingakNewYearBell,lottoOnlinePayout,emart33rdSale,daisoSheepSeries,tradersChristmasCake,jesusBirthdayCafe,emart24RoseMara,sungsimdangWaiting,seodoHo,wowShopPan,telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,emart33rdSale,daisoSheepSeries,tradersChristmasCake,jesusBirthdayCafe,emart24RoseMara,sungsimdangWaiting,seodoHo,wowShopPan,telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
