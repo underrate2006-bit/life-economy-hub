@@ -58,35 +58,25 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.27 07:56 KST",
-  "lastSuccess": "2026.12.27 07:56 KST",
+  "checkedAt": "2026.12.28 07:58 KST",
+  "lastSuccess": "2026.12.28 07:58 KST",
   "status": "갱신 완료"
 };
 export const editorialSignals = [
   {
     "label": "과메기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.26~12.26 · 12.27 확인",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.27~12.27 · 12.28 확인",
     "metric": "검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.26~12.26 인기검색어",
-    "signalHref": "https://www.youtube.com/watch?v=FxMHjUWfUGE",
-    "signalLabel": "MBN 뉴스 12.09 과메기 영상 · 공개 검색 결과에 19,604 조회 표시(12.27 확인, 영상 전체 조회수, 상품별 판매량 아님)"
-  },
-  {
-    "label": "칸쵸호빵",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.26~12.26 · 12.27 확인",
-    "metric": "검색어 20위",
-    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.26~12.26 인기검색어",
-    "signalHref": "https://www.youtube.com/watch?v=03TCiTmuk7w",
-    "signalLabel": "12.05 신상 먹거리 공개 영상 · 검색 결과 143,847 조회 표시(12.27 확인, 영상 전체 조회·상품별 반응 아님)"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.27~12.27 인기검색어",
+    "signalHref": "https://ranktube.co.kr/video/Vmh2ZzOoJHg",
+    "signalLabel": "먹보스 쭈엽이 12.25 과메기 먹방 · RankTube 유튜브 공개 통계 12.26 16:27 조회 159,750회(판매량 아님, 12.28 확인)"
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.27 07:55 KST",
-  "lastSuccess": "2026.12.27 07:55 KST",
+  "checkedAt": "2026.12.28 07:57 KST",
+  "lastSuccess": "2026.12.28 07:57 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -94,24 +84,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "오은영",
-    "metric": "10만+회"
-  },
-  {
-    "label": "토트넘 대 본머스",
+    "label": "맨유 대 노팅엄 포레스트",
     "metric": "2만+회"
   },
   {
-    "label": "손영권",
-    "metric": "1만+회"
+    "label": "치마",
+    "metric": "2만+회"
   },
   {
-    "label": "신동엽",
-    "metric": "1만+회"
+    "label": "날씨",
+    "metric": "50만+회"
   },
   {
-    "label": "헐 시티 대 리버풀",
-    "metric": "5천+회"
+    "label": "대한민국 공소 청",
+    "metric": "2만+회"
+  },
+  {
+    "label": "서희원",
+    "metric": "2만+회"
   }
 ];
 
