@@ -1,3 +1,4 @@
+import climateCardIncheonAirport from './discover/climate-card-incheon-airport-2026.json';
 import oneulSugeoPriceArea from './discover/oneul-sugeo-price-area-2026.json';
 import bosingakNewYearBell from './discover/bosingak-new-year-bell-2026.json';
 import lottoOnlinePayout from './discover/lotto-online-payout-2027.json';
@@ -38,7 +39,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
+export const stories:Story[] = [climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
