@@ -127,6 +127,12 @@ export const topics = [
 
 // 홈 첫 화면 리드 1번: 연말·행사 짧은 글이 아니라 제도·상시 글(비대면진료)을 고정으로 노출한다.
 export const leadStory:Story = telemedicine;
-// Only articles with specific, documented short/video references occupy the primary discovery feed.
-export const videoDiscoveries:Story[] = [campus,cake,extra,lantern];
-export const searchDiscoveries:Story[] = stories.filter(s=>s!==leadStory&&!videoDiscoveries.includes(s));
+// 리드 바로 아래 4칸: 생활·돈·제도·소비 판단표(C그룹) 핵심 4편만 노출한다.
+export const videoDiscoveries:Story[] = [lottoOnlinePayout,cpiRevision,humidifier,laundryPod];
+// '살까 말까, 구매 전에' 그리드: 상시 구매 가이드(C그룹) 6편.
+export const evergreenDiscoveries:Story[] = [vacuum,usbCable,powerbank,towel,lightDownInner,hojicha];
+// '지금 궁금한 트렌드' 그리드: 남은 C그룹 3편을 앞에, B그룹(문화·패션·먹거리)은 뒤에 둔다. 위 목록에 없는 새 글은 뒤에 자동으로 붙는다.
+const recentHomeOrder:Story[] = [modu,bosingakNewYearBell,seodoHo,undirtyDrytic,campus,cake,extra,lantern,legwarmer,fashion,skirt,gwamegi,oneulSugeoPriceArea,sungsimdangWaiting];
+const homeListed=new Set<Story>([leadStory,...videoDiscoveries,...evergreenDiscoveries,...recentHomeOrder]);
+export const recentDiscoveries:Story[] = [...recentHomeOrder,...stories.filter(s=>!homeListed.has(s))];
+export const searchDiscoveries:Story[] = [...evergreenDiscoveries,...recentDiscoveries];
