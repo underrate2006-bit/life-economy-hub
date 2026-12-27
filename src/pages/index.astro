@@ -1,11 +1,11 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../components/DiscoveryCard.astro";
-import { leadStory, videoDiscoveries, searchDiscoveries, fields, editorialSignals as signals, googleSnapshot, consumerTrendMeta, googleTrendMeta } from "../data/discovery";
+import { leadStory, videoDiscoveries, evergreenDiscoveries, recentDiscoveries, fields, editorialSignals as signals, googleSnapshot, consumerTrendMeta, googleTrendMeta } from "../data/discovery";
 const lead=leadStory;
 const rest=videoDiscoveries;
-const evergreen=searchDiscoveries.filter(s=>s.evergreen);
-const recent=searchDiscoveries.filter(s=>!s.evergreen);
+const evergreen=evergreenDiscoveries;
+const recent=recentDiscoveries;
 ---
 <DiscoverLayout title="SNS 소비 트렌드와 구매 가이드" description="SNS에서 스쳐 지나간 궁금증을 한 발 더 깊이. 화제의 영상, 문화, 먹거리, 패션, 신기한 기술을 발견하는 트렌드 매거진 PICKLOG." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home magazine-home">
@@ -13,7 +13,7 @@ const recent=searchDiscoveries.filter(s=>!s.evergreen);
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">오늘의 추천 기사</h1><a href="/trend/">전체 기사 ↗</a></div>
    <DiscoveryCard story={lead} lead />
   </section>
-  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">영상에서 발견한 이야기</h2><a href="/trend/">더 보기 ↗</a></div>
+  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">먼저 볼 생활·소비 판단표</h2><a href="/trend/">더 보기 ↗</a></div>
    <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
   <section class="daily-chart" aria-labelledby="signal-title">
