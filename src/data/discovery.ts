@@ -3,10 +3,8 @@ import bosingakNewYearBell from './discover/bosingak-new-year-bell-2026.json';
 import lottoOnlinePayout from './discover/lotto-online-payout-2027.json';
 import sungsimdangWaiting from './discover/sungsimdang-strawberry-siru-waiting.json';
 import seodoHo from './discover/seodo-ho-seoul-box.json';
-import wowShopPan from './discover/wow-shop-happycall-pan.json';
 import telemedicine from './discover/telemedicine-2026-rules.json';
 import cpiRevision from './discover/cpi-2025-revision.json';
-import amiHannam from './discover/ami-hannam-hot-chocolate.json';
 import undirtyDrytic from './discover/undirty-drytic-dada-pink.json';
 import lightDownInner from './discover/light-down-inner.json';
 import usbCable from './discover/usb-c-cable.json';
@@ -14,21 +12,15 @@ import laundryPod from './discover/laundry-pod-cost.json';
 import powerbank from './discover/powerbank.json';
 import hojicha from './discover/hojicha.json';
 import humidifier from './discover/humidifier.json';
-import selfGift from './discover/self-gift.json';
 import campus from './discover/campus.json';
-import toast from './discover/toast.json';
 import vacuum from './discover/vacuum.json';
 import towel from './discover/towel.json';
-import tiramisu from './discover/tiramisu.json';
 import legwarmer from './discover/legwarmer.json';
-import daiso from './discover/daiso.json';
 import modu from './discover/modu.json';
 import gwamegi from './discover/gwamegi.json';
 import skirt from './discover/skirt.json';
 import lantern from './discover/lantern.json';
-import kancho from './discover/kancho.json';
 import cake from './discover/cake.json';
-import city from './discover/city.json';
 import extra from './discover/extra.json';
 import fashion from './discover/fashion.json';
 
@@ -46,7 +38,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,wowShopPan,telemedicine,cpiRevision,amiHannam,undirtyDrytic,lightDownInner,toast,campus,kancho,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,selfGift,vacuum,towel,tiramisu,legwarmer,daiso,fashion,city,gwamegi,skirt,modu];
+export const stories:Story[] = [oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
@@ -133,6 +125,8 @@ export const topics = [
  {id:'winter-style',label:'겨울 패션'},
 ];
 
+// 홈 첫 화면 리드 1번: 연말·행사 짧은 글이 아니라 제도·상시 글(비대면진료)을 고정으로 노출한다.
+export const leadStory:Story = telemedicine;
 // Only articles with specific, documented short/video references occupy the primary discovery feed.
-export const videoDiscoveries:Story[] = [toast,campus,kancho,cake,extra,lantern];
-export const searchDiscoveries:Story[] = stories.filter(s=>!videoDiscoveries.includes(s));
+export const videoDiscoveries:Story[] = [campus,cake,extra,lantern];
+export const searchDiscoveries:Story[] = stories.filter(s=>s!==leadStory&&!videoDiscoveries.includes(s));
