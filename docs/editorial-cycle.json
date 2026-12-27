@@ -2,26 +2,20 @@
   "baselineExistingArticles": [
     "src/data/discover/cake.json",
     "src/data/discover/campus.json",
-    "src/data/discover/city.json",
     "src/data/discover/culinary.json",
-    "src/data/discover/daiso.json",
     "src/data/discover/extra.json",
     "src/data/discover/fashion.json",
     "src/data/discover/gwamegi.json",
     "src/data/discover/hojicha.json",
     "src/data/discover/humidifier.json",
     "src/data/discover/inpeace.json",
-    "src/data/discover/kancho.json",
     "src/data/discover/lantern.json",
     "src/data/discover/laundry-pod-cost.json",
     "src/data/discover/legwarmer.json",
     "src/data/discover/meringue.json",
     "src/data/discover/modu.json",
     "src/data/discover/powerbank.json",
-    "src/data/discover/self-gift.json",
     "src/data/discover/skirt.json",
-    "src/data/discover/tiramisu.json",
-    "src/data/discover/toast.json",
     "src/data/discover/towel.json",
     "src/data/discover/ube.json",
     "src/data/discover/usb-c-cable.json",
@@ -45,15 +39,6 @@
     "src/pages/posts/year-end-tax-checklist.astro"
   ],
   "reviews": {
-    "src/data/discover/ami-hannam-hot-chocolate.json": {
-      "concept": "SNS 소비 트렌드 매거진: 검색 후 실제 방문·구매 판단에 필요한 조건을 구체적으로 전달.",
-      "trendAndSources": "뮤즈 TREND-01과 파이낸셜뉴스·미디어펜 동일 발표 출처, 삼성물산·SSF샵 공식 확인; 직접 행사 공지 미확인 공개",
-      "draft": "피클 검수 확정 커밋 759a536 원고에서 JSON 변환; 제목·메타·공식 숫자·조건 및 출처 유지, 중복 표시 금액은 표에 통합.",
-      "factTonePolicyReview": "피클 실수정 및 사용자 발행 승인 확인; 공식 출처·가격·문체·문단·제휴 비노출 대조, 무상표 AI 이미지 사용.",
-      "seo": "title/short 일치, 핵심 검색어 및 메타 80자 이하, 기존 공개 목록·RSS·canonical·sitemap 신규 경로 등록, 관련 글 지정.",
-      "mobileVisualReview": "AI 연출 컷 1200×800 WebP 및 고지 확인. Cloudflare PR #31 프리뷰 8912ab9에서 실제 390/360px iframe 6개 검수 통과(본문 유효폭 375/345px, 가로 넘침·제목/본문 잘림 0, 표 너비 341/311px, 이미지 로드 1200px, 출처 펼침/목차 작동, 관련 글 각 3개, 제휴 0). FAQ는 원고에 있는 2편 각 2문답 확인, 경량패딩 원고 FAQ 없음.",
-      "publishPlan": "PR #31 사용자 승인 범위에서 빌드/모바일 및 출처 최종 확인 후에만 main 병합; 라이브·sitemap·RSS 확인 후 성과 기록."
-    },
     "src/data/discover/undirty-drytic-dada-pink.json": {
       "concept": "SNS 소비 트렌드 매거진: 검색 후 실제 방문·구매 판단에 필요한 조건을 구체적으로 전달.",
       "trendAndSources": "TREND-01에서 채택; 제조사 공식 두 색상 가격·배송 및 관리법 대조, 직접 성능 시험 미실시",
@@ -97,15 +82,6 @@
       "factTonePolicyReview": "MMCA 공식 공지의 날짜(2026.12.21~2027.3.28, 본전시 2026.8.27~2027.2.9), 관람료 8,000원·온라인 10% 할인, 매주 월요일 18시 일주일 단위 오픈·1인 4명, 관람시간과 휴관일을 대조. 서울박스 별도 예약 여부는 공지에 없어 미확인으로 명시. 해요체 통일, 금지 표현·번역투·면책 도배 없음, 제휴 링크·문구 0건.",
       "seo": "제목 31자(공백 포함)로 앞 13자에 핵심 검색어 '서도호 서울박스 21일 공개', 뒤 '아파트 A 전체가 한자리에' 훅 배치, short 일치, 메타 설명 77자, 키워드 5개, 주제 '서울 겨울 나들이' 연결, 목록·RSS·sitemap 자동 포함.",
       "mobileVisualReview": "AI 연출 컷 1200×800 WebP·글자/로고 없음·고지 확인. Cloudflare Workers Builds SUCCESS(61e6a95) 프리뷰 https://feat-picklog-2026-12-21-life-economy-hub.underrate.workers.dev/trend/read/seodo-ho-seoul-box/ 에서 390/360px iframe 실측: 문서 client=scroll 375/345로 가로 넘침 0, 본문 44문단 최대 3줄(390px 1줄 6·2줄 32·3줄 6 / 360px 1줄 3·2줄 29·3줄 12, 4줄 이상 0건), FAQ 5문답 최대 3줄, 표 341/311px 내부 스크롤 없음, 대표 이미지 1200×800 정상 로드, 출처 7건·#서울겨울나들이 태그·관련 기사 3개 표시, 제휴 링크·문구 0건.",
-      "publishPlan": "병합 금지. PR 검토 후 민병훈님 승인 시에만 main 병합 및 라이브 발행."
-    },
-    "src/data/discover/wow-shop-happycall-pan.json": {
-      "concept": "PICKLOG 구매 전 비교: SSG닷컴 와우샵에서 12월 17일 공식 판매를 시작한 해피콜 라이트 IH 프라이팬 24cm의 5천원 가격과 배송비·쿠폰·카드혜택 조건을 실제 지출 기준으로 따진다.",
-      "trendAndSources": "협업 보드 TREND-02 12월 21일 07:57 지피티 후보 ①(와우샵 해피콜 라이트 IH 프라이팬 24cm)을 직접 확인. 신세계그룹 뉴스룸 SSG닷컴 와우샵 브랜드관 오픈 발표(12.17), 이마트몰·G마켓 상품 페이지, G마켓 스타배송 목록, 한국경제TV 보도를 직접 대조. sitemap 기존 글에 와우샵·해피콜 프라이팬 없음.",
-      "draft": "피클이 처음부터 직접 작성. 와우샵 상품 소개와 시범 운영 데이터, 배송비 포함 실제 금액과 구매 수량 제한, 쿠폰·카드혜택 조건 비교, 구매 전 체크리스트, FAQ 5문답 순. 판정 박스(픽로그의 결론)에 하나만 살 때의 실지출을 먼저 제시.",
-      "factTonePolicyReview": "이마트몰 페이지의 최적가 5,000원·카드혜택가 4,750원(SSG PAY 7만원 이상 결제, 삼성 계열 4개 카드·SSG.COM 삼성카드)과 배송비 3,000원·3만원 이상 무료·제주/도서산간 추가, G마켓 5,000원·5% 쿠폰가 4,750원·최대 4개·22일 도착보장(강남구 역삼동 기준), SSG 3천원 쿠폰(2만원 이상·선착순)을 대조. 품절 표시 없음은 21일 오전 확인 시점으로 한정. 해요체 통일, 제휴 링크·문구 0건.",
-      "seo": "제목 31자(공백 포함)로 앞 15자 핵심 검색어 '와우샵 해피콜 IH 프라이팬' 뒤 '5천원, 하나만 사면 8천원' 손해 방지 훅 배치, short 일치, 메타 설명 75자, 키워드 5개, 주제 '구매 전 확인' 연결, nextPick 캡슐 세탁세제 1회 비용, 목록·RSS·sitemap 자동 포함.",
-      "mobileVisualReview": "AI 연출 컷 1200×800 WebP·글자/로고 없음·고지 확인. Cloudflare Workers Builds SUCCESS(1fc0704·61e6a95 동일 본문) 프리뷰 https://feat-picklog-2026-12-21-life-economy-hub.underrate.workers.dev/trend/read/wow-shop-happycall-pan/ 에서 390/360px iframe 실측: 문서 client=scroll 375/345로 가로 넘침 0, 본문 33문단 최대 3줄(390px 1줄 5·2줄 22·3줄 6 / 360px 1줄 4·2줄 20·3줄 9, 4줄 이상 0건), FAQ 5문답 최대 3줄, 체크리스트 6항목 최대 3줄(390px 전부 2줄), 표 341/311px 내부 스크롤 없음, 대표 이미지 1200×800 정상 로드, 출처 5건·#구매전확인 태그·nextPick 캡슐 세탁세제 카드·관련 기사 3개 표시, 제휴 링크·문구 0건.",
       "publishPlan": "병합 금지. PR 검토 후 민병훈님 승인 시에만 main 병합 및 라이브 발행."
     },
     "src/data/discover/sungsimdang-strawberry-siru-waiting.json": {

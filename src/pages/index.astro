@@ -1,8 +1,9 @@
 ---
 import DiscoverLayout from "../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../components/DiscoveryCard.astro";
-import { videoDiscoveries, searchDiscoveries, fields, editorialSignals as signals, googleSnapshot, consumerTrendMeta, googleTrendMeta } from "../data/discovery";
-const [lead,...rest]=videoDiscoveries;
+import { leadStory, videoDiscoveries, searchDiscoveries, fields, editorialSignals as signals, googleSnapshot, consumerTrendMeta, googleTrendMeta } from "../data/discovery";
+const lead=leadStory;
+const rest=videoDiscoveries;
 const evergreen=searchDiscoveries.filter(s=>s.evergreen);
 const recent=searchDiscoveries.filter(s=>!s.evergreen);
 ---
