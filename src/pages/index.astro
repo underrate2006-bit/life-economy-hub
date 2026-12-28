@@ -35,7 +35,7 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
   <nav class="home-jump" aria-label="홈 주요 콘텐츠"><span>SNS에서 화제인 먹거리·패션·문화</span><div><a href="#signal-title">검색 트렌드 ↓</a><a href="#guides-title">구매 전 비교 ↓</a></div></nav>
   <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">오늘의 추천 기사</h1><a href="/trend/">전체 기사 ↗</a></div>
    {evidence && <div class="lead-context">
-    <a href={evidence.sourceHref}>{evidence.label} · {evidence.metric}</a>
+    <a href={evidence.sourceHref}>{evidence.label} · {evidence.leadMetric ?? evidence.metric}</a>
     <span>{evidence.source}</span>
     <a href={evidence.signalHref}>{evidence.signalLabel} ↗</a>
    </div>}
