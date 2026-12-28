@@ -33,11 +33,11 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
 <DiscoverLayout title="SNS 소비 트렌드와 구매 가이드" description="SNS에서 스쳐 지나간 궁금증을 한 발 더 깊이. 화제의 영상, 문화, 먹거리, 패션, 신기한 기술을 발견하는 트렌드 매거진 PICKLOG." image={lead.image} imageAlt={lead.alt}>
  <main id="main" class="wrap home magazine-home">
   <nav class="home-jump" aria-label="홈 주요 콘텐츠"><span>SNS에서 눈길을 끈 먹거리, 패션, 문화 이야기</span><div><a href="#signal-title">검색 트렌드 ↓</a><a href="#guides-title">구매 전 비교 ↓</a></div></nav>
-  <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">PICKLOG가 고른 이야기</h1><a href="/trend/">전체 기사 ↗</a></div>
+  <section class="featured" aria-labelledby="featured-title"><div class="section-title"><h1 id="featured-title">{evidence ? "검색어로 보는 트렌드" : "PICKLOG 추천"}</h1><a href="/trend/">전체 기사 ↗</a></div>
    {evidence && <div class="lead-context">
     <a href={evidence.sourceHref}>{evidence.label} · {evidence.metric}</a>
     <span>{evidence.source}</span>
-    <a href={evidence.signalHref}>관련 자료 ↗</a>
+    <a href={evidence.signalHref}>{evidence.signalLabel.replace(/ · RankTube 유튜브 공개 통계 (.*?) 조회 ([\d,]+)회\(.*\)$/, " · $1 기준 조회 $2회")} ↗</a>
    </div>}
    <DiscoveryCard story={lead} lead />
   </section>
@@ -49,7 +49,7 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
     <div class="chart-panel consumer-panel"><p class="chart-context">{consumerTrendMeta.status} · 최종 데이터 {consumerTrendMeta.lastSuccess} · 확인 {consumerTrendMeta.checkedAt}</p><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부가 고른 항목이며 종합 순위가 아니에요. 검색어 순위는 각 네이버 쇼핑 분야 내 순위로, 판매량·검색 횟수는 아니에요. 스미스랩 수치는 네이버 쇼핑인사이트를 재집계한 공개 자료이며, SNS 자료는 관심 신호로만 확인했어요.</p>{signals.map(r=><p><b>{r.label}</b> · <a href={r.sourceHref}>{r.sourceLabel}</a> · <a href={r.signalHref}>{r.signalLabel}</a></p>)}</details></div>
     <div class="chart-panel google-panel"><p class="chart-context">{googleTrendMeta.status} · 최종 데이터 {googleTrendMeta.lastSuccess} · 확인 {googleTrendMeta.checkedAt}</p><p class="chart-context">Google Trends {googleTrendMeta.period} · {googleTrendMeta.order}</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>Google Trends 공식 화면의 관련성 정렬 첫 5개 항목이에요. 숫자는 검색량 구간(회)이며 정확한 검색량이나 전체 검색 순위가 아니에요. 최근 24시간은 달력상 전일 집계와 달라요.</p><a href={googleTrendMeta.sourceHref}>Google Trends 원본</a> · <a href="https://support.google.com/trends/answer/3076011">공식 집계 안내</a></details></div>
   </section>
-  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">다른 분야도 둘러보세요</h2><a href="/trend/">더 보기 ↗</a></div>
+  <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">분야별 추천</h2><a href="/trend/">더 보기 ↗</a></div>
    <div class="mag-grid">{rest.map(s=><DiscoveryCard story={s}/>)}</div>
   </section>
   <section class="mag-feed buying-feed" aria-labelledby="guides-title"><div class="section-title"><h2 id="guides-title">살까 말까, 구매 전에</h2><a href="/trend/#topic-smart-shopping">비교 기사 전체 ↗</a></div><div class="mag-grid evergreen-grid">{evergreen.map(s=><DiscoveryCard story={s}/>)}</div></section>
@@ -60,6 +60,15 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
 </DiscoverLayout>
 
 <style>
+.lead-context a:last-child{font-size:13px;color:var(--muted);text-decoration:none;word-break:keep-all}
+@media(max-width:680px){
+  :global(.mast .top){display:block;height:auto;padding-top:14px;padding-bottom:4px}
+  :global(.mast .top nav){width:100%;display:flex;flex-wrap:wrap;gap:0 clamp(6px,calc(13vw - 38px),15px);overflow:visible}
+  :global(.mast .top nav a){display:inline-flex;align-items:center;min-height:40px;font-size:clamp(12px,3.33vw,14px)}
+  .home-jump span{display:none}
+  :global(.mast .top .logo){display:inline-block;margin-top:8px}
+}
+
 .lead-context{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 14px;overflow-wrap:anywhere}
 .lead-context a{color:var(--accent);font-weight:700;text-underline-offset:3px}
 .lead-context a:first-child{font-size:16px}
