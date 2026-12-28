@@ -65,8 +65,9 @@ export const consumerTrendMeta = {
 export const editorialSignals = [
   {
     "label": "과메기",
-    "source": "네이버 데이터랩 쇼핑인사이트 · 11.27~12.27 · 12.28 확인",
-    "metric": "네이버 식품 인기검색어 1위",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.27~12.27 · 12.28 확인",
+    "metric": "인기검색어 1위",
+    "leadMetric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceLabel": "네이버 데이터랩 공식 · 식품 11.27~12.27 인기검색어",
