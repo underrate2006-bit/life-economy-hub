@@ -58,26 +58,26 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.28 07:58 KST",
-  "lastSuccess": "2026.12.28 07:58 KST",
+  "checkedAt": "2026.12.29 07:55 KST",
+  "lastSuccess": "2026.12.29 07:55 KST",
   "status": "갱신 완료"
 };
 export const editorialSignals = [
   {
     "label": "과메기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.27~12.27 · 12.28 확인",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.28~12.28 · 12.29 확인",
     "metric": "인기검색어 1위",
     "leadMetric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.27~12.27 인기검색어",
-    "signalHref": "https://ranktube.co.kr/video/Vmh2ZzOoJHg",
-    "signalLabel": "먹보스 쭈엽이 12.25 과메기 먹방 · 유튜브 공개 조회수 159,750회 (12.26 16:27 기준 · RankTube)"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.28~12.28 인기검색어",
+    "signalHref": "https://ranktube.co.kr/video/LX5FHAAHnms",
+    "signalLabel": "삼대장 12.19 과메기 먹방 · 유튜브 공개 조회수 209,778회 (12.28 기준 · RankTube)"
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.28 07:57 KST",
-  "lastSuccess": "2026.12.28 07:57 KST",
+  "checkedAt": "2026.12.29 07:54 KST",
+  "lastSuccess": "2026.12.29 07:54 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -85,24 +85,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "맨유 대 노팅엄 포레스트",
-    "metric": "2만+회"
+    "label": "사미자",
+    "metric": "1만+회"
   },
   {
-    "label": "치마",
-    "metric": "2만+회"
+    "label": "카리나",
+    "metric": "1만+회"
   },
   {
-    "label": "날씨",
-    "metric": "50만+회"
+    "label": "권영선",
+    "metric": "5천+회"
   },
   {
-    "label": "대한민국 공소 청",
-    "metric": "2만+회"
+    "label": "삼성",
+    "metric": "5천+회"
   },
   {
-    "label": "서희원",
-    "metric": "2만+회"
+    "label": "관세사",
+    "metric": "5천+회"
   }
 ];
 
