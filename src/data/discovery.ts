@@ -65,13 +65,13 @@ export const consumerTrendMeta = {
 export const editorialSignals = [
   {
     "label": "과메기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.27~12.27 · 12.28 확인",
-    "metric": "검색어 1위",
+    "source": "네이버 데이터랩 쇼핑인사이트 · 11.27~12.27 · 12.28 확인",
+    "metric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceLabel": "네이버 데이터랩 공식 · 식품 11.27~12.27 인기검색어",
     "signalHref": "https://ranktube.co.kr/video/Vmh2ZzOoJHg",
-    "signalLabel": "먹보스 쭈엽이 12.25 과메기 먹방 · RankTube 유튜브 공개 통계 12.26 16:27 조회 159,750회(판매량 아님, 12.28 확인)"
+    "signalLabel": "먹보스 쭈엽이 12.25 과메기 먹방 · 유튜브 공개 조회수 159,750회 (12.26 16:27 기준 · RankTube)"
   }
 ];
 export const googleTrendMeta = {
