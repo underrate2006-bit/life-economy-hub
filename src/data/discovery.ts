@@ -68,27 +68,67 @@ export const trendReport = {
 };
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
+type EditorialSignal = {
+  label:string; source:string; metric:string; leadMetric?:string; href:string;
+  sourceHref:string; sourceLabel:string; signalHref?:string; signalLabel?:string;
+};
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.30 07:56 KST",
-  "lastSuccess": "2026.12.30 07:56 KST",
+  "checkedAt": "2026.12.31 07:18 KST",
+  "lastSuccess": "2026.12.31 07:18 KST",
   "status": "갱신 완료"
 };
-export const editorialSignals = [
+// 네이버 데이터랩 쇼핑인사이트 공식 화면(분야 통계)에서 서로 다른 5개 분야의 인기검색어 1위.
+// 집계 기간은 2026.11.30~2026.12.30(일간·전체·PC+모바일), 확인 2026.12.31 07:18 KST.
+export const editorialSignals:EditorialSignal[] = [
   {
     "label": "과메기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.29~12.29 · 12.30 확인",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.30~12.30 · 12.31 확인",
     "metric": "인기검색어 1위",
     "leadMetric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.29~12.29 인기검색어",
-    "signalHref": "https://ranktube.co.kr/video/LX5FHAAHnms",
-    "signalLabel": "삼대장 12.19 과메기 먹방 · 유튜브 공개 조회수 212,386회 (12.29 기준 · RankTube)"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.30~12.30 인기검색어 1위"
+  },
+  {
+    "label": "텀블러",
+    "source": "네이버 쇼핑인사이트 · 생활/건강 · 11.30~12.30 · 12.31 확인",
+    "metric": "인기검색어 1위",
+    "leadMetric": "네이버 생활/건강 인기검색어 1위",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 생활/건강 11.30~12.30 인기검색어 1위"
+  },
+  {
+    "label": "ahc아이크림",
+    "source": "네이버 쇼핑인사이트 · 화장품/미용 · 11.30~12.30 · 12.31 확인",
+    "metric": "인기검색어 1위",
+    "leadMetric": "네이버 화장품/미용 인기검색어 1위",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 화장품/미용 11.30~12.30 인기검색어 1위"
+  },
+  {
+    "label": "나이키운동화",
+    "source": "네이버 쇼핑인사이트 · 패션잡화 · 11.30~12.30 · 12.31 확인",
+    "metric": "인기검색어 1위",
+    "leadMetric": "네이버 패션잡화 인기검색어 1위",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 패션잡화 11.30~12.30 인기검색어 1위"
+  },
+  {
+    "label": "노스페이스패딩",
+    "source": "네이버 쇼핑인사이트 · 스포츠/레저 · 11.30~12.30 · 12.31 확인",
+    "metric": "인기검색어 1위",
+    "leadMetric": "네이버 스포츠/레저 인기검색어 1위",
+    "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
+    "sourceLabel": "네이버 데이터랩 공식 · 스포츠/레저 11.30~12.30 인기검색어 1위"
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.30 07:52 KST",
-  "lastSuccess": "2026.12.30 07:52 KST",
+  "checkedAt": "2026.12.31 07:16 KST",
+  "lastSuccess": "2026.12.31 07:16 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -96,24 +136,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "삼성전기",
+    "label": "새해 전야",
     "metric": "2만+회"
   },
   {
-    "label": "성빈",
+    "label": "테슬라",
     "metric": "2만+회"
   },
   {
-    "label": "토트넘 대 브라이턴",
-    "metric": "2만+회"
+    "label": "뉴스",
+    "metric": "5만+회"
   },
   {
-    "label": "풍자",
+    "label": "김태희",
     "metric": "1만+회"
   },
   {
-    "label": "mbc 방송연예대상",
-    "metric": "5천+회"
+    "label": "맨유 대 선덜랜드",
+    "metric": "1만+회"
   }
 ];
 
