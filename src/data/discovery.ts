@@ -1,6 +1,9 @@
 import minimumWage2027NetPay from './discover/minimum-wage-2027-net-pay.json';
 import employmentInsuranceIncomeBase2027 from './discover/employment-insurance-income-base-2027.json';
 import seollal2027KtxBooking from './discover/seollal-2027-ktx-booking.json';
+import dunePartThreeBehind2026 from './discover/dune-part-three-behind-2026.json';
+import avengersDoomsdayBehind2026 from './discover/avengers-doomsday-behind-2026.json';
+import harryPotterSeriesBehind2027 from './discover/harry-potter-series-behind-2027.json';
 import naverDunamuMergerBlocked2026 from './discover/naver-dunamu-merger-blocked-2026.json';
 import paperCartonRecycling2027 from './discover/paper-carton-recycling-2027.json';
 import esDevlinComeHomeAgain from './discover/es-devlin-come-home-again-2027.json';
@@ -49,7 +52,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [minimumWage2027NetPay,employmentInsuranceIncomeBase2027,seollal2027KtxBooking,naverDunamuMergerBlocked2026,paperCartonRecycling2027,esDevlinComeHomeAgain,samiJaHealthInsurance,customsBrokerExamRefund2027,ktxMissedRefund10min,mobileDriverLicensePhoneChange,climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
+export const stories:Story[] = [dunePartThreeBehind2026,avengersDoomsdayBehind2026,harryPotterSeriesBehind2027,minimumWage2027NetPay,employmentInsuranceIncomeBase2027,seollal2027KtxBooking,naverDunamuMergerBlocked2026,paperCartonRecycling2027,esDevlinComeHomeAgain,samiJaHealthInsurance,customsBrokerExamRefund2027,ktxMissedRefund10min,mobileDriverLicensePhoneChange,climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.filter(s=>!s.noindex).map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
