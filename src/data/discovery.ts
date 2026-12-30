@@ -69,26 +69,26 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.30 07:56 KST",
-  "lastSuccess": "2026.12.30 07:56 KST",
+  "checkedAt": "2026.12.31 07:52 KST",
+  "lastSuccess": "2026.12.31 07:52 KST",
   "status": "갱신 완료"
 };
 export const editorialSignals = [
   {
     "label": "과메기",
-    "source": "네이버 쇼핑인사이트 · 식품 · 11.29~12.29 · 12.30 확인",
+    "source": "네이버 쇼핑인사이트 · 식품 · 11.30~12.30 · 12.31 확인",
     "metric": "인기검색어 1위",
     "leadMetric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.29~12.29 인기검색어",
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.30~12.30 인기검색어",
     "signalHref": "https://ranktube.co.kr/video/LX5FHAAHnms",
-    "signalLabel": "삼대장 12.19 과메기 먹방 · 유튜브 공개 조회수 212,386회 (12.29 기준 · RankTube)"
+    "signalLabel": "삼대장 12.19 과메기 먹방 · 유튜브 공개 조회수 214,746회 (12.30 기준 · RankTube)"
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.30 07:52 KST",
-  "lastSuccess": "2026.12.30 07:52 KST",
+  "checkedAt": "2026.12.31 07:51 KST",
+  "lastSuccess": "2026.12.31 07:51 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -96,24 +96,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "삼성전기",
+    "label": "새해 전야",
     "metric": "2만+회"
   },
   {
-    "label": "성빈",
+    "label": "테슬라",
     "metric": "2만+회"
   },
   {
-    "label": "토트넘 대 브라이턴",
-    "metric": "2만+회"
-  },
-  {
-    "label": "풍자",
+    "label": "김태희",
     "metric": "1만+회"
   },
   {
-    "label": "mbc 방송연예대상",
-    "metric": "5천+회"
+    "label": "뉴스",
+    "metric": "5만+회"
+  },
+  {
+    "label": "서인영",
+    "metric": "5만+회"
   }
 ];
 
