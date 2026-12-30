@@ -52,7 +52,7 @@ export type Story = {
 export const stories:Story[] = [minimumWage2027NetPay,employmentInsuranceIncomeBase2027,seollal2027KtxBooking,naverDunamuMergerBlocked2026,paperCartonRecycling2027,esDevlinComeHomeAgain,samiJaHealthInsurance,customsBrokerExamRefund2027,ktxMissedRefund10min,mobileDriverLicensePhoneChange,climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
-export const fields = [...new Map(stories.map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
+export const fields = [...new Map(stories.filter(s=>!s.noindex).map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
 export const trendReport = {
  date:'2026-12-15',
  source:'https://partnerlounge.kakaostyle.com/top-searched/weeklytrend-2026-december3',
@@ -127,8 +127,8 @@ export const topics = [
  {id:'winter-style',label:'겨울 패션'},
 ];
 
-// 홈 첫 화면 리드 1번: 연말·행사 짧은 글이 아니라 제도·상시 글(비대면진료)을 고정으로 노출한다.
-export const leadStory:Story = telemedicine;
+// 홈 첫 화면 리드 1번: 연말·행사 짧은 글이 아니라 최신 제도 핵심 글(2027 최저임금 실수령액)을 고정으로 노출한다. 과메기 검색 신호가 리드를 덮어쓰지 않게 index.astro에서 leadStory를 맨 앞에 둔다.
+export const leadStory:Story = minimumWage2027NetPay;
 // 리드 바로 아래 4칸: 생활·돈·제도·소비 판단표(C그룹) 핵심 4편만 노출한다.
 export const videoDiscoveries:Story[] = [lottoOnlinePayout,cpiRevision,humidifier,laundryPod];
 // '살까 말까, 구매 전에' 그리드: 상시 구매 가이드(C그룹) 6편.

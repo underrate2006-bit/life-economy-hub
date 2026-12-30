@@ -15,7 +15,8 @@ const pairs = signals.map(signal => {
 const matches = pairs.flatMap(pair => pair ? [pair.story] : []);
 const picks = pool.filter(item => ['culture','food','tech','fashion','experience'].includes(item.field)
   && !evergreenDiscoveries.includes(item)).sort((a,b) => b.date.localeCompare(a.date));
-const [lead,...others] = [...new Set([...matches,...picks,...pool])];
+// 고정 리드(leadStory)를 항상 맨 앞에 둔다. 검색 신호(matches)나 날짜순 후보(picks)가 리드를 덮어쓰지 않는다.
+const [lead,...others] = [...new Set([leadStory,...matches,...picks,...pool])].filter(item => !item.noindex);
 const evidence = pairs.find(pair => pair?.story === lead)?.signal;
 // Give different beats a place before repeating the lead category.
 const candidates = others.filter(item => matches.includes(item) || picks.includes(item));

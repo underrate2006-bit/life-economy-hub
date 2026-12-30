@@ -8,7 +8,7 @@ const esc = (s: string) =>
 
 export function GET({ site }: { site?: URL }) {
   const origin = site ? site.origin : "https://picklognote.com";
-  const items = [...stories.map(s=>({href:s.href,title:s.title,desc:s.metaDescription,cat:s.category,date:s.date})), ...posts]
+  const items = [...stories.filter(s=>!s.noindex).map(s=>({href:s.href,title:s.title,desc:s.metaDescription,cat:s.category,date:s.date})), ...posts]
     .map(
       (p) => `    <item>
       <title>${esc(p.title)}</title>
