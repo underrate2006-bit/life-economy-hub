@@ -38,7 +38,7 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
    {evidence && <div class="lead-context">
     <a href={evidence.sourceHref}>{evidence.label} · {evidence.leadMetric ?? evidence.metric}</a>
     <span>{evidence.source}</span>
-    <a href={evidence.signalHref}>{evidence.signalLabel} ↗</a>
+    {evidence.signalHref && evidence.signalLabel && <a href={evidence.signalHref}>{evidence.signalLabel} ↗</a>}
    </div>}
    <DiscoveryCard story={lead} lead />
   </section>
@@ -47,7 +47,7 @@ const recent = remaining.filter(item => !evergreen.includes(item)).sort((a,b) =>
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-consumer" checked />
     <input class="chart-radio" type="radio" name="chart-tab" id="chart-google" />
     <div class="chart-tabs"><label for="chart-consumer">소비 트렌드</label><label for="chart-google">구글 급상승</label></div>
-    <div class="chart-panel consumer-panel"><p class="chart-context">{consumerTrendMeta.status} · 최종 데이터 {consumerTrendMeta.lastSuccess} · 확인 {consumerTrendMeta.checkedAt}</p><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부가 고른 항목이며 종합 순위가 아니에요. 검색어 순위는 각 네이버 쇼핑 분야의 인기검색어 순위로, 판매량이나 검색 횟수는 아니에요.</p>{signals.map(r=><p><b>{r.label}</b> · <a href={r.sourceHref}>{r.sourceLabel}</a> · <a href={r.signalHref}>{r.signalLabel}</a></p>)}</details></div>
+    <div class="chart-panel consumer-panel"><p class="chart-context">{consumerTrendMeta.status} · 최종 데이터 {consumerTrendMeta.lastSuccess} · 확인 {consumerTrendMeta.checkedAt}</p><ul class="signal-rows">{signals.map(r=><li><a href={r.href}><b>{r.label}</b><small>{r.source}</small></a><strong>{r.metric}</strong></li>)}</ul><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>편집부가 고른 서로 다른 5개 네이버 쇼핑 분야의 인기검색어 1위예요. 종합 순위가 아니며 판매량이나 검색 횟수는 아니에요.</p>{signals.map(r=><p><b>{r.label}</b> · <a href={r.sourceHref}>{r.sourceLabel}</a>{r.signalHref && <a href={r.signalHref}>{r.signalLabel}</a>}</p>)}</details></div>
     <div class="chart-panel google-panel"><p class="chart-context">{googleTrendMeta.status} · 최종 데이터 {googleTrendMeta.lastSuccess} · 확인 {googleTrendMeta.checkedAt}</p><p class="chart-context">Google Trends {googleTrendMeta.period} · {googleTrendMeta.order}</p><ol class="signal-rows google-rows">{googleSnapshot.map((r,i)=><li><span class="google-rank">{i+1}</span><b>{r.label}</b><strong>{r.metric}</strong></li>)}</ol><details class="chart-evidence"><summary>집계 기준과 출처</summary><p>Google Trends 공식 화면의 관련성 정렬 첫 5개 항목이에요. 숫자는 검색량 구간(회)이며 정확한 검색량이나 전체 검색 순위가 아니에요. 최근 24시간은 달력상 전일 집계와 달라요.</p><a href={googleTrendMeta.sourceHref}>Google Trends 원본</a> · <a href="https://support.google.com/trends/answer/3076011">공식 집계 안내</a></details></div>
   </section>
   <section class="mag-feed" aria-labelledby="feed"><div class="section-title"><h2 id="feed">분야별 추천</h2><a href="/trend/">더 보기 ↗</a></div>
