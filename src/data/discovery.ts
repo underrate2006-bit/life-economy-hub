@@ -73,12 +73,12 @@ type EditorialSignal = {
   sourceHref:string; sourceLabel:string; signalHref?:string; signalLabel?:string;
 };
 export const consumerTrendMeta = {
-  "checkedAt": "2026.12.31 07:18 KST",
-  "lastSuccess": "2026.12.31 07:18 KST",
+  "checkedAt": "2026.12.31 07:52 KST",
+  "lastSuccess": "2026.12.31 07:52 KST",
   "status": "갱신 완료"
 };
 // 네이버 데이터랩 쇼핑인사이트 공식 화면(분야 통계)에서 서로 다른 5개 분야의 인기검색어 1위.
-// 집계 기간은 2026.11.30~2026.12.30(일간·전체·PC+모바일), 확인 2026.12.31 07:18 KST.
+// 집계 기간은 2026.11.30~2026.12.30(일간·전체·PC+모바일), 확인 시각은 consumerTrendMeta.checkedAt 기준(2026.12.31 07:52 KST).
 export const editorialSignals:EditorialSignal[] = [
   {
     "label": "과메기",
@@ -87,7 +87,9 @@ export const editorialSignals:EditorialSignal[] = [
     "leadMetric": "네이버 식품 인기검색어 1위",
     "href": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
     "sourceHref": "https://datalab.naver.com/shoppingInsight/sCategory.naver",
-    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.30~12.30 인기검색어 1위"
+    "sourceLabel": "네이버 데이터랩 공식 · 식품 11.30~12.30 인기검색어 1위",
+    "signalHref": "https://ranktube.co.kr/video/LX5FHAAHnms",
+    "signalLabel": "삼대장 12.19 과메기 먹방 · 유튜브 공개 조회수 214,746회 (12.30 기준 · RankTube)"
   },
   {
     "label": "텀블러",
@@ -127,8 +129,8 @@ export const editorialSignals:EditorialSignal[] = [
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2026.12.31 07:16 KST",
-  "lastSuccess": "2026.12.31 07:16 KST",
+  "checkedAt": "2026.12.31 07:51 KST",
+  "lastSuccess": "2026.12.31 07:51 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -144,16 +146,16 @@ export const googleSnapshot = [
     "metric": "2만+회"
   },
   {
-    "label": "뉴스",
-    "metric": "5만+회"
-  },
-  {
     "label": "김태희",
     "metric": "1만+회"
   },
   {
-    "label": "맨유 대 선덜랜드",
-    "metric": "1만+회"
+    "label": "뉴스",
+    "metric": "5만+회"
+  },
+  {
+    "label": "서인영",
+    "metric": "5만+회"
   }
 ];
 
