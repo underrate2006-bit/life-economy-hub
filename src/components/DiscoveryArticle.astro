@@ -21,7 +21,7 @@ const editorialReferenceHosts:Record<string,string[]> = {"gasoline-price-cap-lif
 const approvedDraftSources = new Set(["undirty-drytic-dada-pink","light-down-inner"]);
 const sourceLimit = s.slug==="gasoline-price-cap-lifted-2027" ? 12 : s.slug==="civil-servant-overtime-pay-2027" ? 8 : s.slug==="dune-part-three-behind-2026" ? 17 : s.slug==="avengers-doomsday-behind-2026" ? 22 : s.slug==="harry-potter-series-behind-2027" ? 17 : s.slug==="minimum-wage-2027-net-pay" ? 13 : s.slug==="employment-insurance-income-base-2027" ? 12 : s.slug==="seollal-2027-ktx-booking" ? 11 : s.slug==="naver-dunamu-merger-blocked-2026" ? 14 : s.slug==="paper-carton-recycling-2027" ? 12 : s.slug==="es-devlin-come-home-again-2027" ? 10 : s.slug==="sami-ja-health-insurance-120" ? 12 : s.slug==="customs-broker-exam-refund-2027" ? 12 : s.slug==="sungsimdang-strawberry-siru-waiting" ? 10 : s.slug==="mobile-driver-license-phone-change-2026" ? 13 : s.slug==="ktx-missed-refund-10min" ? 11 : s.slug==="climate-card-incheon-airport-2026" ? 13 : s.slug==="oneul-sugeo-price-area-2026" ? 16 : ["seodo-ho-seoul-box","lotto-online-payout-2027","bosingak-new-year-bell-2026"].includes(s.slug) ? 7 : s.videoFeature ? 5 : verdictFirst ? 4 : 3;
 const officialSources=approvedDraftSources.has(s.slug) ? sources : sources.filter(l=>(officialHosts.has(new URL(l.href).hostname)||editorialReferenceHosts[s.slug]?.includes(new URL(l.href).hostname)||(s.slug==="sungsimdang-siru-december"&&new URL(l.href).hostname==="www.etoday.co.kr"))&&l.href!==directAction?.href).slice(0,sourceLimit);
-const nextPick=stories.find(x=>x.slug===s.nextPick?.slug&&!x.noindex);
+const nextPick=stories.find(x=>x.slug===s.nextPick?.slug&&!x.noindex&&!x.endedAt);
 const highlight=(paragraph:string)=>{
  const words=(s.highlights??[]).filter(Boolean);const parts:{text:string;strong:boolean}[]=[];let rest=paragraph;
  while(rest.length){const matches=words.map(word=>({word,pos:rest.indexOf(word)})).filter(x=>x.pos>=0).sort((a,b)=>a.pos-b.pos||b.word.length-a.word.length);const m=matches[0];if(!m){parts.push({text:rest,strong:false});break;}if(m.pos>0)parts.push({text:rest.slice(0,m.pos),strong:false});parts.push({text:m.word,strong:true});rest=rest.slice(m.pos+m.word.length);}
@@ -29,13 +29,13 @@ const highlight=(paragraph:string)=>{
 };
 const currentTopics=topics.filter(t=>s.topics?.includes(t.id));
 const relevance=(x:Story)=>Number(x.field===s.field)*2+(x.topics??[]).filter(t=>s.topics?.includes(t)).length*3;
-const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.noindex).sort((a,b)=>relevance(b)-relevance(a)).slice(0,3);
+const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.noindex&&!x.endedAt).sort((a,b)=>relevance(b)-relevance(a)).slice(0,3);
 ---
 <DiscoverLayout title={s.title} description={s.metaDescription} date={s.date} image={s.image} imageAlt={s.alt} active={s.field} noindex={s.noindex} keywords={s.keywords} category={s.category} field={s.field}>
  <main id="main" class="article">
   <p class="bread"><a href="/trend/">기사 전체</a><span aria-hidden="true"> / </span><a href={`/trend/#${s.field}`}>{s.category}</a></p>
-  <h1>{s.accent && s.title.includes(s.accent)?<>{s.title.slice(0,s.title.indexOf(s.accent))}<span class="headline-accent">{s.accent}</span>{s.title.slice(s.title.indexOf(s.accent)+s.accent.length)}</>:s.title}</h1><p class="byline">PICKLOG 편집부 <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
-  {s.notice && <p class="ended-notice" role="note">{s.notice}</p>}
+  {s.notice && <p class="ended-notice" role="note">{s.endedAt && <strong class="ended-tag">종료된 행사 ({s.endedAt} 종료)</strong>}{s.endedAt && " "}{s.notice}</p>}
+  <h1>{s.accent && s.title.includes(s.accent)?<>{s.title.slice(0,s.title.indexOf(s.accent))}<span class="headline-accent">{s.accent}</span>{s.title.slice(s.title.indexOf(s.accent)+s.accent.length)}</>:s.title}</h1><p class="byline"><a href="/about/">PICKLOG 편집부</a> <span>·</span> <time datetime={s.date}>{s.date.replaceAll("-",".")}</time> <span>·</span> {s.read}</p>
   {partnerPlatforms.length > 0 && <aside class="affiliate-disclosure" aria-label="제휴 안내">{partnerPlatforms.map(platform => <p>{affiliateDisclosure[platform]}</p>)}</aside>}
   <p class="lede">{highlight(s.summary).map(t=>t.strong?<strong>{t.text}</strong>:t.text)}</p>
   {s.facts.length>0 && <dl class="facts">{s.facts.map(f=><div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
@@ -64,7 +64,9 @@ const related = stories.filter(x=>x.slug!==s.slug&&x.slug!==nextPick?.slug&&!x.n
 
 <style>
 .article-copy .article-outro{border-top:1px solid var(--line);padding-top:18px;margin-top:28px;font-weight:700;color:var(--ink)}
-.ended-notice{margin:12px 0 4px;padding:11px 14px;border:1px solid #e3d9c4;border-left:4px solid #b7892f;border-radius:10px;background:#fff9ec;color:#4a3b1c;font-size:14px;font-weight:650;line-height:1.55}
+.ended-notice{margin:0 0 10px;padding:11px 14px;border:1px solid #e3d9c4;border-left:4px solid #b7892f;border-radius:10px;background:#fff9ec;color:#4a3b1c;font-size:14px;font-weight:650;line-height:1.55}
+.ended-tag{display:inline-block;background:#b7892f;color:#fff;border-radius:6px;padding:2px 8px;margin-right:4px;font-weight:850;font-size:13px;letter-spacing:-.01em}
+.byline a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
 .affiliate-disclosure{margin:0 0 14px;color:#5935a0;font-size:14px;font-weight:600;line-height:1.4}
 .affiliate-disclosure p{margin:0}
 .affiliate-comparison{margin:26px 0;padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--white)}

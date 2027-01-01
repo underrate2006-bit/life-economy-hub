@@ -2,7 +2,7 @@
 import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
 import DiscoveryCard from "../../components/DiscoveryCard.astro";
 import { stories, fields, topics } from "../../data/discovery";
-const listed = stories.filter(s => !s.noindex);
+const listed = stories.filter(s => !s.noindex && !s.endedAt);
 const activeTopics = topics.filter(t => listed.some(s => s.topics?.includes(t.id)));
 ---
 <DiscoverLayout title="트렌드 기사" description="화제의 영상과 문화, 먹거리, 테크 등 픽로그 기사 전체를 분야별로 모았습니다." image={stories[0].image} imageAlt={stories[0].alt} active="all" section="collection">
