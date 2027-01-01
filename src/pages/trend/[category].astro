@@ -7,7 +7,7 @@ export function getStaticPaths() {
  return Object.entries(cats).map(([slug,name])=>({params:{category:slug},props:{slug,name}}));
 }
 const { slug,name } = Astro.props;
-const results=stories.filter(s=>s.field===slug&&!s.noindex);
+const results=stories.filter(s=>s.field===slug&&!s.noindex&&!s.endedAt);
 ---
 <DiscoverLayout title={`${name} 트렌드`} description={`픽로그의 ${name} 기사 모음`} active={slug} image={results[0]?.image}>
  {!results.length && <meta name="robots" slot="head" content="noindex,follow" />}

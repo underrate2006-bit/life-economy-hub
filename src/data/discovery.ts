@@ -50,7 +50,7 @@ type Section = { faq?:{question:string;answer:string}[]; checklist?:string[]; im
 export type Story = {
  notice?:string; decisionTool?:'usb-c'|'laundry-cost'; evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
  short:string; summary:string; metaDescription:string; date:string; read:string; image:string; alt:string;
- caption:string; accent?:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; faqPlacement?:'top'; faqOpenCount?:number; noindex?:boolean; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean; introVideoLink?:boolean; videoLabel?:string;
+ caption:string; accent?:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; faqPlacement?:'top'; faqOpenCount?:number; noindex?:boolean; endedAt?:string; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean; introVideoLink?:boolean; videoLabel?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
@@ -139,7 +139,8 @@ export const videoDiscoveries:Story[] = [lottoOnlinePayout,cpiRevision,humidifie
 // '살까 말까, 구매 전에' 그리드: 상시 구매 가이드(C그룹) 6편.
 export const evergreenDiscoveries:Story[] = [vacuum,usbCable,powerbank,towel,lightDownInner,hojicha];
 // '지금 궁금한 트렌드' 그리드: 남은 C그룹 3편을 앞에, B그룹(문화·패션·먹거리)은 뒤에 둔다. 위 목록에 없는 새 글은 뒤에 자동으로 붙는다.
-const recentHomeOrder:Story[] = [modu,bosingakNewYearBell,seodoHo,undirtyDrytic,campus,cake,extra,lantern,legwarmer,fashion,skirt,gwamegi,oneulSugeoPriceArea,sungsimdangWaiting];
+// 종료된 행사(endedAt)는 기사 URL·사이트맵은 유지하되 홈 추천·최신 피드 목록에서는 뺀다.
+const recentHomeOrder:Story[] = [modu,seodoHo,undirtyDrytic,campus,cake,extra,lantern,legwarmer,fashion,skirt,gwamegi,oneulSugeoPriceArea,sungsimdangWaiting];
 const homeListed=new Set<Story>([leadStory,...videoDiscoveries,...evergreenDiscoveries,...recentHomeOrder]);
-export const recentDiscoveries:Story[] = [...recentHomeOrder,...stories.filter(s=>!homeListed.has(s))];
+export const recentDiscoveries:Story[] = [...recentHomeOrder,...stories.filter(s=>!homeListed.has(s))].filter(s=>!s.endedAt);
 export const searchDiscoveries:Story[] = [...evergreenDiscoveries,...recentDiscoveries];

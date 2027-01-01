@@ -2,7 +2,7 @@
 import Analytics from "../components/Analytics.astro";
 import { posts } from "../data/posts";
 import { articleOutros } from "../data/article-outros";
-const { title, description = "영상에서 본 음식과 물건, 가볼 곳을 소개하는 픽로그입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
+const { title, description = "생활·세금과 제도, 공시·지표, 소비 비교 정보를 1차 출처로 확인해 정리하는 PICKLOG입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
 const siteName = "PICKLOG";
 const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
@@ -82,6 +82,8 @@ input{width:100%;padding:11px;border:1.5px solid var(--ink);border-radius:10px;m
 button{background:var(--ink);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-size:16px;font-weight:800;cursor:pointer}
 footer{border-top:2px solid var(--ink);padding:32px 0 44px;color:var(--muted);font-size:14px;background:#fff}
 footer a{color:var(--ink);font-weight:700;margin-right:16px}
+.foot-copy{font-size:13px;color:var(--muted);margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.foot-copy a{margin-right:0}
 .grid{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
@@ -222,7 +224,7 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 {!bare && category && <nav aria-label="현재 위치"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{categoryLabel(category)}</a> : categoryLabel(category)}</p></nav>}
 {!bare && category && <span class="badge">{categoryLabel(category)}</span>}
 {!bare && <h1>{title}</h1>}
-{!bare && date && <p class="meta">{date} · PICKLOG 편집부</p>}
+{!bare && date && <p class="meta">{date} · <a href="/about/">PICKLOG 편집부</a></p>}
 <slot />
 {outro?.conclusion && <aside class="article-verdict"><h2>픽로그의 결론</h2><p>{outro.conclusion}</p></aside>}
 {related.length > 0 && (
@@ -235,8 +237,9 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 )}
 </main>
 <footer><div class="wrap">
-<a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">투자 안내</a>
-<p>픽로그는 영상에서 본 음식과 물건, 가볼 곳을 소개합니다. 생활·세금·투자 글은 일반 정보이며 개인별 상담이나 자문을 대신하지 않습니다.</p>
+<nav aria-label="하단 링크"><a href="/about/">소개</a><a href="/contact/">문의</a><a href="/privacy/">개인정보처리방침</a><a href="/disclaimer/">면책 안내</a></nav>
+<p>PICKLOG는 생활·세금과 제도, 공시·지표, 소비 비교 정보를 1차 출처로 확인해 정리합니다. 모든 글은 일반 정보이며 개별 세무·법률·투자 자문을 대신하지 않습니다.</p>
+<p class="foot-copy">© 2027 PICKLOG · 운영 주체: PICKLOG 편집부 · <a href="/about/">편집 원칙</a></p>
 </div></footer>
 <Analytics />
 </body></html>

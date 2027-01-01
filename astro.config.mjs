@@ -15,6 +15,8 @@ const excludedFromIndex = new Set([
   '/trend/read/gentle-monster-ai-glasses-demo/',
   '/trend/read/oneul-sugeo-price-area-2026/',
   '/trend/read/gwanghwamun-lantern-winter-walk/',
+  // 2027-01-02 애드센스 통과 정비: 예시 수치 화면을 걷어낸 공시·지표 허브는 안내 목록만 두고 noindex — src/pages/market.astro와 짝을 맞춘다.
+  '/market/',
 ]);
 export default defineConfig({
   site: 'https://picklognote.com',
