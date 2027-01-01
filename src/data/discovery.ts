@@ -71,9 +71,9 @@ export const trendReport = {
 
 // 홈 검색 트렌드: 출처별 원래 측정값만 사용. 탭별 확인/성공 시각은 독립적으로 관리.
 export const consumerTrendMeta = {
-  "checkedAt": "2027.01.01 07:56 KST",
+  "checkedAt": "2027.01.02 07:58 KST",
   "lastSuccess": "2027.01.01 07:56 KST",
-  "status": "갱신 완료"
+  "status": "미갱신"
 };
 export const editorialSignals = [
   {
@@ -89,8 +89,8 @@ export const editorialSignals = [
   }
 ];
 export const googleTrendMeta = {
-  "checkedAt": "2027.01.01 07:56 KST",
-  "lastSuccess": "2027.01.01 07:56 KST",
+  "checkedAt": "2027.01.02 07:58 KST",
+  "lastSuccess": "2027.01.02 07:58 KST",
   "status": "갱신 완료",
   "period": "대한민국 · 최근 24시간",
   "order": "관련성 순서",
@@ -98,24 +98,24 @@ export const googleTrendMeta = {
 };
 export const googleSnapshot = [
   {
-    "label": "굿파트너",
+    "label": "현금",
+    "metric": "10만+회"
+  },
+  {
+    "label": "땅",
     "metric": "5만+회"
   },
   {
-    "label": "새해 첫날",
+    "label": "mc몽",
     "metric": "2만+회"
   },
   {
-    "label": "김흥국",
-    "metric": "1만+회"
+    "label": "김준수",
+    "metric": "2만+회"
   },
   {
-    "label": "승리",
-    "metric": "1만+회"
-  },
-  {
-    "label": "초과근무",
-    "metric": "1만+회"
+    "label": "총학생회",
+    "metric": "2만+회"
   }
 ];
 
