@@ -1,0 +1,24 @@
+/* 정적 안내 페이지(소개·비교·공시·면책·개인정보) 공통 스타일.
+   Layout.astro의 <style>은 스코프가 걸려 슬롯으로 들어오는 본문에는 닿지 않으므로,
+   이 페이지들이 쓰는 클래스만 따로 정의한다. Layout.astro의 같은 규칙과 값을 맞춘다. */
+main a{color:inherit;text-underline-offset:.2em}
+.lead{font-size:18px;line-height:1.65;color:#3d382f}
+h2{font-size:clamp(24px,4.5vw,38px);letter-spacing:-.02em;line-height:1.15;margin:44px 0 14px;font-weight:950}
+p{margin:10px 0}
+ul,ol{padding-left:22px;margin:12px 0}
+ul li,ol li{margin:8px 0}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px;background:#fff}
+th,td{border:1px solid #e7dfd2;padding:10px;text-align:left}
+th{background:#f1ead9}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin:16px 0}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:#fff;border:2px solid #111;border-radius:18px;padding:18px;margin:0;box-shadow:5px 5px 0 #111}
+.card p{margin:8px 0 0;color:#6b6257;font-size:15px}
+.card p a{font-size:18px;font-weight:850;color:#111;text-decoration:none}
+.card p a:hover{text-decoration:underline}
+.badge{display:inline-block;background:#b8e62e;color:#111;border-radius:999px;padding:2px 11px;font-size:12px;font-weight:900;letter-spacing:.08em}
+.note{background:#fff;border:1.5px solid #e7dfd2;border-left:6px solid #b8e62e;border-radius:14px;padding:16px 18px;color:#3d382f;margin:16px 0}
+.note ul,.note ol{margin:0}
+.example-note{background:#fff8db;border:1.5px dashed #d9a400;border-radius:14px;padding:12px 16px;font-size:14px;color:#7a5b00;font-weight:650;margin:14px 0}
+.meta{color:#6b6257;font-size:14px}
