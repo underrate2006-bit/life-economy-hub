@@ -2,7 +2,7 @@
 import Analytics from "../components/Analytics.astro";
 import { posts } from "../data/posts";
 import { articleOutros } from "../data/article-outros";
-const { title, description = "생활·세금과 제도, 공시·지표, 소비 비교 정보를 1차 출처로 확인해 정리하는 PICKLOG입니다.", category = "", date = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
+const { title, description = "생활·세금과 제도, 공시·지표, 소비 비교 정보를 1차 출처로 확인해 정리하는 PICKLOG입니다.", category = "", date = "", updated = "", bare = false, noindex = false, story = false, ogImagePath = "/og.svg" } = Astro.props;
 const siteName = "PICKLOG";
 const origin = Astro.site ? Astro.site.origin : Astro.url.origin;
 const canonical = new URL(Astro.url.pathname, origin).href;
@@ -19,7 +19,7 @@ const org = { "@type": "Organization", "name": siteName, "url": origin + "/" };
 const jsonLd: any[] = [];
 if (bare) jsonLd.push({ "@context": "https://schema.org", "@type": "WebSite", "name": siteName, "url": origin + "/", "inLanguage": "ko-KR", "publisher": org });
 jsonLd.push(isArticle
-  ? { "@context": "https://schema.org", "@type": "Article", "headline": title, "description": description, "inLanguage": "ko-KR", "datePublished": date, "mainEntityOfPage": canonical, "image": ogImage, "author": org, "publisher": org }
+  ? { "@context": "https://schema.org", "@type": "Article", "headline": title, "description": description, "inLanguage": "ko-KR", "datePublished": date, "dateModified": updated || date, "mainEntityOfPage": canonical, "image": ogImage, "author": org, "publisher": org }
   : { "@context": "https://schema.org", "@type": "WebPage", "name": title, "description": description, "inLanguage": "ko-KR", "url": canonical, "isPartOf": { "@type": "WebSite", "name": siteName, "url": origin + "/" } });
 if (!bare && category) {
   const items: any[] = [{ "@type": "ListItem", "position": 1, "name": "홈", "item": origin + "/" }];
@@ -32,6 +32,7 @@ if (!bare && category) {
 <html lang="ko">
 <head>
 <meta name="naver-site-verification" content="2a3d53e93624c6c1be4c03b2c5db90c8cbfc8900" />
+<meta name="google-adsense-account" content="ca-pub-9634475872766674" />
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <meta name="color-scheme" content="light only" />
@@ -224,7 +225,7 @@ body.editorial{background:#fff!important}body.editorial header{background:#fff;b
 {!bare && category && <nav aria-label="현재 위치"><p class="meta"><a href="/">홈</a> › {parentUrl && parentUrl !== Astro.url.pathname ? <a href={parentUrl}>{categoryLabel(category)}</a> : categoryLabel(category)}</p></nav>}
 {!bare && category && <span class="badge">{categoryLabel(category)}</span>}
 {!bare && <h1>{title}</h1>}
-{!bare && date && <p class="meta">{date} · <a href="/about/">PICKLOG 편집부</a></p>}
+{!bare && date && <p class="meta">{date}{updated && updated !== date && <> · 최종 수정 {updated}</>} · <a href="/about/">PICKLOG 편집부</a></p>}
 <slot />
 {outro?.conclusion && <aside class="article-verdict"><h2>픽로그의 결론</h2><p>{outro.conclusion}</p></aside>}
 {related.length > 0 && (

@@ -51,7 +51,7 @@ type Link = { label:string; href:string };
 type Section = { faq?:{question:string;answer:string}[]; checklist?:string[]; image?:{src:string;alt:string;caption:string;credits?:Link[]}; heading:string; paragraphs:string[]; links?:Link[]; table?: { headers:string[]; rows:string[][] } };
 export type Story = {
  notice?:string; decisionTool?:'usb-c'|'laundry-cost'; evergreen?:boolean; slug:string; href:string; field:string; category:string; kicker:string; title:string;
- short:string; summary:string; metaDescription:string; date:string; read:string; image:string; alt:string;
+ short:string; summary:string; metaDescription:string; date:string; updated?:string; read:string; image:string; alt:string;
  caption:string; accent?:string; highlights?:string[]; nextPick?:{slug:string;reason:string}; keywords?:string[]; topics?:string[]; faqPlacement?:'top'; faqOpenCount?:number; noindex?:boolean; endedAt?:string; credits?:Link[]; video?:string; videoUrl?:string; videoFeature?:boolean; introVideoLink?:boolean; videoLabel?:string;
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];

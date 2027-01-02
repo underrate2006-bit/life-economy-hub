@@ -2,14 +2,14 @@
 import Analytics from "../components/Analytics.astro";
 import "../styles/sns-discover.css";
 import { fields } from "../data/discovery";
-const { title, description, date, image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false, keywords = [], category = '', field = '' } = Astro.props;
+const { title, description, date, updated = "", image = "/og.svg", imageAlt = "", active = "", section = "website", noindex = false, keywords = [], category = '', field = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 const home = new URL("/", canonical).href;
 const socialImage = new URL(image, home).href;
 const organization = { "@type":"Organization", name:"PICKLOG", url:home };
 const schema = date ? {
  "@context":"https://schema.org", "@type":"Article", headline:title, description, image:socialImage,
- author:organization,publisher:organization,datePublished:date, mainEntityOfPage:canonical,inLanguage:"ko-KR", ...(keywords.length?{keywords:keywords.join(", ")}:{}), ...(category?{articleSection:category}:{})
+ author:organization,publisher:organization,datePublished:date,dateModified:updated||date, mainEntityOfPage:canonical,inLanguage:"ko-KR", ...(keywords.length?{keywords:keywords.join(", ")}:{}), ...(category?{articleSection:category}:{})
 } : { "@context":"https://schema.org", "@type":section==="collection"?"CollectionPage":"WebSite", name:title, description, url:canonical,inLanguage:"ko-KR" };
 const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"PICKLOG",item:home},{"@type":"ListItem",position:2,name:category,item:new URL(`/trend/#${field}`,home).href},{"@type":"ListItem",position:3,name:title,item:canonical}]} : null;
 ---
@@ -18,6 +18,7 @@ const breadcrumb = date && category ? {"@context":"https://schema.org","@type":"
 <head>
  <meta name="naver-site-verification" content="2a3d53e93624c6c1be4c03b2c5db90c8cbfc8900" />
  <meta name="google-site-verification" content="2paODdpI9y_Lgd-JwQEV6PPdILIrVlVuB6a_Dsl9MWQ" />
+ <meta name="google-adsense-account" content="ca-pub-9634475872766674" />
  <meta charset="utf-8" />
  <meta name="viewport" content="width=device-width,initial-scale=1" />
  <slot name="head" />
