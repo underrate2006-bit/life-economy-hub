@@ -6,6 +6,7 @@ import avengersDoomsdayBehind2026 from './discover/avengers-doomsday-behind-2026
 import harryPotterSeriesBehind2027 from './discover/harry-potter-series-behind-2027.json';
 import civilServantOvertimePay2027 from './discover/civil-servant-overtime-pay-2027.json';
 import gasolinePriceCapLifted2027 from './discover/gasoline-price-cap-lifted-2027.json';
+import jejuOilSpillVolunteer2027 from './discover/jeju-oil-spill-volunteer-2027.json';
 import nationalScholarship2027FirstApplication from './discover/national-scholarship-2027-first-application.json';
 import naverDunamuMergerBlocked2026 from './discover/naver-dunamu-merger-blocked-2026.json';
 import paperCartonRecycling2027 from './discover/paper-carton-recycling-2027.json';
@@ -55,7 +56,7 @@ export type Story = {
  evidence:string; facts:{label:string;value:string}[]; sections:Section[]; sources:Link[];
  close:string; prices?:{seller:string; product:string; price:string; unit:string; status:string; href:string}[];
 };
-export const stories:Story[] = [nationalScholarship2027FirstApplication,gasolinePriceCapLifted2027,civilServantOvertimePay2027,dunePartThreeBehind2026,avengersDoomsdayBehind2026,harryPotterSeriesBehind2027,minimumWage2027NetPay,employmentInsuranceIncomeBase2027,seollal2027KtxBooking,naverDunamuMergerBlocked2026,paperCartonRecycling2027,esDevlinComeHomeAgain,samiJaHealthInsurance,customsBrokerExamRefund2027,ktxMissedRefund10min,mobileDriverLicensePhoneChange,climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
+export const stories:Story[] = [jejuOilSpillVolunteer2027,nationalScholarship2027FirstApplication,gasolinePriceCapLifted2027,civilServantOvertimePay2027,dunePartThreeBehind2026,avengersDoomsdayBehind2026,harryPotterSeriesBehind2027,minimumWage2027NetPay,employmentInsuranceIncomeBase2027,seollal2027KtxBooking,naverDunamuMergerBlocked2026,paperCartonRecycling2027,esDevlinComeHomeAgain,samiJaHealthInsurance,customsBrokerExamRefund2027,ktxMissedRefund10min,mobileDriverLicensePhoneChange,climateCardIncheonAirport,oneulSugeoPriceArea,bosingakNewYearBell,lottoOnlinePayout,sungsimdangWaiting,seodoHo,telemedicine,cpiRevision,undirtyDrytic,lightDownInner,campus,cake,extra,lantern,usbCable,laundryPod,powerbank,hojicha,humidifier,vacuum,towel,legwarmer,fashion,gwamegi,skirt,modu];
 export const allStories:Story[] = [...stories,culinary,inpeace,ube,meringue];
 export const getStory = (slug:string) => allStories.find(s=>s.slug===slug)!;
 export const fields = [...new Map(stories.filter(s=>!s.noindex).map(s=>[s.field,s.category])).entries()].map(([id,label])=>({id,label}));
