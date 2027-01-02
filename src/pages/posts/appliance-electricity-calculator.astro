@@ -1,10 +1,10 @@
 ---
 import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
 ---
-<DiscoverLayout title="가전 전력 사용량 계산기, 한 달 전기 사용량과 비용" description="전기매트, 제습기, 선풍기 등 가전의 소비전력과 사용 시간을 입력해 한 달 전력 사용량을 확인하세요." date="2026-12-18" active="life" category="생활 정보" field="living">
+<DiscoverLayout title="가전 전력 사용량 계산기, 한 달 전기 사용량과 비용" description="전기매트, 제습기, 선풍기 등 가전의 소비전력과 사용 시간을 입력해 한 달 전력 사용량을 확인하세요." date="2026-12-18" updated="2027-01-02" active="life" category="생활 정보" field="living">
  <main id="main" class="article">
   <p class="bread"><a href="/life/">생활 정보와 계산기</a></p>
-  <h1>가전 전력 사용량 계산기, 한 달 전기 사용량과 비용</h1><p class="byline"><a href="/about/">PICKLOG 편집부</a> · 2026.12.18</p>
+  <h1>가전 전력 사용량 계산기, 한 달 전기 사용량과 비용</h1><p class="byline"><a href="/about/">PICKLOG 편집부</a> · <time datetime="2026-12-18">2026.12.18</time> · 최종 수정 <time datetime="2027-01-02">2027.01.02</time></p>
   <p class="lede">전기매트를 하루 여덟 시간씩 켜면 한 달에 어느 정도 전기를 쓰는지 알 수 있어요.</p><p>제품에 적힌 W와 사용 시간, 사용 일수를 입력하면 예상 사용량과 비용이 나와요.</p>
   <div class="article-copy">
    <form id="power-calc" class="calc-box">
@@ -21,11 +21,20 @@ import DiscoverLayout from "../../layouts/DiscoverLayout.astro";
    <section><h2>가전별 전력 사용량은 이렇게 계산해요</h2><p>소비전력(W)에 하루 사용시간과 사용일수를 곱한 뒤 1,000으로 나누면 사용량(kWh)이 나와요.</p><p>가전제품에 적힌 소비전력은 한 시간 동안 쓰는 전력을 W로 나타낸 값이에요.</p><p>아래 표는 계산을 이해하려고 든 가정값이에요. 실제 제품의 사양표가 아니에요.</p>
     <div class="info-table-wrap" tabindex="0" aria-label="가전 사용량 가정 비교"><table class="info-table"><thead><tr><th>가정한 소비전력</th><th>매일 8시간 × 30일</th><th>월 사용량</th></tr></thead><tbody><tr><th>50W</th><td>240시간</td><td>12kWh</td></tr><tr><th>100W</th><td>240시간</td><td>24kWh</td></tr><tr><th>200W</th><td>240시간</td><td>48kWh</td></tr></tbody></table></div>
    </section>
-   <section><h2>고지서의 금액과 다른 이유</h2><p>온도를 조절하는 전기매트나 에어컨은 작동 중 소비전력이 바뀌어요.</p><p>제품에 적힌 소비전력만으로는 정확한 사용량을 알기 어렵죠.</p><p>전력 측정기로 직접 재거나 제조사의 사용량 자료를 참고하세요.</p><p>실제 전기요금은 집 전체의 사용량에 따라 달라요. 계산기 결과는 한전 청구액과 달라요.</p><p>단가는 직접 가정한 원/kWh 값을 넣는 방식이고, 요금제나 누진구간을 자동으로 판정하지 않아요.</p><p>주택용 전기요금에는 사용량이 많을수록 단가가 올라가는 누진 구간이 있어요.</p><p>같은 가전이라도 집 전체 사용량이 많으면 체감하는 인상 폭이 커질 수 있죠.</p></section>
+   <section><h2>주택용 전기요금은 어떻게 붙나요</h2>
+<p>전기요금은 기본요금, 전력량요금, 기후환경요금, 연료비조정요금을 더해 정해져요.</p><p>기본요금은 그달 사용량이 들어간 구간의 금액 한 번만 붙어요. 전력량요금은 사용량을 구간별로 쪼개 각 단가를 곱해 더해요.</p><p>주택용 전력(저압)은 기타계절에 200kWh 이하 910원·kWh당 120.0원, 201~400kWh 1,600원·214.6원, 400kWh 초과 7,300원·307.3원이에요.</p><p>7~8월 하계에는 구간 경계가 300kWh와 450kWh로 넓어지고, 7~8월과 12~2월에 1,000kWh를 넘는 부분에는 더 비싼 슈퍼유저 요금이 붙어요.</p><p>기후환경요금과 연료비조정요금은 사용량에 단가를 곱해 더하고, 여기에 부가가치세와 전력산업기반기금이 붙어요. 연료비조정단가는 분기마다 바뀌어요.</p>
+    <div class="info-table-wrap" tabindex="0" aria-label="주택용 전력 저압 요금표"><table class="info-table"><thead><tr><th>사용량(기타계절)</th><th>기본요금</th><th>전력량요금</th></tr></thead><tbody><tr><th>200kWh 이하</th><td>910원</td><td>120.0원/kWh</td></tr><tr><th>201~400kWh</th><td>1,600원</td><td>214.6원/kWh</td></tr><tr><th>400kWh 초과</th><td>7,300원</td><td>307.3원/kWh</td></tr></tbody></table></div>
+<p>표는 법제처 생활법령정보에 실린 2026년 4월 1일 시행 기본공급약관과 한전 요금표를 기준으로 했어요. 요금이 바뀌었다면 한전 고지서와 한전ON에서 확인하세요.</p>
+   </section>
+   <section><h2>24kWh를 더 쓰면 얼마가 오를까요</h2>
+<p>계산기의 기본값 100W를 하루 8시간, 30일 쓰면 24kWh가 나와요.</p><p>집 전체 사용량이 1구간이면 이 24kWh에 120.0원이 붙어 2,880원이에요. 2구간이면 214.6원을 곱해 5,150원, 3구간이면 307.3원을 곱해 7,375원이 돼요.</p><p>같은 가전을 같은 시간 써도 집에서 이미 많이 쓴 달에는 더 비싼 구간에 얹혀 월 요금이 크게 올라요.</p><p>400kWh에서 401kWh로 넘어가는 달에는 기본요금이 1,600원에서 7,300원으로 올라요. 1kWh 차이인데도 기본요금만 5,700원이 뛰어요.</p><p>기후환경요금과 연료비조정요금, 부가가치세 10%, 전력산업기반기금까지 더하면 실제 인상 폭은 이 금액보다 조금 더 커져요.</p>
+    <div class="info-table-wrap" tabindex="0" aria-label="24kWh 전력량요금 예시"><table class="info-table"><thead><tr><th>붙는 구간(주택용 저압)</th><th>kWh당 단가</th><th>24kWh 전력량요금</th></tr></thead><tbody><tr><th>1구간(200kWh 이하)</th><td>120.0원</td><td>2,880원</td></tr><tr><th>2구간(201~400kWh)</th><td>214.6원</td><td>5,150원</td></tr><tr><th>3구간(400kWh 초과)</th><td>307.3원</td><td>7,375원</td></tr></tbody></table></div>
+   </section>
+   <section><h2>고지서의 금액과 다른 이유</h2><p>온도를 조절하는 전기매트나 에어컨은 작동 중 소비전력이 바뀌어요.</p><p>제품에 적힌 소비전력만으로는 정확한 사용량을 알기 어렵죠.</p><p>전력 측정기로 직접 재거나 제조사의 사용량 자료를 참고하세요.</p><p>실제 전기요금은 집 전체의 사용량에 따라 달라요. 계산기 결과는 한전 청구액과 달라요.</p><p>단가는 직접 가정한 원/kWh 값을 넣는 방식이고, 요금제나 누진구간을 자동으로 판정하지 않아요.</p><p>주택용 전기요금에는 사용량이 많을수록 단가가 올라가는 누진 구간이 있어요.</p><p>같은 가전이라도 집 전체 사용량이 많으면 체감하는 인상 폭이 커질 수 있죠.</p><p>아파트 단지처럼 주택용 고압을 적용받거나 복지할인을 받는 집은 단가와 할인이 달라져요.</p><p>검침일이 달 중간이면 한 달 사용량이 두 고지서에 나뉘어 찍히기도 해요.</p><p>TV 수신료처럼 전기요금 고지서에 함께 찍히는 다른 항목은 이 계산에 들어가지 않아요.</p></section>
    <section><h2>고지서와 맞춰 보는 순서</h2><p>고지서에는 한 달 동안 쓴 전력량이 kWh로 찍혀 나와요.</p><p>계산기로 구한 사용량과 비교해 보면 이 가전이 차지하는 비중을 가늠할 수 있어요.</p><ul><li>고지서의 사용 기간과 계산기에 넣은 사용일수가 같은지 확인하세요.</li><li>계절에 따라 달라지는 냉난방 사용 시간을 따로 적어 두세요.</li><li>누진 구간이 바뀌는 달에는 요금 인상분을 사용량 증가와 나눠 보세요.</li></ul></section>
    <section><h2>구매 전 확인할 것</h2><ul class="checklist"><li>제품 설명 또는 명판의 소비전력 단위가 W인지 확인하세요.</li><li>하루 켜 두는 시간과 실제 가동 시간이 다른지 확인하세요.</li><li>같은 조건으로 후보 제품의 월 전력 사용량을 비교하세요.</li><li>전기요금 고지서의 총 사용량과 요금 항목을 따로 확인하세요.</li></ul></section>
    <aside class="editorial-verdict"><h2>픽로그의 결론</h2><p>같은 시간 동안 썼는데 전기 사용량 차이가 거의 없다면 가격이나 청소하기 편한 쪽을 보세요.</p></aside>
-   <details class="sources"><summary>계산 근거</summary><p>전력량은 전력과 사용시간의 곱으로 구해요. 입력값은 브라우저에서만 계산해요.</p><ul><li><a href="https://www1.eere.energy.gov/education/pdfs/lesson301.pdf#page=14">미국 에너지부 교육자료 · kWh 계산식</a></li></ul></details>
+   <details class="sources"><summary>계산 근거</summary><p>전력량은 전력과 사용시간의 곱으로 구해요. 입력값은 브라우저에서만 계산하고 서버로 보내지 않아요.</p><ul><li><a href="https://www1.eere.energy.gov/education/pdfs/lesson301.pdf#page=14">미국 에너지부 교육자료 · kWh 계산식</a></li><li><a href="https://www.easylaw.go.kr/CSP/csp2/issueQa/getIssueQaDetail.do?issueqaSeq=407">법제처 찾기 쉬운 생활법령정보 · 가정에너지 절약(한전 기본공급약관 요금표)</a></li></ul></details>
   </div>
  </main>
  <section class="wrap next"><div class="section-title"><h2>함께 읽으면 좋은 글</h2><a href="/life/">생활 정보 전체 ↗</a></div><div class="guide-list"><a href="/posts/utility-bill-checklist/"><strong>공과금이 올랐다면 확인할 항목</strong><span>↗</span></a><a href="/posts/fixed-cost-calculator/"><strong>월 고정비 계산기</strong><span>↗</span></a><a href="/posts/subscription-audit-checklist/"><strong>안 쓰는 구독 찾는 법</strong><span>↗</span></a></div></section>
